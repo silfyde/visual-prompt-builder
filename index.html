@@ -130,13 +130,20 @@ footer{padding-top:24px}
 .profile-actions input,.profile-actions select{flex:1;min-width:170px}
 .profile-actions button{white-space:normal}
 @media(max-width:650px){.profile-actions{display:grid;grid-template-columns:1fr}.profile-actions input,.profile-actions select,.profile-actions button{width:100%;min-width:0}}
+
+.library-transfer{margin-top:13px;padding:13px;border:1px solid rgba(246,190,92,.42);border-radius:11px;background:rgba(9,12,39,.62)}
+.library-transfer>strong{display:block;color:#ffe7b0;font-size:.9rem}
+.library-transfer p{font-size:.77rem;line-height:1.5;margin:7px 0;color:#cfc1e4}
+.library-transfer .profile-actions{margin-top:10px}
+.storage-warning{padding:9px 10px;border-left:3px solid #e6ad58;border-radius:0 8px 8px 0;background:rgba(105,65,23,.18)!important;color:#ffdda0!important}
+@media(max-width:650px){.library-transfer{padding:11px}.library-transfer .profile-actions{display:grid;grid-template-columns:1fr}.library-transfer button{width:100%}}
 </style>
 </head>
 <body>
 <main>
 <header class="brandbar">
 <a href="./" style="text-decoration:none"><div class="brand-name">Drisnel’s Univers<span>VISUAL PROMPT BUILDER</span></div></a>
-<nav class="brand-nav"><a href="./">Générateur</a><a href="#results">Résultats</a></nav>
+<nav class="brand-nav" aria-label="Navigation rapide"><a href="./">Générateur</a><a href="#categories">Effets</a><a href="#profiles">Profils</a><a href="#results">Résultats</a></nav>
 </header>
 
 <section class="hero">
@@ -178,7 +185,7 @@ footer{padding-top:24px}
 <select id="renderProfile"><option value="">Choisir un profil…</option><option value="photo">Photographie réaliste</option><option value="cinema">Cinématique</option><option value="anime">Illustration anime</option><option value="cgi">CGI / 3D</option></select>
 <button type="button" class="btn-secondary" id="clearEffects">Tout désélectionner</button>
 </div>
-<div class="profile-manager field">
+<div class="profile-manager field" id="profiles">
 <label for="savedProfileName">Mes profils enregistrés</label>
 <div class="profile-actions">
 <input id="savedProfileName" type="text" maxlength="60" placeholder="Nom du profil (ex. : Portrait fantasy)">
@@ -189,7 +196,17 @@ footer{padding-top:24px}
 <button type="button" class="btn-secondary" id="loadProfile" disabled>Charger</button>
 <button type="button" class="btn-secondary" id="deleteProfile" disabled>Supprimer</button>
 </div>
-<small>Les profils sont enregistrés dans ce navigateur. Ils comprennent les effets, les renforcements, les zones et les champs de configuration.</small>
+<small>Les profils restent enregistrés dans ce navigateur. Ils comprennent les effets, les renforcements, les zones et les champs de configuration.</small>
+<div class="library-transfer">
+<strong>Sauvegarde de ta bibliothèque</strong>
+<p>Transfère tes profils enregistrés et tes favoris vers un autre navigateur ou appareil avec un seul fichier JSON. L’import ajoute les profils sans écraser ceux qui existent déjà et fusionne les favoris.</p>
+<div class="profile-actions">
+<button type="button" class="btn-secondary" id="exportLibrary">Exporter profils + favoris</button>
+<button type="button" class="btn-secondary" id="importLibrary">Importer profils + favoris</button>
+<input id="importLibraryFile" type="file" accept=".json,application/json" hidden>
+</div>
+<p class="storage-warning"><strong>Important :</strong> les données sont stockées dans le navigateur. Effacer les données du site peut supprimer les favoris et profils. Pense à télécharger une sauvegarde de temps en temps.</p>
+</div>
 </div>
 <div class="profile-manager field">
 <label>Partager ou transférer une configuration</label>
@@ -734,6 +751,51 @@ document.getElementById('importConfigFile').addEventListener('change',async e=>{
  const file=e.target.files?.[0];if(!file)return;
  try{if(file.size>1024*1024)throw new Error('Le fichier est trop volumineux (maximum 1 Mo).');const data=JSON.parse(await file.text());applyConfiguration(data);statusEl.textContent='Configuration importée. Vérifie le résultat avant de générer ton prompt.';}
  catch(err){statusEl.textContent='Import impossible : '+err.message;}
+ e.target.value='';
+});
+
+// Sauvegarde portable de la bibliothèque : profils enregistrés + favoris.
+function refreshFavoriteButtons(){
+ document.querySelectorAll('.effect-favorite').forEach(button=>{
+  const card=button.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim();
+  if(!name)return;
+  const active=favorites.has(name);
+  button.textContent=active?'★':'☆';
+  button.setAttribute('aria-pressed',String(active));
+  button.setAttribute('aria-label',(active?'Retirer des favoris : ':'Ajouter aux favoris : ')+name);
+ });
+ applyEffectFilter();
+}
+document.getElementById('exportLibrary').addEventListener('click',()=>{
+ const bundle={format:'visual-prompt-builder-library',version:1,exportedAt:new Date().toISOString(),profiles:savedProfiles,favorites:[...favorites]};
+ downloadConfiguration(bundle,'ma-bibliotheque-visuelle.json');
+ statusEl.textContent='Sauvegarde de la bibliothèque exportée : profils et favoris.';
+});
+document.getElementById('importLibrary').addEventListener('click',()=>document.getElementById('importLibraryFile').click());
+document.getElementById('importLibraryFile').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+  if(file.size>1024*1024)throw new Error('Le fichier dépasse la limite de 1 Mo.');
+  const data=JSON.parse(await file.text());
+  if(!data||data.format!=='visual-prompt-builder-library'||data.version!==1||!data.profiles||typeof data.profiles!=='object'||Array.isArray(data.profiles)||!Array.isArray(data.favorites))throw new Error('Ce fichier ne correspond pas à une sauvegarde de bibliothèque valide.');
+  const validNames=new Set(checks.map(c=>c.closest('.effect')?.querySelector('strong')?.textContent.trim()).filter(Boolean));
+  let added=0,skipped=0;
+  Object.entries(data.profiles).forEach(([originalName,profile])=>{
+   if(!originalName.trim()||!profile||profile.format!=='visual-prompt-builder'||profile.version!==1||!profile.fields||!Array.isArray(profile.selected)){skipped++;return;}
+   if(Object.keys(savedProfiles).length>=50){skipped++;return;}
+   let name=originalName;
+   if(Object.prototype.hasOwnProperty.call(savedProfiles,name)){
+    const base=originalName+' (importé)';name=base;let suffix=2;
+    while(Object.prototype.hasOwnProperty.call(savedProfiles,name)){name=base+' '+suffix;suffix++;}
+   }
+   savedProfiles[name]=profile;added++;
+  });
+  const incoming=data.favorites.filter(name=>typeof name==='string'&&validNames.has(name));
+  incoming.forEach(name=>favorites.add(name));
+  if(!persistProfiles())throw new Error('Impossible d’enregistrer les profils importés sur cet appareil.');
+  saveFavorites();refreshSavedProfiles();refreshFavoriteButtons();
+  statusEl.textContent=added+' profil(s) ajouté(s), '+(incoming.length)+' favori(s) fusionné(s).'+(skipped?' '+skipped+' entrée(s) ignorée(s) (format invalide ou limite de 50 profils).':'');
+ }catch(err){statusEl.textContent='Import de bibliothèque impossible : '+err.message;}
  e.target.value='';
 });
 
