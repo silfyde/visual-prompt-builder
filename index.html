@@ -164,6 +164,13 @@ details.category[hidden]{display:none!important}
 .scroll-top-button:hover{transform:translateY(-3px);box-shadow:0 6px 22px rgba(0,0,0,.55),0 0 18px rgba(255,193,99,.38)!important}
 .scroll-top-button:focus-visible{outline:2px solid #fff0c4;outline-offset:3px}
 @media(max-width:650px){.scroll-top-button{right:12px;bottom:14px;width:44px;height:44px;font-size:1.6rem!important}}
+
+.scroll-top-button,.scroll-results-button{position:fixed;right:18px;z-index:1000;width:38px;height:38px;padding:0!important;border:1px solid rgba(255,215,143,.9)!important;border-radius:50%!important;background:linear-gradient(145deg,#32145f,#160b35)!important;color:#ffe4a0!important;font-size:1.35rem!important;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.42),0 0 10px rgba(176,105,255,.22)!important;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.scroll-top-button{bottom:62px}
+.scroll-results-button{bottom:16px}
+.scroll-top-button:hover,.scroll-results-button:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 14px rgba(255,193,99,.3)!important}
+.scroll-top-button:focus-visible,.scroll-results-button:focus-visible{outline:2px solid #fff0c4;outline-offset:3px}
+@media(max-width:650px){.scroll-top-button,.scroll-results-button{right:11px;width:35px;height:35px;font-size:1.2rem!important}.scroll-top-button{bottom:57px}.scroll-results-button{bottom:13px}}
 </style>
 </head>
 <body>
@@ -429,7 +436,7 @@ details.category[hidden]{display:none!important}
 </div></details>
 </div>
 <div class="field" style="margin-top:18px"><label for="customNegative">Exclusions personnelles (facultatif)</label><input id="customNegative" type="text" placeholder="Ex. : texte, watermark, logo…"><small>Ajoutées au négatif uniquement si tu renseignes ce champ.</small></div>
-<div class="controls"><button class="btn-primary" id="generate" type="button">Générer les prompts</button><button class="btn-reset-top" id="reset" type="button">Réinitialiser</button></div>
+<div class="controls"><button class="btn-reset-top" id="reset" type="button">Réinitialiser</button></div>
 </section>
 
 <section class="panel outputs" id="results" aria-label="Prompts générés">
@@ -457,9 +464,11 @@ details.category[hidden]{display:none!important}
 <footer>Drisnel’s Univers · Visual Prompt Builder</footer>
 </main>
 <button type="button" class="scroll-top-button" id="scrollTopButton" aria-label="Remonter en haut de la page" title="Retour en haut">↑</button>
+<button type="button" class="scroll-results-button" id="scrollResultsButton" aria-label="Descendre aux prompts générés" title="Aller aux prompts">↓</button>
 <script>
 const checks=[...document.querySelectorAll('input[type="checkbox"][data-positive],input[type="checkbox"][data-negative]')];
 document.getElementById('scrollTopButton').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('scrollResultsButton').addEventListener('click',()=>document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'}));
 const positiveEl=document.getElementById('positive');
 const negativeEl=document.getElementById('negative');
 const negativeBlock=document.getElementById('negativeBlock');
@@ -967,8 +976,28 @@ function build(){
  }
  const priorityNames=selected.map(c=>c.closest('.effect')?.querySelector('strong')?.textContent.trim()).filter(name=>name&&boosted.has(name));
 
- const negatives=[...new Set(selected.map(c=>c.dataset.negative).filter(Boolean))];
- if(customNegative)negatives.push(customNegative);
+ // Harmonise les variantes d’écriture puis déduplique chaque exclusion, même si elle vient de plusieurs effets.
+ const negativeAliases=new Map([
+  ['moustache','mustache'],['mustaches','mustache'],['moustaches','mustache'],
+  ['colour','color'],['colours','color'],['colors','color'],
+  ['grey','gray'],['greys','gray'],['grays','gray'],
+  ['watermarks','watermark'],['logos','logo'],['signatures','signature'],
+  ['captions','caption'],['pimples','pimple'],['blemishes','blemish'],
+  ['wrinkles','wrinkle'],['scars','scar'],['pores','pore']
+ ]);
+ const normalizeNegative=value=>{
+  let key=value.toLocaleLowerCase('en').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[’']/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');
+  key=negativeAliases.get(key)||key;
+  return key;
+ };
+ const negativeEntries=selected.flatMap(c=>(c.dataset.negative||'').split(/[;,\\n]+/)).concat(customNegative?customNegative.split(/[;,\\n]+'):[]);
+ const negatives=[],seenNegatives=new Set();
+ negativeEntries.forEach(entry=>{
+  const phrase=entry.trim();if(!phrase)return;
+  const key=normalizeNegative(phrase);
+  if(!key||seenNegatives.has(key))return;
+  seenNegatives.add(key);negatives.push(phrase);
+ });
  const technical=[];if(ratio==='custom')technical.push('Dimensions souhaitées : '+width+' × '+height+' px');
  if(fileFormat)technical.push('Format de fichier souhaité : '+fileFormat);
  technical.push(animation==='animated'?'Sortie animée / séquence animée':'Image fixe');if(transparent)technical.push('Fond transparent souhaité');
@@ -989,10 +1018,9 @@ function build(){
  document.getElementById('promptLength').textContent='Longueur du prompt positif : '+generated.positive.length+' caractères'+(generated.positive.length>4000?' — très long, pense à retirer les répétitions.':generated.positive.length>2000?' — prompt assez long.':' — longueur raisonnable.');
  countEl.textContent=selected.length+' effet'+(selected.length>1?'s':'')+' sélectionné'+(selected.length>1?'s':'');statusEl.textContent='';
 }
-document.getElementById('generate').addEventListener('click',build);
-['subject','preserve','customNegative','styleReference','pixelWidth','pixelHeight'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{if(generated.positive||generated.negative)build();}));
+['subject','preserve','customNegative','styleReference','pixelWidth','pixelHeight'].forEach(id=>document.getElementById(id).addEventListener('input',build));
 ['premiumDetails','premiumAvoid'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{if(generated.positive||generated.negative)build();}));
-document.getElementById('premiumTarget').addEventListener('change',()=>{if(generated.positive||generated.negative)build();});
+document.getElementById('premiumTarget').addEventListener('change',build);
 ['aspectRatio','fileFormat','animationMode','transparentBg'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{if(generated.positive||generated.negative)build();}));
 document.getElementById('resetTop').addEventListener('click',()=>document.getElementById('reset').click());
 document.getElementById('reset').addEventListener('click',()=>{
@@ -1042,10 +1070,12 @@ document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener
 document.querySelectorAll('#subject,#preserve,#customNegative,#styleReference,#aspectRatio,#pixelWidth,#pixelHeight,#fileFormat,#animationMode,#transparentBg,#renderProfile,#premiumTarget,#premiumDetails,#premiumAvoid,.local-zone-input').forEach(el=>{
  el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input',saveDraft);
 });
-checks.forEach(c=>c.addEventListener('change',saveDraft));
+checks.forEach(c=>c.addEventListener('change',()=>{saveDraft();build();}));
+document.addEventListener('input',e=>{if(e.target.matches('.local-zone-input'))build();});
 saveDraft();
 syncBoostButtons();
-if(restoredDraft){updateCompatibility();updateFormatCompatibility();build();}
+if(restoredDraft){updateCompatibility();updateFormatCompatibility();}
+build();
 
 checks.forEach(c=>c.addEventListener('change',()=>{
  const selected=checks.filter(x=>x.checked).length;
