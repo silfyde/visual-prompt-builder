@@ -990,7 +990,8 @@ function build(){
   key=negativeAliases.get(key)||key;
   return key;
  };
- const negativeEntries=selected.flatMap(c=>(c.dataset.negative||'').split(/[;,\n]+/)).concat(customNegative?customNegative.split(/[;,\n]+'):[]);
+ const splitNegative=value=>value.split(/[;,]+/).flatMap(part=>part.split(String.fromCharCode(10)));
+ const negativeEntries=selected.flatMap(c=>splitNegative(c.dataset.negative||'')).concat(customNegative?splitNegative(customNegative):[]);
  const negatives=[],seenNegatives=new Set();
  negativeEntries.forEach(entry=>{
   const phrase=entry.trim();if(!phrase)return;
