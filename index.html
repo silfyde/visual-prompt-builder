@@ -510,6 +510,7 @@ details.category[hidden]{display:none!important}
 <label class="effect"><input type="checkbox" data-negative="overprocessed image, excessive sharpening, harsh clarity, oversaturated colors"><span><strong>Surtraitement</strong><small>Évite les couleurs criardes, la netteté agressive et l'excès de retouches.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Surtraitement" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Surtraitement</strong><p>Évite les couleurs criardes, la netteté agressive et l'excès de retouches.</p><p class="effect-help-detail"></p></div></label>
 </div></details>
 </div>
+<div class="field" style="margin-top:18px"><label><input id="includeBaseNegatives" type="checkbox"> Ajouter les exclusions de base</label><small>Ajoute : unintended text, watermark, signature, compression artifacts. Désactivé par défaut.</small></div>
 <div class="field" style="margin-top:18px"><label for="customNegative">Exclusions personnelles (facultatif)</label><input id="customNegative" type="text" placeholder="Ex. : texte, watermark, logo…"><small>Ajoutées au négatif uniquement si tu renseignes ce champ.</small></div>
 <div class="controls"><button class="btn-reset-top" id="reset" type="button">Réinitialiser</button></div>
 </section>
@@ -923,6 +924,7 @@ function saveDraft(){
  const draft={
   fields:Object.fromEntries(['subject','preserve','customNegative','styleReference','aspectRatio','pixelWidth','pixelHeight','fileFormat','animationMode','premiumTarget','premiumDetails','premiumAvoid'].map(id=>[id,document.getElementById(id).value])),
   transparentBg:document.getElementById('transparentBg').checked,
+  includeBaseNegatives:document.getElementById('includeBaseNegatives').checked,
   selected:checks.map(c=>c.checked),
   boosted:[...boosted],
   boostedPlus:[...boostedPlus],
@@ -936,6 +938,7 @@ function restoreDraft(){
  const draft=readDraft();if(!draft)return false;
  if(draft.fields)Object.entries(draft.fields).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&typeof value==='string')el.value=value;});
  document.getElementById('transparentBg').checked=!!draft.transparentBg;
+ document.getElementById('includeBaseNegatives').checked=!!draft.includeBaseNegatives;
  if(Array.isArray(draft.selected))checks.forEach((c,i)=>c.checked===!!draft.selected[i]||(c.checked=!!draft.selected[i]));
  if(Array.isArray(draft.boosted))boosted=new Set(draft.boosted.filter(name=>typeof name==='string'));
  if(Array.isArray(draft.boostedPlus||draft.strictNegatives))boostedPlus=new Set((draft.boostedPlus||draft.strictNegatives).filter(name=>typeof name==='string'));
@@ -1305,7 +1308,8 @@ function build(){
  const splitNegative=value=>value.split(/[;,]+/).flatMap(part=>part.split(String.fromCharCode(10)));
  const baseNegatives=['unintended text','watermark','signature','compression artifacts'];
  const selectedNegativeEffects=selected.filter(c=>!c.dataset.positive&&c.dataset.negative).flatMap(c=>splitNegative(c.dataset.negative||''));
- const negativeEntries=baseNegatives.concat(selectedNegativeEffects,customNegative?splitNegative(customNegative):[]);
+ const includeBaseNegatives=document.getElementById('includeBaseNegatives').checked;
+ const negativeEntries=(includeBaseNegatives?baseNegatives:[]).concat(selectedNegativeEffects,customNegative?splitNegative(customNegative):[]);
  const strictEntries=[];
  const strictSections=new Map();
  priorityPlusEffects.forEach(c=>{
@@ -1393,6 +1397,7 @@ function build(){
  countEl.textContent=selected.length+' effet'+(selected.length>1?'s':'')+' sélectionné'+(selected.length>1?'s':'');statusEl.textContent='';
 }
 ['subject','preserve','customNegative','styleReference','pixelWidth','pixelHeight'].forEach(id=>document.getElementById(id).addEventListener('input',build));
+ document.getElementById('includeBaseNegatives').addEventListener('change',()=>{build();saveDraft();});
 ['premiumDetails','premiumAvoid'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{if(generated.positive||generated.negative)build();}));
 document.getElementById('premiumTarget').addEventListener('change',build);
 ['aspectRatio','fileFormat','animationMode','transparentBg'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{if(generated.positive||generated.negative)build();}));
@@ -1405,6 +1410,7 @@ document.getElementById('reset').addEventListener('click',()=>{
  document.getElementById('subject').value='';
  document.getElementById('preserve').value='';
  document.getElementById('customNegative').value='';
+ document.getElementById('includeBaseNegatives').checked=false;
  document.getElementById('aspectRatio').value='';
  document.getElementById('pixelWidth').value='';
  document.getElementById('pixelHeight').value='';
