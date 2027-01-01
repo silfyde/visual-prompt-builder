@@ -1396,25 +1396,16 @@ function build(){
  document.getElementById('promptLength').textContent='Longueur du prompt positif : '+generated.positive.length+' caractères'+(generated.positive.length>4000?' — très long, pense à retirer les répétitions.':generated.positive.length>2000?' — prompt assez long.':' — longueur raisonnable.');
  countEl.textContent=selected.length+' effet'+(selected.length>1?'s':'')+' sélectionné'+(selected.length>1?'s':'');statusEl.textContent='';
 }
-// Toute modification d'un champ qui influence le prompt reconstruit immédiatement l'aperçu.
-const liveTextFields=['subject','preserve','customNegative','styleReference','pixelWidth','pixelHeight','premiumDetails','premiumAvoid'];
-liveTextFields.forEach(id=>{
- const el=document.getElementById(id);
- const refresh=()=>{build();saveDraft();};
- el.addEventListener('input',refresh);
- el.addEventListener('change',refresh);
-});
-const liveChoiceFields=['includeBaseNegatives','premiumTarget','aspectRatio','fileFormat','animationMode','transparentBg'];
-liveChoiceFields.forEach(id=>{
- const el=document.getElementById(id);
- el.addEventListener('change',()=>{build();saveDraft();});
-});
-document.addEventListener('input',e=>{
- if(e.target.matches('.local-zone-input,.preserve-hues-input')){build();saveDraft();}
-});
-document.addEventListener('change',e=>{
- if(e.target.matches('.local-zone-input,.preserve-hues-input')){build();saveDraft();}
-});
+// Mise à jour centralisée : toute modification d'un champ de prompt reconstruit l'aperçu.
+const promptFieldSelector='#subject,#preserve,#customNegative,#styleReference,#pixelWidth,#pixelHeight,#premiumDetails,#premiumAvoid,#includeBaseNegatives,#premiumTarget,#aspectRatio,#fileFormat,#animationMode,#transparentBg,.local-zone-input,.preserve-hues-input';
+const refreshPromptFromField=e=>{
+ const field=e.target;
+ if(!(field instanceof Element)||!field.matches(promptFieldSelector))return;
+ build();
+ saveDraft();
+};
+document.addEventListener('input',refreshPromptFromField);
+document.addEventListener('change',refreshPromptFromField);
 document.getElementById('resetTop').addEventListener('click',()=>document.getElementById('reset').click());
 document.getElementById('reset').addEventListener('click',()=>{
  checks.forEach(c=>c.checked=false);
