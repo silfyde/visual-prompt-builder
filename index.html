@@ -137,6 +137,12 @@ footer{padding-top:24px}
 .library-transfer .profile-actions{margin-top:10px}
 .storage-warning{padding:9px 10px;border-left:3px solid #e6ad58;border-radius:0 8px 8px 0;background:rgba(105,65,23,.18)!important;color:#ffdda0!important}
 @media(max-width:650px){.library-transfer{padding:11px}.library-transfer .profile-actions{display:grid;grid-template-columns:1fr}.library-transfer button{width:100%}}
+
+.effect-search{margin:15px 0 10px;padding:13px;border:1px solid rgba(198,154,255,.28);border-radius:12px;background:rgba(12,10,37,.55)}
+.effect-search input{width:100%}
+.effect-search small{display:block;margin-top:6px;color:#c4bad8;font-size:.74rem;line-height:1.45}
+.effect-search #noEffectsMatch{padding:9px 10px;border-left:2px solid #e6ad58;background:rgba(105,65,23,.18);border-radius:0 7px 7px 0;color:#ffdda0}
+details.category[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -218,6 +224,12 @@ footer{padding-top:24px}
 <input id="importConfigFile" type="file" accept=".json,application/json" hidden>
 </div>
 <small>Choisis le nom de ton fichier avant l’export. L’extension .json sera ajoutée automatiquement. Le fichier contient les réglages nécessaires pour reconstituer la configuration sur un autre appareil ou la partager. L’import remplace la configuration actuellement affichée.</small>
+</div>
+<div class="field effect-search">
+<label for="effectSearch">Rechercher un effet</label>
+<input id="effectSearch" type="search" placeholder="Ex. : lumière, peau, couleurs, cinéma…">
+<small>La recherche filtre les effets par nom et description. Tu peux aussi afficher uniquement tes favoris.</small>
+<p id="noEffectsMatch" class="note" role="status" hidden>Aucun effet ne correspond à cette recherche.</p>
 </div>
 <div id="categories">
 <details class="category"><summary>🎚️ Niveau de réalisme</summary><div class="category-content">
@@ -678,9 +690,21 @@ checks.forEach(c=>{
 });
 function applyEffectFilter(){
  const mode=document.getElementById('effectFilter').value;
- checks.forEach(c=>{const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim();if(card)card.hidden=mode==='favorites'&&!favorites.has(name);});
+ const query=document.getElementById('effectSearch').value.trim().toLocaleLowerCase('fr');
+ checks.forEach(c=>{
+  const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim();
+  if(card){const matchesFavorite=mode!=='favorites'||favorites.has(name);const matchesSearch=!query||card.textContent.toLocaleLowerCase('fr').includes(query);card.hidden=!(matchesFavorite&&matchesSearch);}
+ });
+ document.querySelectorAll('#categories details.category').forEach(category=>{
+  const hasVisible=[...category.querySelectorAll('.effect')].some(card=>!card.hidden);
+  category.hidden=!hasVisible;
+  if(query&&hasVisible)category.open=true;
+ });
+ const anyVisible=checks.some(c=>!c.closest('.effect')?.hidden);
+ document.getElementById('noEffectsMatch').hidden=anyVisible;
 }
 document.getElementById('effectFilter').addEventListener('change',applyEffectFilter);
+document.getElementById('effectSearch').addEventListener('input',applyEffectFilter);
 document.getElementById('clearEffects').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);boosted.clear();saveBoosts();syncBoostButtons();document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');updateCompatibility();saveDraft();if(generated.positive||generated.negative)build();else{countEl.textContent='0 effet sélectionné';}});
 const profiles={
  photo:['Photoréalisme','Photographie éditoriale','Lumière diffuse','Perspective naturelle','Détails de surface maîtrisés'],
