@@ -212,7 +212,7 @@ details.category[hidden]{display:none!important}
 <div class="format-options">
 <label class="inline-option"><input id="transparentBg" type="checkbox"> Fond transparent</label>
 <div class="field"><label for="fileFormat">Format de fichier</label><select id="fileFormat"><option value="">Non spécifié</option><option value="PNG">PNG</option><option value="JPEG">JPEG</option><option value="WebP">WebP</option><option value="GIF">GIF</option><option value="APNG">APNG animé</option></select></div>
-<div class="field"><label for="animationMode">Animation</label><select id="animationMode"><option value="still">Image fixe</option><option value="animated">Animation / séquence animée</option></select></div>
+<div class="field"><label for="animationMode">Animation</label><select id="animationMode"><option value="">Non spécifiée</option><option value="animated">Animation / séquence animée</option></select></div>
 </div>
 <p class="note">La transparence dépend du format et de l'outil de génération. Le GIF animé utilise une transparence limitée ; le PNG convient aux images fixes, l'APNG ou WebP animé sont souvent plus adaptés si l'outil les accepte.</p>
 </div>
@@ -834,18 +834,18 @@ addLocalFields();
 
 // Renforcement individuel des effets : priorité textuelle explicite dans le prompt.
 const boostKey='visualPromptBuilderBoostsV1';
-const strictKey='visualPromptBuilderStrictNegativesV1';
+const strictKey='visualPromptBuilderBoostsPlusV1';
 function readSet(key){try{const value=JSON.parse(localStorage.getItem(key)||'[]');return new Set(Array.isArray(value)?value.filter(v=>typeof v==='string'):[])}catch{return new Set()}}
-let boosted=readSet(boostKey),strictNegatives=readSet(strictKey);
+let boosted=readSet(boostKey),boostedPlus=readSet(strictKey);
 function saveBoosts(){try{localStorage.setItem(boostKey,JSON.stringify([...boosted]))}catch{statusEl.textContent='Impossible d’enregistrer les renforcements sur cet appareil.';}}
-function saveStrictNegatives(){try{localStorage.setItem(strictKey,JSON.stringify([...strictNegatives]))}catch{statusEl.textContent='Impossible d’enregistrer les exclusions strictes sur cet appareil.';}}
-function syncEffectModes(){checks.forEach(c=>{const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim(),boost=card?.querySelector('.effect-boost'),negative=card?.querySelector('.effect-negative');if(boost){boost.disabled=!c.checked;boost.setAttribute('aria-pressed',String(!!name&&boosted.has(name)));boost.textContent=boosted.has(name)?'Renforcé':'Renforcer';}if(negative){negative.disabled=!c.checked;negative.setAttribute('aria-pressed',String(!!name&&strictNegatives.has(name)));negative.textContent=strictNegatives.has(name)?'Exclusion renforcée active':'Exclusion renforcée';}});}
+function saveBoostsPlus(){try{localStorage.setItem(strictKey,JSON.stringify([...boostedPlus]))}catch{statusEl.textContent='Impossible d’enregistrer les renforcements + sur cet appareil.';}}
+function syncEffectModes(){checks.forEach(c=>{const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim(),boost=card?.querySelector('.effect-boost'),negative=card?.querySelector('.effect-negative');if(boost){boost.disabled=!c.checked;boost.setAttribute('aria-pressed',String(!!name&&boosted.has(name)));boost.textContent=boosted.has(name)?'Renforcé':'Renforcer';}if(negative){negative.disabled=!c.checked;negative.setAttribute('aria-pressed',String(!!name&&boostedPlus.has(name)));negative.textContent=boostedPlus.has(name)?'Renforcement + actif':'Renforcement +';}});}
 function syncBoostButtons(){syncEffectModes();}
 
 checks.forEach(c=>{const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim(),description=card?.querySelector('span');if(!card||!name||!description)return;
  const actions=document.createElement('div');actions.className='effect-actions';
  const btn=document.createElement('button');btn.type='button';btn.className='effect-boost';btn.setAttribute('aria-label','Renforcer la priorité visuelle : '+name);btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!c.checked)return;if(boosted.has(name))boosted.delete(name);else boosted.add(name);saveBoosts();syncEffectModes();build();saveDraft();});actions.appendChild(btn);
- if(c.dataset.negative){const neg=document.createElement('button');neg.type='button';neg.className='effect-negative';neg.setAttribute('aria-label','Activer les exclusions strictes : '+name);neg.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!c.checked)return;if(strictNegatives.has(name))strictNegatives.delete(name);else strictNegatives.add(name);saveStrictNegatives();syncEffectModes();build();saveDraft();});actions.appendChild(neg);}
+ if(c.dataset.positive){const neg=document.createElement('button');neg.type='button';neg.className='effect-negative';neg.setAttribute('aria-label','Activer le renforcement plus : '+name);neg.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!c.checked)return;if(boostedPlus.has(name))boostedPlus.delete(name);else boostedPlus.add(name);saveBoostsPlus();syncEffectModes();build();saveDraft();});actions.appendChild(neg);}
  card.appendChild(actions);
 });
 // Restauration du brouillon local : aucune donnée n'est envoyée à un serveur.
@@ -857,7 +857,7 @@ function saveDraft(){
   transparentBg:document.getElementById('transparentBg').checked,
   selected:checks.map(c=>c.checked),
   boosted:[...boosted],
-  strictNegatives:[...strictNegatives],
+  boostedPlus:[...boostedPlus],
   zones:[...document.querySelectorAll('.local-zone-input')].map(i=>i.value),
   renderProfile:document.getElementById('renderProfile').value
  };
@@ -869,7 +869,7 @@ function restoreDraft(){
  document.getElementById('transparentBg').checked=!!draft.transparentBg;
  if(Array.isArray(draft.selected))checks.forEach((c,i)=>c.checked===!!draft.selected[i]||(c.checked=!!draft.selected[i]));
  if(Array.isArray(draft.boosted))boosted=new Set(draft.boosted.filter(name=>typeof name==='string'));
- if(Array.isArray(draft.strictNegatives))strictNegatives=new Set(draft.strictNegatives.filter(name=>typeof name==='string'));
+ if(Array.isArray(draft.boostedPlus||draft.strictNegatives))boostedPlus=new Set((draft.boostedPlus||draft.strictNegatives).filter(name=>typeof name==='string'));
  if(Array.isArray(draft.zones))document.querySelectorAll('.local-zone-input').forEach((el,i)=>{el.value=typeof draft.zones[i]==='string'?draft.zones[i]:'';});
  if(typeof draft.renderProfile==='string')document.getElementById('renderProfile').value=draft.renderProfile;
  document.getElementById('pixelDimensions').hidden=document.getElementById('aspectRatio').value!=='custom';
@@ -924,7 +924,7 @@ document.getElementById('toggleCategories').addEventListener('click',()=>{
 });
 document.getElementById('effectFilter').addEventListener('change',applyEffectFilter);
 document.getElementById('effectSearch').addEventListener('input',applyEffectFilter);
-document.getElementById('clearEffects').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);boosted.clear();strictNegatives.clear();saveBoosts();saveStrictNegatives();syncEffectModes();document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');updateCompatibility();saveDraft();if(generated.positive||generated.negative)build();else{countEl.textContent='0 effet sélectionné';}});
+document.getElementById('clearEffects').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);boosted.clear();boostedPlus.clear();saveBoosts();saveBoostsPlus();syncEffectModes();document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');updateCompatibility();saveDraft();if(generated.positive||generated.negative)build();else{countEl.textContent='0 effet sélectionné';}});
 const profiles={
  photo:['Photoréalisme','Photographie éditoriale','Lumière diffuse','Perspective naturelle','Détails de surface maîtrisés'],
  cinema:['Photoréalisme','Photographie cinématographique','Éclairage cinématographique','Color grading cinéma','Plans distincts','Contraste chaud / froid'],
@@ -1044,7 +1044,7 @@ document.getElementById('importLibraryFile').addEventListener('change',async e=>
  e.target.value='';
 });
 
-checks.forEach(c=>c.addEventListener('change',()=>{updateCompatibility();const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim();if(!c.checked&&name){boosted.delete(name);strictNegatives.delete(name);saveBoosts();saveStrictNegatives();}syncEffectModes();saveDraft();build();}));
+checks.forEach(c=>c.addEventListener('change',()=>{updateCompatibility();const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim();if(!c.checked&&name){boosted.delete(name);boostedPlus.delete(name);saveBoosts();saveBoostsPlus();}syncEffectModes();saveDraft();build();}));
 document.querySelectorAll('.local-zone-input').forEach(i=>i.addEventListener('input',updateCompatibility));
 updateCompatibility();
 
@@ -1108,14 +1108,68 @@ function build(){
  ];
  const selectedNames=selected.map(c=>c.closest('.effect')?.querySelector('strong')?.textContent.trim()).filter(Boolean);
  const redundancyMessages=redundantPairs.filter(([a,b])=>selectedNames.includes(a)&&selectedNames.includes(b)).map(x=>x[2]);
- const positives=[];
+ const harmonizedGroups={
+  hair:{section:'MATIÈRES & SURFACES',base:'natural, highly realistic hair with coherent hairline, growth direction, density, volume and layered individual strands',members:{
+   'Réalisme des cheveux':'believable highlights and subtle color variation',
+   'Mèches individuelles':'clearly separated, individually readable strands and natural hair flow',
+   'Textures humaines, identité stylisée':'realistic hair texture while preserving the character’s stylized identity'
+  }},
+  skin:{section:'MATIÈRES & SURFACES',base:'natural, coherent skin rendering with realistic surface texture and facial detail',members:{
+   'Micro-détails de peau':'fine natural pores and subtle vellus hair',
+   'Détails du visage':'subtle lip texture, natural skin folds and refined facial details',
+   'Portrait beauté':'flattering, controlled skin lighting and polished beauty-portrait presentation'
+  }},
+  detail:{section:'FINITION & QUALITÉ',base:'highly defined image with precise focus, clean edges and controlled fine surface detail',members:{
+   'Haute résolution':'high-resolution impression and finely resolved details',
+   'Netteté précise':'crisp focus and precise contours on the specified zone',
+   'Clarté maîtrisée':'controlled local contrast without harsh edge enhancement',
+   'Micro-textures':'subtle, material-appropriate micro-textures',
+   'Détails de surface maîtrisés':'selective enhancement while preserving natural texture scale',
+   'Contours anticrénelés':'clean, smooth anti-aliased edges'
+  }},
+  grading:{section:'COULEURS & ÉTALONNAGE',base:'coherent, intentional color grading with balanced tonal relationships',members:{
+   'Color grading cinéma':'cinematic color treatment',
+   'Étalonnage professionnel':'professional, consistent color grading',
+   'Harmonie chromatique équilibrée':'clearly differentiated dominant, secondary and accent hues with coherent subject-background separation',
+   'Couleurs riches':'deep, nuanced and balanced color density',
+   'Saturation maîtrisée':'controlled saturation and nuanced color separation'
+  }},
+  premium:{section:'FINITION & QUALITÉ',base:'cohesive high-end visual production quality with refined materials, lighting and finish',members:{
+   'CGI haut de gamme':'polished high-end computer-generated imagery',
+   'Rendu jeu vidéo AAA':'next-generation AAA game visual quality',
+   'Finition premium':'refined character and environment details with cohesive production polish',
+   'Finition luxe':'restrained luxury presentation and refined craftsmanship'
+  }},
+  materials:{section:'MATIÈRES & SURFACES',base:'physically plausible material response to light and environment',members:{
+   'PBR':'physically based material rendering',
+   'Rendu temps réel':'consistent real-time material response and reflections',
+   'Métal réaliste':'believable metallic surface and reflections',
+   'Chrome poli':'polished mirror-finish chrome with crisp environment reflections',
+   'Réflexions spéculaires':'accurate, material-dependent specular highlights'
+  }}
+ };
+ const effectToGroup=new Map();
+ Object.entries(harmonizedGroups).forEach(([key,group])=>Object.keys(group.members).forEach(name=>effectToGroup.set(name,key)));
+ const activeHarmonized=new Map();
  selected.forEach(c=>{
   if(!c.dataset.positive)return;
+  const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim();
+  const groupKey=effectToGroup.get(name);
+  if(groupKey){
+   const group=harmonizedGroups[groupKey];
+   if(!activeHarmonized.has(groupKey))activeHarmonized.set(groupKey,new Set());
+   activeHarmonized.get(groupKey).add(group.members[name]);
+   return;
+  }
   const category=[...document.querySelectorAll('details.category')].indexOf(c.closest('details.category'));
   const section=sectionForCategory.get(category)||'FINITION & QUALITÉ';
   const fragment=c.dataset.positive.trim();
   const normalized=fragment.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   if(!seenFragments.has(normalized)){grouped.get(section).push(fragment);seenFragments.add(normalized);}
+ });
+ activeHarmonized.forEach((members,key)=>{
+  const group=harmonizedGroups[key];
+  grouped.get(group.section).push(group.base+(members.size?'; '+[...members].join('; '):''));
  });
  const zoneInstructions=[];
  selected.forEach(c=>{const zone=c.closest('.effect')?.querySelector('.local-zone-input')?.value.trim();if(zone&&c.dataset.positive){const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim()||'selected effect';zoneInstructions.push('Apply '+name+' to '+zone+' only');}});
@@ -1140,6 +1194,7 @@ function build(){
   grouped.get('FINITION & QUALITÉ').push('premium detail enhancement focused on '+target+(premiumDetails?': '+premiumDetails:'')+(premiumAvoid?'; explicitly avoid adding: '+premiumAvoid:''));
  }
  const priorityNames=selected.map(c=>c.closest('.effect')?.querySelector('strong')?.textContent.trim()).filter(name=>name&&boosted.has(name));
+ const priorityPlusNames=selected.map(c=>c.closest('.effect')?.querySelector('strong')?.textContent.trim()).filter(name=>name&&boostedPlus.has(name));
 
  // Harmonise les variantes d’écriture puis déduplique chaque exclusion, même si elle vient de plusieurs effets.
  const negativeAliases=new Map([
@@ -1157,8 +1212,8 @@ function build(){
  };
  const splitNegative=value=>value.split(/[;,]+/).flatMap(part=>part.split(String.fromCharCode(10)));
  const baseNegatives=['unintended text','watermark','signature','compression artifacts'];
- const strictEntries=selected.filter(c=>strictNegatives.has(c.closest('.effect')?.querySelector('strong')?.textContent.trim())).flatMap(c=>splitNegative(c.dataset.negative||''));
- const negativeEntries=baseNegatives.concat(strictEntries,customNegative?splitNegative(customNegative):[]);
+ const selectedNegativeEffects=selected.filter(c=>!c.dataset.positive&&c.dataset.negative).flatMap(c=>splitNegative(c.dataset.negative||''));
+ const negativeEntries=baseNegatives.concat(selectedNegativeEffects,customNegative?splitNegative(customNegative):[]);
  const negatives=[],seenNegatives=new Set();
  negativeEntries.forEach(entry=>{
   const phrase=entry.trim();if(!phrase)return;
@@ -1168,11 +1223,11 @@ function build(){
  });
  const technical=[];if(ratio==='custom')technical.push('Dimensions souhaitées : '+width+' × '+height+' px');
  if(fileFormat)technical.push('Format de fichier souhaité : '+fileFormat);
- technical.push(animation==='animated'?'Sortie animée / séquence animée':'Image fixe');if(transparent)technical.push('Fond transparent souhaité');
+ if(animation==='animated')technical.push('Sortie animée / séquence animée');if(transparent)technical.push('Fond transparent souhaité');
  const promptParts=[];
  if(subject)promptParts.push('SUJET PRINCIPAL\n'+subject);
  if(preserve)promptParts.push('ÉLÉMENTS À PRÉSERVER\nPreserve: '+preserve);
- if(priorityNames.length)promptParts.push('PRIORITÉS VISUELLES RENFORCÉES\nGive these selected elements clearly stronger visual emphasis and prominence than the other requested effects: '+priorityNames.join(', ')+'. Preserve the other selected effects, but make these priorities stand out.');
+ if(priorityNames.length||priorityPlusNames.length)promptParts.push('HIÉRARCHIE DES PRIORITÉS VISUELLES\nGive the following selected visual instructions higher priority without repeating or changing their content. Reinforced: '+(priorityNames.length?priorityNames.join(', '):'none')+'. Reinforcement plus (highest priority): '+(priorityPlusNames.length?priorityPlusNames.join(', '):'none')+'. Preserve all other selected instructions.');
  sectionOrder.forEach(([label])=>{const fragments=grouped.get(label);if(fragments.length)promptParts.push(label+'\n'+[...new Set(fragments)].join(', '));});
  if(zoneInstructions.length)promptParts.push('ZONAGE\n'+zoneInstructions.join('; '));
  generated={positive:promptParts.join('\n\n'),negative:[...new Set(negatives)].join(', '),technical:technical.join(' · ')};
@@ -1204,7 +1259,7 @@ document.getElementById('reset').addEventListener('click',()=>{
  document.getElementById('pixelHeight').value='';
  document.getElementById('pixelDimensions').hidden=true;
  document.getElementById('fileFormat').value='';
- document.getElementById('animationMode').value='still';
+ document.getElementById('animationMode').value='';
  document.getElementById('transparentBg').checked=false;
  document.getElementById('styleReference').value='';
  document.getElementById('premiumTarget').value='both';
