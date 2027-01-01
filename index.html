@@ -297,7 +297,13 @@ footer{padding-top:24px}
 <div class="output-head"><h3>Prompt négatif</h3><button class="btn-secondary copy" data-copy="negative">Copier</button></div>
 <p class="output-text" id="negative"></p>
 </div>
+<div class="output-block" id="technicalBlock" hidden>
+<div class="output-head"><h3>Paramètres techniques</h3><button class="btn-secondary copy" data-copy="technical">Copier</button></div>
+<p class="output-text" id="technical"></p>
+<small class="note">Ces paramètres sont des indications pour le modèle, pas une garantie de format ou de dimensions.</small>
+</div>
 <p class="note" id="negativeNote">Aucun prompt négatif n'est nécessaire pour le moment.</p>
+<p class="note" id="promptLength" aria-live="polite">Longueur du prompt : 0 caractère.</p>
 <p class="status" id="status" aria-live="polite"></p>
 </section>
 </div>
@@ -311,7 +317,7 @@ const negativeBlock=document.getElementById('negativeBlock');
 const negativeNote=document.getElementById('negativeNote');
 const countEl=document.getElementById('count');
 const statusEl=document.getElementById('status');
-let generated={positive:'',negative:''};
+let generated={positive:'',negative:'',technical:''};
 
 const effectHelpText={
   "Photoréalisme": "À choisir quand tu veux que l'image puisse passer pour une photographie. Le modèle cherchera des matières, une lumière et des proportions plausibles. Ce choix ne signifie pas forcément une image terne : tu peux garder une direction artistique forte.",
@@ -449,7 +455,7 @@ function updateCompatibility(){
  document.querySelectorAll('.compat-warning').forEach(n=>n.remove());
  const selected=checks.filter(c=>c.checked && c.dataset.conflict);
  conflictPairs.forEach(([a,b,message])=>{
-  const left=selected.find(c=>c.dataset.conflict.split(/\s+/).includes(a)), right=selected.find(c=>c.dataset.conflict.split(/\\s+/).includes(b));
+  const left=selected.find(c=>c.dataset.conflict.split(/\s+/).includes(a)), right=selected.find(c=>c.dataset.conflict.split(/\s+/).includes(b));
   if(!left || !right) return;
   const leftZone=left.closest('.effect')?.querySelector('.local-zone-input')?.value.trim();
   const rightZone=right.closest('.effect')?.querySelector('.local-zone-input')?.value.trim();
@@ -498,37 +504,34 @@ function build(){
  const preserve=document.getElementById('preserve').value.trim();
  const customNegative=document.getElementById('customNegative').value.trim();
  const positives=selected.map(c=>c.dataset.positive).filter(Boolean);
- const ratio=ratioEl.value;
- const fileFormat=document.getElementById('fileFormat').value;
- const animation=document.getElementById('animationMode').value;
- const transparent=document.getElementById('transparentBg').checked;
+ const ratio=ratioEl.value,fileFormat=document.getElementById('fileFormat').value;
+ const animation=document.getElementById('animationMode').value,transparent=document.getElementById('transparentBg').checked;
  const styleReference=document.getElementById('styleReference').value.trim();
- if(ratio==='custom'){
-  const w=document.getElementById('pixelWidth').value.trim(),h=document.getElementById('pixelHeight').value.trim();
-  if(w && h) positives.push('output dimensions '+w+' x '+h+' pixels');
- }else if(ratio) positives.push('aspect ratio '+ratio);
- if(fileFormat) positives.push('file format '+fileFormat);
- if(transparent) positives.push('transparent background, isolated subject, clean alpha channel');
- if(animation==='animated') positives.push('animated output, consistent character and scene across frames');
- if(styleReference) positives.push('art direction inspired by '+styleReference+', capture its broad visual characteristics');
+ const width=document.getElementById('pixelWidth').value.trim(),height=document.getElementById('pixelHeight').value.trim();
+ if(ratio==='custom'&&(!width||!height||Number(width)<1||Number(height)<1||Number(width)>20000||Number(height)>20000)){
+  statusEl.textContent='Renseigne une largeur et une hauteur valides (1 à 20 000 px) pour le format personnalisé.';
+  document.getElementById('pixelDimensions').hidden=false;return;
+ }
+ if(ratio&&ratio!=='custom')positives.push('aspect ratio '+ratio);
+ if(transparent)positives.push('transparent background where supported');
+ if(animation==='animated')positives.push('animated output, consistent character and scene across frames');
+ if(styleReference)positives.push('art direction inspired by '+styleReference+', capture its broad visual characteristics');
  const negatives=[...new Set(selected.map(c=>c.dataset.negative).filter(Boolean))];
- selected.forEach(c=>{
-  const zone=c.closest('.effect')?.querySelector('.local-zone-input')?.value.trim();
-  if(zone && c.dataset.positive){const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim()||'selected effect';positives.push('limit '+name+' to '+zone+' only');}
- });
- if(subject) positives.unshift(subject);
- if(preserve) positives.push('preserve '+preserve);
- if(customNegative) negatives.push(customNegative);
- generated={positive:positives.join(', '),negative:[...new Set(negatives)].join(', ')};
+ selected.forEach(c=>{const zone=c.closest('.effect')?.querySelector('.local-zone-input')?.value.trim();if(zone&&c.dataset.positive){const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim()||'selected effect';positives.push('limit '+name+' to '+zone+' only');}});
+ if(subject)positives.unshift(subject);if(preserve)positives.push('preserve '+preserve);if(customNegative)negatives.push(customNegative);
+ const technical=[];if(ratio==='custom')technical.push('Dimensions souhaitées : '+width+' × '+height+' px');
+ if(fileFormat)technical.push('Format de fichier souhaité : '+fileFormat);
+ technical.push(animation==='animated'?'Sortie animée / séquence animée':'Image fixe');if(transparent)technical.push('Fond transparent souhaité');
+ generated={positive:positives.join(', '),negative:[...new Set(negatives)].join(', '),technical:technical.join(' · ')};
  positiveEl.textContent=generated.positive||'Ajoute une description ou sélectionne au moins un effet.';
- positiveEl.classList.toggle('empty',!generated.positive);
- negativeBlock.hidden=!generated.negative;
- negativeEl.textContent=generated.negative;
- negativeNote.hidden=!!generated.negative;
- countEl.textContent=selected.length+' effet'+(selected.length>1?'s':'')+' sélectionné'+(selected.length>1?'s':'');
- statusEl.textContent='';
+ positiveEl.classList.toggle('empty',!generated.positive);negativeBlock.hidden=!generated.negative;negativeEl.textContent=generated.negative;negativeNote.hidden=!!generated.negative;
+ document.getElementById('technicalBlock').hidden=!generated.technical;document.getElementById('technical').textContent=generated.technical;
+ document.getElementById('promptLength').textContent='Longueur du prompt positif : '+generated.positive.length+' caractères'+(generated.positive.length>4000?' — très long, pense à retirer les répétitions.':generated.positive.length>2000?' — prompt assez long.':' — longueur raisonnable.');
+ countEl.textContent=selected.length+' effet'+(selected.length>1?'s':'')+' sélectionné'+(selected.length>1?'s':'');statusEl.textContent='';
 }
 document.getElementById('generate').addEventListener('click',build);
+['subject','preserve','customNegative','styleReference','pixelWidth','pixelHeight'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{if(generated.positive||generated.negative)build();}));
+['aspectRatio','fileFormat','animationMode','transparentBg'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{if(generated.positive||generated.negative)build();}));
 document.getElementById('reset').addEventListener('click',()=>{
  checks.forEach(c=>c.checked=false);
  document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');
@@ -545,10 +548,13 @@ document.getElementById('reset').addEventListener('click',()=>{
  document.getElementById('transparentBg').checked=false;
  document.getElementById('styleReference').value='';
  updateFormatCompatibility();
- generated={positive:'',negative:''};
+ generated={positive:'',negative:'',technical:''};
  positiveEl.textContent='Ton prompt positif apparaîtra ici.';
  positiveEl.classList.add('empty');
  negativeBlock.hidden=true;
+ document.getElementById('technicalBlock').hidden=true;
+ document.getElementById('technical').textContent='';
+ document.getElementById('promptLength').textContent='Longueur du prompt positif : 0 caractère.';
  negativeNote.hidden=false;
  negativeNote.textContent='Aucun prompt négatif n\'est nécessaire pour le moment.';
  countEl.textContent='0 effet sélectionné';
@@ -558,7 +564,7 @@ document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener
  const key=button.dataset.copy;
  const value=generated[key];
  if(!value){statusEl.textContent='Rien à copier pour le moment.';return;}
- try{const heading=key==='positive'?'Positive Prompt:':'Negative Prompt:';await navigator.clipboard.writeText(heading+'\n'+value);statusEl.textContent=(key==='positive'?'Positive':'Negative')+' Prompt copié.';}
+ try{const heading=key==='positive'?'Positive Prompt:':key==='negative'?'Negative Prompt:':'Technical Settings:';await navigator.clipboard.writeText(heading+'\n'+value);statusEl.textContent=(key==='positive'?'Positive':'Negative')+' Prompt copié.';}
  catch{statusEl.textContent='La copie automatique a échoué. Sélectionne le texte pour le copier.';}
 }));
 checks.forEach(c=>c.addEventListener('change',()=>{
