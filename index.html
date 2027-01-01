@@ -822,7 +822,7 @@ function downloadConfiguration(data,filename){
 document.getElementById('exportConfig').addEventListener('click',()=>{
  const data=getConfiguration();
  let filename=document.getElementById('exportFileName').value.trim()||'ma-configuration-visuelle';
- filename=filename.replace(/[\\\\/:*?"<>|]+/g,'-').replace(/\\s+/g,'-').replace(/\\.json$/i,'').replace(/^-+|-+$/g,'')||'ma-configuration-visuelle';
+ filename=filename.replace(/[\\\\/:*?"<>|]+/g,'-').replace(/\s+/g,'-').replace(/\\.json$/i,'').replace(/^-+|-+$/g,'')||'ma-configuration-visuelle';
  downloadConfiguration(data,filename+'.json');
  statusEl.textContent='Fichier « '+filename+'.json » exporté.';
 });
@@ -986,11 +986,11 @@ function build(){
   ['wrinkles','wrinkle'],['scars','scar'],['pores','pore']
  ]);
  const normalizeNegative=value=>{
-  let key=value.toLocaleLowerCase('en').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[’']/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');
+  let key=value.toLocaleLowerCase('en').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
   key=negativeAliases.get(key)||key;
   return key;
  };
- const negativeEntries=selected.flatMap(c=>(c.dataset.negative||'').split(/[;,\\n]+/)).concat(customNegative?customNegative.split(/[;,\\n]+'):[]);
+ const negativeEntries=selected.flatMap(c=>(c.dataset.negative||'').split(/[;,\n]+/)).concat(customNegative?customNegative.split(/[;,\n]+'):[]);
  const negatives=[],seenNegatives=new Set();
  negativeEntries.forEach(entry=>{
   const phrase=entry.trim();if(!phrase)return;
