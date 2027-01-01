@@ -141,6 +141,13 @@ footer{padding-top:24px}
 <small>Indique une œuvre ou un univers précis pour guider le rendu, sans demander une copie exacte d'une image existante.</small>
 </div>
 
+<div class="builder-tools">
+<label for="effectFilter">Affichage des effets</label>
+<select id="effectFilter"><option value="all">Tous les effets</option><option value="favorites">Mes favoris uniquement</option></select>
+<label for="renderProfile">Profil de départ</label>
+<select id="renderProfile"><option value="">Choisir un profil…</option><option value="photo">Photographie réaliste</option><option value="cinema">Cinématique</option><option value="anime">Illustration anime</option><option value="cgi">CGI / 3D</option></select>
+<button type="button" class="btn-secondary" id="clearEffects">Tout désélectionner</button>
+</div>
 <div id="categories">
 <details class="category"><summary>🎚️ Niveau de réalisme</summary><div class="category-content">
 <label class="effect"><input type="checkbox" data-positive="photorealistic rendering, lifelike visual details" data-conflict="style:realism" data-localizable="true"><span><strong>Photoréalisme</strong><small>Aspect proche d'une photographie, avec lumière, matières et détails crédibles.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Photoréalisme" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Photoréalisme</strong><p>Aspect proche d'une photographie, avec lumière, matières et détails crédibles.</p><p class="effect-help-detail"></p></div></label>
@@ -469,6 +476,39 @@ function updateCompatibility(){
 }
 addEffectHelp();
 addLocalFields();
+
+// Favoris locaux au navigateur : aucun compte ni serveur requis.
+const favoriteKey='visualPromptBuilderFavoritesV1';
+function readFavorites(){try{return JSON.parse(localStorage.getItem(favoriteKey)||'[]')}catch{return []}}
+let favorites=new Set(readFavorites());
+function saveFavorites(){try{localStorage.setItem(favoriteKey,JSON.stringify([...favorites]))}catch{statusEl.textContent='Impossible d’enregistrer les favoris sur cet appareil.';}}
+checks.forEach(c=>{
+ const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim();
+ if(!card||!name)return;
+ const star=document.createElement('button');star.type='button';star.className='effect-favorite';star.textContent=favorites.has(name)?'★':'☆';
+ star.setAttribute('aria-label',(favorites.has(name)?'Retirer des favoris : ':'Ajouter aux favoris : ')+name);
+ star.setAttribute('aria-pressed',String(favorites.has(name)));
+ star.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(favorites.has(name))favorites.delete(name);else favorites.add(name);saveFavorites();star.textContent=favorites.has(name)?'★':'☆';star.setAttribute('aria-pressed',String(favorites.has(name)));star.setAttribute('aria-label',(favorites.has(name)?'Retirer des favoris : ':'Ajouter aux favoris : ')+name);applyEffectFilter();});
+ card.appendChild(star);
+});
+function applyEffectFilter(){
+ const mode=document.getElementById('effectFilter').value;
+ checks.forEach(c=>{const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim();if(card)card.hidden=mode==='favorites'&&!favorites.has(name);});
+}
+document.getElementById('effectFilter').addEventListener('change',applyEffectFilter);
+document.getElementById('clearEffects').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');updateCompatibility();if(generated.positive||generated.negative)build();else{countEl.textContent='0 effet sélectionné';}});
+const profiles={
+ photo:['Photoréalisme','Photographie éditoriale','Lumière diffuse','Perspective naturelle'],
+ cinema:['Réalisme cinématographique','Photographie cinématographique','Éclairage cinématographique','Color grading cinéma','Plans distincts'],
+ anime:['Illustration anime','Détails réalistes des yeux','Proportions humaines naturelles'],
+ cgi:['CGI haut de gamme','Rendu temps réel PBR','PBR','Ambient occlusion','Haute résolution']
+};
+document.getElementById('renderProfile').addEventListener('change',e=>{
+ const profile=profiles[e.target.value];if(!profile)return;
+ checks.forEach(c=>{const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim();c.checked=profile.includes(name);});
+ updateCompatibility();build();
+});
+
 checks.forEach(c=>c.addEventListener('change',updateCompatibility));
 document.querySelectorAll('.local-zone-input').forEach(i=>i.addEventListener('input',updateCompatibility));
 updateCompatibility();
