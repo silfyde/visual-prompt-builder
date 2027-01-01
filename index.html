@@ -354,6 +354,8 @@ details.category[hidden]{display:none!important}
 <label class="effect"><input type="checkbox" data-positive="subtle rim lighting outlining the subject" data-localizable="true"><span><strong>Rim light</strong><small>Liseré lumineux autour du sujet.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Rim light" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Rim light</strong><p>Liseré lumineux autour du sujet.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="volumetric light beams, atmospheric light rays" data-negative="excessive bloom, blown-out highlights" data-localizable="true"><span><strong>Lumière volumétrique</strong><small>Rayons visibles dans l'atmosphère.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Lumière volumétrique" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Lumière volumétrique</strong><p>Rayons visibles dans l'atmosphère.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="soft realistic ambient occlusion"><span><strong>Ambient occlusion</strong><small>Ombres de contact et profondeur.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Ambient occlusion" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Ambient occlusion</strong><p>Ombres de contact et profondeur.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="stronger chiaroscuro contrast, clearly separated highlights and shadows, controlled shadow detail"><span><strong>Contraste clair-obscur renforcé</strong><small>Accentue la différence entre les zones lumineuses et les zones sombres.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Contraste clair-obscur renforcé" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Contraste clair-obscur renforcé</strong><p>Accentue la différence entre les zones lumineuses et les zones sombres pour donner plus de relief à l’image.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="balanced fill light on the face, lift facial shadows, preserve visible facial features while retaining the backlight and background lighting"><span><strong>Visage éclairci, ombres réduites</strong><small>Rend les traits du visage visibles malgré un éclairage venant de derrière.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Visage éclairci, ombres réduites" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Visage éclairci, ombres réduites</strong><p>Éclaircit le visage et atténue les ombres trop fortes dues au contre-jour, tout en conservant la lumière venant de derrière le personnage.</p><p class="effect-help-detail"></p></div></label>
 </div></details>
 
 <details class="category"><summary>🎨 Couleurs et étalonnage</summary><div class="category-content">
@@ -642,7 +644,7 @@ function addEffectHelp(){
   };
   if(card.querySelector('input[type="checkbox"]')?.dataset.negative){
    const exclusions=card.querySelector('input[type="checkbox"]').dataset.negative.split(',').map(x=>x.trim()).filter(Boolean).map(x=>negativeFrench[x.toLowerCase()]||x);
-   addHelpSection('Éléments exclus si « Exclusion stricte » est activée',exclusions.join(' · '));
+   addHelpSection('Éléments ajoutés au prompt négatif',exclusions.join(' · '));
   }
   const tradeoffs={
    'Micro-détails de peau':'Fait ressortir pores et duvet. À l’inverse, la peau peut paraître moins lisse ; évite de le cumuler avec un lissage marqué sur la même zone.',
@@ -656,7 +658,111 @@ function addEffectHelp(){
    'Faible profondeur de champ':'Isole le sujet en floutant les plans hors mise au point. En contrepartie, les détails du décor peuvent disparaître ; ne la combine pas avec un arrière-plan entièrement net sur la même zone.',
    'Manga noir et blanc':'Impose encrage et valeurs monochromes. Les couleurs ne seront pas conservées sur la zone concernée.',
    'Cel-shading':'Remplace les dégradés continus par des aplats d’ombre. Cela réduit le rendu photographique des surfaces traitées.',
-   'Rendu pictural':'Les coups de pinceau et la matière peinte deviennent visibles. En contrepartie, les détails peuvent sembler moins photographiques ou moins nets.'
+   'Rendu pictural':'Les coups de pinceau et la matière peinte deviennent visibles. En contrepartie, les détails peuvent sembler moins photographiques ou moins nets.',
+   'Photoréalisme':'Les choix très graphiques ou les textures volontairement simplifiées peuvent être atténués. Le résultat dépend aussi de la précision de la description du sujet.',
+   'Hyperréalisme':'Les petits défauts et textures peuvent être exagérés, surtout sur les visages. Le rendu peut sembler trop dur si tu recherches une apparence douce.',
+   'Semi-réaliste':'Un réalisme trop poussé peut effacer la stylisation ; un style graphique trop fort peut au contraire réduire les détails réalistes.',
+   'Réalisme stylisé':'Les formes simplifiées peuvent perdre certains détails anatomiques ou matériels. Évite de le combiner avec des demandes de fidélité photographique absolue.',
+   'Réalisme cinématographique':'Le contraste et l’ambiance peuvent prendre le dessus sur la lisibilité. Surveille les visages et les détails dans les zones sombres.',
+   'Réalisme doux':'Les contours et petits détails peuvent être moins marqués. À éviter si tu veux une image très tranchante ou des textures fortement détaillées.',
+   'CGI haut de gamme':'Les surfaces peuvent devenir trop propres ou lisses. Ajoute des traces d’usage si tu veux éviter un aspect neuf ou artificiel.',
+   'Rendu jeu vidéo AAA':'Le résultat peut prendre une apparence de personnage de jeu plutôt que de photographie. Cela peut aussi pousser vers une finition très polie.',
+   'Esthétique Unreal Engine 5':'Peut donner un aspect de rendu 3D de jeu, même si ce n’est pas l’intention. Ne garantit pas l’utilisation réelle du moteur.',
+   'Cinématique de jeu':'Le cadrage dramatique et les effets de scène peuvent dominer le sujet. Précise si tu veux une image fixe plutôt qu’une capture de jeu.',
+   '3D stylisée':'Les formes et proportions peuvent s’éloigner du réel. À limiter si tu veux conserver une anatomie strictement réaliste.',
+   'Rendu temps réel':'Les matériaux peuvent sembler trop uniformes si leur nature n’est pas précisée. Le terme ne définit pas à lui seul une direction artistique.',
+   'Sculpt 3D détaillé':'Les volumes peuvent paraître sculptés ou figés. Moins adapté si tu recherches une photo spontanée ou une pose naturelle.',
+   'Adaptation réaliste fidèle':'La transposition réaliste peut modifier de petits détails du design d’origine. Décris les éléments qui ne doivent surtout pas changer.',
+   'Traits anime atténués':'Les yeux et expressions peuvent perdre une partie de leur caractère anime. Évite-le si tu veux conserver une stylisation très marquée.',
+   'Proportions humaines naturelles':'Peut réduire les yeux, la tête ou d’autres traits volontairement exagérés. Cela peut éloigner le résultat du design original.',
+   'Préserver les traits d’origine':'Une demande de conservation trop large peut limiter les changements de style souhaités. Précise quels traits sont essentiels.',
+   'Fidélité au design original':'La fidélité aux vêtements et accessoires peut limiter les variations créatives. Elle ne garantit pas la reproduction exacte de chaque détail.',
+   'Adaptation live-action':'Les formes dessinées peuvent être remplacées par des choix plus réalistes. Cela entre en conflit avec un rendu anime ou bande dessinée sur le même sujet.',
+   'Textures humaines, identité stylisée':'Les matières réalistes peuvent contraster avec les formes stylisées. Le visage peut paraître plus réaliste que le reste du personnage.',
+   'Photographie éditoriale':'La mise en scène peut paraître posée ou publicitaire. Moins adaptée si tu recherches un instantané brut.',
+   'Photographie de mode':'Le vêtement et la pose peuvent prendre le dessus sur l’action ou le décor. Précise si l’expression et l’environnement sont prioritaires.',
+   'Portrait beauté':'Le visage devient le centre de l’image ; le décor et le corps peuvent recevoir moins d’attention. Le lissage de peau peut aussi être accentué.',
+   'Portrait studio':'La scène peut prendre un aspect contrôlé avec une lumière et un fond plus propres. Moins adapté à une ambiance documentaire spontanée.',
+   'Photographie argentique':'Le grain et les couleurs de pellicule peuvent réduire la netteté perçue. L’effet peut varier fortement selon l’époque de film évoquée.',
+   'Photographie cinématographique':'Le traitement de film peut assombrir ou teinter certaines zones. Vérifie que les couleurs importantes restent fidèles.',
+   'Mèches individuelles':'Les cheveux peuvent devenir trop séparés ou détaillés, comme des mèches rigides. À doser pour les coiffures simples ou stylisées.',
+   'Détails réalistes des yeux':'Les reflets peuvent devenir trop brillants ou donner un regard artificiel. Ne surcharge pas les yeux de détails si le style est dessiné.',
+   'Détails du visage':'Les plis et reliefs peuvent accentuer l’âge ou les expressions. À limiter si tu veux un visage très lisse ou stylisé.',
+   'Tissus et plis physiques':'Les plis peuvent devenir trop nombreux ou trop marqués. Précise les matières et la coupe pour éviter des plis incohérents.',
+   'Translucidité de la peau':'Peut donner une peau trop lumineuse ou rougeâtre sur les zones fines. L’effet doit rester local et discret.',
+   'Filmic tonemapping':'Peut réduire l’éclat de certaines couleurs et adoucir les extrêmes lumineux. Ne le combine pas sans précaution avec un contraste très dur.',
+   'Plage dynamique étendue':'Peut rendre l’image trop plate si les ombres et lumières sont trop uniformisées. Garde une direction de lumière claire.',
+   'Étalonnage professionnel':'Une correction globale peut modifier les couleurs d’origine des vêtements ou du décor. Indique les teintes à préserver.',
+   'Clarté maîtrisée':'Peut accentuer les textures et petits défauts. Sur la peau, cela peut rendre les pores et irrégularités plus visibles.',
+   'Bloom subtil':'Peut voiler les contours proches des lumières. À réduire si tu dois garder lisibles des détails fins dans les zones lumineuses.',
+   'Grain de finition':'Le grain peut être pris pour du bruit ou salir les surfaces unies. Garde-le léger sur les visages et les aplats.',
+   'Haute résolution':'Ne garantit pas une taille de fichier ou un nombre de pixels précis. Elle peut aussi pousser le modèle à inventer des détails fins.',
+   'Netteté précise':'Une accentuation trop forte crée des contours durs et fait ressortir les défauts. Ne signifie pas que tous les plans doivent être nets.',
+   'Micro-textures':'Peut rendre les surfaces rugueuses ou chargées. Précise les matières qui doivent recevoir ces détails.',
+   'Contours anticrénelés':'Les bords très lissés peuvent atténuer les traits dessinés volontairement irréguliers. Surtout utile pour des lignes propres.',
+   'Lumière diffuse':'Réduit les ombres marquées et peut atténuer le relief. Moins adaptée si tu veux un éclairage très dramatique.',
+   'Éclairage cinématographique':'Une lumière dramatique peut laisser le visage dans l’ombre ou créer un contre-jour trop fort. Précise si le visage doit rester lisible.',
+   'Golden hour':'La dominante chaude peut modifier les couleurs naturelles de la peau et des vêtements. Les ombres longues peuvent aussi assombrir certaines zones.',
+   'Rim light':'Le contour peut être lumineux alors que le visage reste sombre. Ajoute un éclairage de face ou l’option de visage éclairci si les traits doivent rester visibles.',
+   'Lumière volumétrique':'Les faisceaux et la brume peuvent masquer le sujet ou réduire la netteté du décor. Trop de lumière diffusée peut effacer les détails.',
+   'Ambient occlusion':'Les ombres de contact peuvent devenir trop foncées dans les plis et les creux. À réduire si les détails des vêtements ou du visage disparaissent.',
+   'Color grading cinéma':'La palette peut modifier les teintes d’origine et donner une dominante générale. Indique les couleurs qui doivent rester inchangées.',
+   'Contraste chaud / froid':'La séparation des couleurs peut sembler artificielle si elle est trop forte. Précise quelles zones doivent rester chaudes ou froides.',
+   'Couleurs désaturées':'Les couleurs distinctives peuvent perdre leur intensité. À éviter si certains vêtements ou éléments doivent rester très vifs.',
+   'Noirs profonds':'Les détails dans les cheveux, vêtements et arrière-plans sombres peuvent disparaître. Évite de pousser les noirs si ces éléments doivent rester lisibles.',
+   'Bokeh':'Les lumières du fond deviennent des formes floues et peuvent attirer l’attention. Peut gêner si les détails du décor sont importants.',
+   'Grand-angle':'Les visages et objets proches des bords peuvent être étirés. Évite-le pour un portrait serré sans déformation.',
+   'Téléobjectif':'Le décor paraît rapproché et la profondeur moins marquée. Peut réduire la sensation d’espace entre le sujet et l’arrière-plan.',
+   'Lens flare anamorphique':'Les reflets peuvent traverser le sujet ou masquer une partie du visage. À éviter si tu veux une image nette sans effets optiques.',
+   'Perspective naturelle':'Peut limiter les perspectives exagérées ou les angles volontairement déformés. Moins adapté à une composition surréaliste.',
+   'Réfraction optique':'Les éléments vus à travers le verre ou l’eau peuvent être déformés. Limite l’effet à l’objet transparent concerné.',
+   'Dispersion chromatique':'Les bords peuvent présenter des franges colorées. Trop forte, elle ressemble à un défaut d’image plutôt qu’à un effet optique.',
+   'Caustiques lumineuses':'Les motifs lumineux peuvent attirer le regard et recouvrir les surfaces. Précise leur emplacement et leur intensité.',
+   'Réflexions spéculaires':'Les reflets peuvent devenir trop présents et cacher la couleur ou la texture d’une matière. À limiter aux surfaces brillantes.',
+   'Aberration chromatique subtile':'Les contours peuvent présenter de petites franges colorées. Même discrète, elle réduit la propreté des lignes très fines.',
+   'PBR':'Peut donner des matériaux trop réalistes ou trop brillants si la matière est mal décrite. Précise si la surface est mate, rugueuse ou polie.',
+   'Textures de tissu':'Le tissage peut devenir trop visible ou répétitif. Précise les textiles qui doivent rester lisses, comme le satin.',
+   'Métal réaliste':'Les reflets peuvent être trop forts ou refléter des éléments incohérents. Précise le type de métal et son état.',
+   'Transmission de la lumière':'Les objets fins ou translucides peuvent sembler trop lumineux. À réserver aux matières qui laissent réellement passer la lumière.',
+   'Indice de réfraction réaliste':'Les déformations optiques peuvent attirer l’attention sur le verre ou le cristal. Ne l’applique pas aux matières opaques.',
+   'Iridescence de surface':'Les couleurs changeantes peuvent modifier l’apparence de la matière. Limite-la à la surface concernée.',
+   'Finition nacrée':'L’éclat perlé peut donner un aspect brillant ou cosmétique. Peu adapté aux matières brutes et mates.',
+   'Chrome poli':'Le miroir métallique peut refléter un décor confus ou déformer les formes environnantes. À réserver à des pièces précises.',
+   'Micro-rayures et imperfections':'L’usure peut donner un aspect vieux ou abîmé à des objets censés être neufs. Précise le niveau d’usure.',
+   'Brume volumétrique':'La brume peut cacher les détails lointains et réduire le contraste. À limiter si le décor doit rester parfaitement lisible.',
+   'Perspective atmosphérique':'Les éléments lointains deviennent plus pâles et moins contrastés. Peut effacer des détails importants à l’arrière-plan.',
+   'Particules en suspension':'Les particules peuvent encombrer l’image et ressembler à du bruit. Précise la zone et la quantité souhaitées.',
+   'Pluie et reflets mouillés':'Les reflets peuvent multiplier les sources lumineuses et rendre le sol trop brillant. La pluie visible peut aussi masquer le visage.',
+   'Haze':'Le voile atmosphérique réduit légèrement la netteté et le contraste. À éviter si tu veux des contours très nets partout.',
+   'Règle des tiers':'Peut décentrer le sujet alors que tu souhaites un portrait frontal ou symétrique. Le cadrage demandé doit rester prioritaire.',
+   'Composition symétrique':'Peut rendre la scène trop rigide ou artificielle. Moins adaptée aux poses spontanées et aux compositions déséquilibrées voulues.',
+   'Contre-plongée':'Peut déformer le visage et le corps vus de près. Précise une intensité modérée pour les portraits.',
+   'Plongée':'Peut réduire la présence du sujet et cacher certains détails du visage. Précise l’angle si tu veux garder une expression lisible.',
+   'Lignes directrices':'Peuvent ajouter une structure visuelle trop insistante ou détourner le regard du sujet. Elles doivent rester cohérentes avec le décor.',
+   'Plans distincts':'Peut pousser le modèle à séparer fortement les plans, parfois au détriment d’une scène compacte. La séparation n’exige pas forcément du flou.',
+   'Illustration anime':'Les proportions et les ombres peuvent devenir très stylisées. Cela réduit le rendu photographique des visages et des matières.',
+   'Concept art':'Le résultat peut ressembler à une étude de conception plutôt qu’à une image finale. Précise si tu veux un rendu abouti.',
+   'Illustration semi-réaliste':'Les traits dessinés peuvent rester visibles et limiter l’illusion photographique. Le degré de réalisme doit être précisé.',
+   'Comics / roman graphique':'L’encrage, les trames et les aplats peuvent remplacer les dégradés réalistes. Le résultat peut perdre le rendu photographique et les textures fines.',
+   'Aquarelle':'Les contours et détails peuvent devenir diffus ou se mélanger au papier. Peu adaptée aux surfaces métalliques très nettes ou aux textes précis.',
+   'Illustration vectorielle':'Les formes deviennent propres et simplifiées, avec peu de texture naturelle. Cela peut supprimer l’aspect organique d’une photo.',
+   'Pixel art':'Les détails sont réduits à une grille de pixels et à une palette limitée. Les textures fines et les dégradés réalistes ne seront pas conservés.',
+   'Décor d’animation 2D':'Le décor peut paraître peint alors que le personnage reste réaliste. Précise si les deux doivent partager le même style.',
+   'Vignettage léger':'Les bords de l’image s’assombrissent et certains détails périphériques peuvent disparaître. À garder léger si le décor compte.',
+   'Visage déformé':'Cette exclusion peut limiter certaines expressions ou déformations artistiques volontaires. Ne l’active pas pour un visage fantastique volontairement transformé.',
+   'Mains et doigts incorrects':'Peut pousser à cacher les mains ou à choisir une pose plus simple. Décris la pose si les mains doivent être bien visibles.',
+   'Anatomie incohérente':'Peut réduire des formes corporelles fantastiques ou non humaines. Précise l’anatomie volontaire si le personnage n’est pas humain.',
+   'Peau plastique ou trop lisse':'Peut entrer en conflit avec une peau de poupée, un maquillage très lisse ou un personnage 3D poli. Ne l’active pas si cet aspect est recherché.',
+   'Textures floues ou brouillonnes':'Peut réduire le flou artistique volontaire ou les textures peintes. Garde cette exclusion désactivée si le flou fait partie du style.',
+   'Exposition excessive':'Peut assombrir certaines zones ou réduire les effets lumineux très intenses. Ne l’utilise pas si tu souhaites volontairement des blancs brûlés.',
+   'Stylisation cartoon involontaire':'Peut limiter des formes exagérées qui font partie du design du personnage. À désactiver pour les styles cartoon ou chibi assumés.',
+   'Effet mannequin / uncanny valley':'Peut pousser vers des expressions plus naturelles, mais ne corrige pas à lui seul les yeux ou la pose. Décris l’expression recherchée.',
+   'Modification injustifiée des traits':'Peut limiter une adaptation créative du visage. Précise les changements autorisés et ceux qui doivent être conservés.',
+   'Artefacts numériques':'Peut réduire certains effets de grain ou de glitch volontaires. Désactive-la si tu recherches une esthétique volontairement abîmée.',
+   'Texte, logo et watermark':'Empêche aussi les inscriptions décoratives ou logos que tu souhaites conserver. Décris le texte voulu et laisse cette exclusion désactivée.',
+   'Surtraitement':'Peut atténuer les couleurs fortes, les contours très nets et les retouches stylisées. À éviter si tu veux un rendu volontairement très poussé.',
+   'Contraste clair-obscur renforcé':'Les ombres peuvent devenir trop denses et masquer les yeux, les traits du visage ou les détails des vêtements. À associer à un éclairage de visage si le sujet doit rester lisible.',
+   'Visage éclairci, ombres réduites':'Peut réduire l’effet dramatique du contre-jour et rendre le visage moins sombre que l’éclairage ambiant. Garde une part d’ombre si tu veux conserver une ambiance très dramatique.'
   };
   addHelpSection('À savoir · compromis et limites',tradeoffs[name]||'L’effet peut prendre le dessus sur des choix visuels proches. Si tu le combines avec un autre effet qui demande le résultat inverse, précise les zones concernées ou choisis lequel doit être prioritaire.');
   const close=box.querySelector('.effect-help-close');
@@ -719,7 +825,7 @@ function readSet(key){try{const value=JSON.parse(localStorage.getItem(key)||'[]'
 let boosted=readSet(boostKey),strictNegatives=readSet(strictKey);
 function saveBoosts(){try{localStorage.setItem(boostKey,JSON.stringify([...boosted]))}catch{statusEl.textContent='Impossible d’enregistrer les renforcements sur cet appareil.';}}
 function saveStrictNegatives(){try{localStorage.setItem(strictKey,JSON.stringify([...strictNegatives]))}catch{statusEl.textContent='Impossible d’enregistrer les exclusions strictes sur cet appareil.';}}
-function syncEffectModes(){checks.forEach(c=>{const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim(),boost=card?.querySelector('.effect-boost'),negative=card?.querySelector('.effect-negative');if(boost){boost.disabled=!c.checked;boost.setAttribute('aria-pressed',String(!!name&&boosted.has(name)));boost.textContent=boosted.has(name)?'Renforcé':'Renforcer';}if(negative){negative.disabled=!c.checked;negative.setAttribute('aria-pressed',String(!!name&&strictNegatives.has(name)));negative.textContent=strictNegatives.has(name)?'Exclusion stricte active':'Exclusion stricte';}});}
+function syncEffectModes(){checks.forEach(c=>{const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim(),boost=card?.querySelector('.effect-boost'),negative=card?.querySelector('.effect-negative');if(boost){boost.disabled=!c.checked;boost.setAttribute('aria-pressed',String(!!name&&boosted.has(name)));boost.textContent=boosted.has(name)?'Renforcé':'Renforcer';}if(negative){negative.disabled=!c.checked;negative.setAttribute('aria-pressed',String(!!name&&strictNegatives.has(name)));negative.textContent=strictNegatives.has(name)?'Exclusion renforcée active':'Exclusion renforcée';}});}
 function syncBoostButtons(){syncEffectModes();}
 
 checks.forEach(c=>{const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim(),description=card?.querySelector('span');if(!card||!name||!description)return;
