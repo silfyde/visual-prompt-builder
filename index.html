@@ -1357,7 +1357,22 @@ function build(){
   if(index>=0)list[index]='PRIORITY: '+list[index];
   else if(!effectToGroup.has(name))list.push('PRIORITY: '+fragment);
  });
- sectionOrder.forEach(([label])=>{const fragments=grouped.get(label);if(fragments.length)promptParts.push(label+'\n'+[...new Set(fragments)].join('; '));});
+ sectionOrder.forEach(([label])=>{
+  const fragments=[...new Set(grouped.get(label))];
+  if(!fragments.length)return;
+  const regular=[],priorities=[];
+  fragments.forEach(fragment=>{
+   fragment.split('; ').forEach(part=>{
+    const value=part.trim();
+    if(!value)return;
+    if(/^PRIORITY:\s*/i.test(value))priorities.push(value.replace(/^PRIORITY:\s*/i,'').trim());
+    else regular.push(value);
+   });
+  });
+  const ordered=[...regular];
+  if(priorities.length)ordered.push('PRIORITY: '+priorities.join('; '));
+  promptParts.push(label+'\n'+ordered.join('; '));
+ });
  if(zoneInstructions.length)promptParts.push('LOCALIZED APPLICATION\n'+zoneInstructions.join('; '));
  if(hueInstructions.length)promptParts.push('COLORS TO PRESERVE\n'+hueInstructions.join('; '));
  if(technical.length)promptParts.push('TECHNICAL OUTPUT SETTINGS\n'+technical.join('; '));
