@@ -81,6 +81,15 @@ footer{padding-top:24px}
  .effect .compat-warning{font-size:.73rem;padding:8px 9px}
 }
 
+
+.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.spec-grid .field,.format-options .field{margin:0;min-width:0}
+.format-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.inline-option{display:flex;align-items:center;gap:9px;color:#fff0d0;font-weight:700;font-size:.88rem}
+.inline-option input{accent-color:#b67cff;width:18px;height:18px}
+.pixel-row{display:flex;align-items:center;gap:8px}.pixel-row input{min-width:0;width:calc(50% - 12px)}
+@media(max-width:650px){.spec-grid,.format-options{grid-template-columns:1fr}.pixel-row{max-width:100%}}
+
 </style>
 </head>
 <body>
@@ -102,6 +111,25 @@ footer{padding-top:24px}
 <p class="panel-intro">Décris ton sujet, choisis les effets souhaités. Certains effets peuvent être limités à une zone précise et les associations délicates affichent une alerte.</p>
 <div class="field"><label for="subject">Sujet / scène</label><textarea id="subject" placeholder="Ex. : portrait d'une femme dans une ruelle nocturne, pluie légère…"></textarea></div>
 <div class="field"><label for="preserve">Éléments à préserver (facultatif)</label><input id="preserve" type="text" placeholder="Ex. : traits du visage, tenue, couleurs des yeux…"></div>
+
+<div class="field">
+<label>Format et dimensions</label>
+<div class="spec-grid">
+ <div class="field"><label for="aspectRatio">Proportions</label><select id="aspectRatio"><option value="">Non spécifiées</option><option value="1:1 square">1:1 — Carré</option><option value="9:16 vertical portrait">9:16 — Vertical / story</option><option value="16:9 widescreen landscape">16:9 — Paysage</option><option value="4:5 portrait">4:5 — Portrait</option><option value="5:4 landscape">5:4 — Paysage compact</option><option value="3:4 portrait">3:4 — Portrait</option><option value="4:3 landscape">4:3 — Paysage classique</option><option value="2:3 portrait">2:3 — Affiche</option><option value="3:2 landscape">3:2 — Photo</option><option value="21:9 ultrawide">21:9 — Panoramique</option><option value="custom">Format personnalisé en pixels</option></select></div>
+ <div class="field" id="pixelDimensions" hidden><label>Dimensions personnalisées (px)</label><div class="pixel-row"><input id="pixelWidth" type="number" min="1" max="20000" placeholder="Largeur"><span>×</span><input id="pixelHeight" type="number" min="1" max="20000" placeholder="Hauteur"></div></div>
+</div>
+<div class="format-options">
+<label class="inline-option"><input id="transparentBg" type="checkbox"> Fond transparent</label>
+<div class="field"><label for="fileFormat">Format de fichier</label><select id="fileFormat"><option value="">Non spécifié</option><option value="PNG">PNG</option><option value="JPEG">JPEG</option><option value="WebP">WebP</option><option value="GIF">GIF</option><option value="APNG">APNG animé</option></select></div>
+<div class="field"><label for="animationMode">Animation</label><select id="animationMode"><option value="still">Image fixe</option><option value="animated">Animation / séquence animée</option></select></div>
+</div>
+<p class="note">La transparence dépend du format et de l'outil de génération. Le GIF animé utilise une transparence limitée ; le PNG convient aux images fixes, l'APNG ou WebP animé sont souvent plus adaptés si l'outil les accepte.</p>
+</div>
+<div class="field">
+<label for="styleReference">Référence de direction artistique (facultatif)</label>
+<input id="styleReference" type="text" placeholder="Ex. : style visuel de [jeu, manga, film, série, studio ou artiste]…">
+<small>Indique une œuvre ou un univers précis pour guider le rendu, sans demander une copie exacte d'une image existante.</small>
+</div>
 
 <div id="categories">
 <details class="category"><summary>🎚️ Niveau de réalisme</summary><div class="category-content">
@@ -187,6 +215,7 @@ footer{padding-top:24px}
 <label class="effect"><input type="checkbox" data-positive="telephoto lens compression, flattering perspective"><span><strong>Téléobjectif</strong><small>Perspective resserrée et aplatie.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="subtle anamorphic lens flare"><span><strong>Lens flare anamorphique</strong><small>Reflets optiques horizontaux.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="natural perspective, realistic lens rendering" data-negative="fisheye distortion, warped proportions"><span><strong>Perspective naturelle</strong><small>Proportions visuelles cohérentes.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="deep depth of field, foreground subject and background all in sharp focus, edge-to-edge clarity" data-negative="background blur, shallow depth of field, bokeh, soft focus"><span><strong>Arrière-plan entièrement net</strong><small>Garde le sujet et le décor nets, sans flou de profondeur de champ.</small></span></label>
 </div></details>
 
 <details class="category"><summary>🧱 Matériaux et rendu 3D</summary><div class="category-content">
@@ -221,6 +250,14 @@ footer{padding-top:24px}
 <label class="effect"><input type="checkbox" data-positive="detailed anime illustration" data-negative="photorealistic skin texture, live-action facial rendering" data-conflict="style:anime"><span><strong>Illustration anime</strong><small>Trait et rendu d'animation japonaise.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="painterly brushwork, visible artistic texture" data-conflict="style:painterly"><span><strong>Rendu pictural</strong><small>Aspect peinture et coups de pinceau.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="professional concept art finish"><span><strong>Concept art</strong><small>Illustration de conception visuelle.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="semi-realistic digital painting, painterly rendering with believable anatomy and soft material detail"><span><strong>Illustration semi-réaliste</strong><small>Peinture numérique entre stylisation et réalisme, avec anatomie crédible.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="manga line art, expressive ink contours and screentone shading"><span><strong>Manga noir et blanc</strong><small>Encrage, trames et contrastes typiques de la planche manga.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="cel-shaded animation style, clean contour lines and stepped shadow regions"><span><strong>Cel-shading</strong><small>Contours nets et ombres en aplats, comme dans certaines animations et jeux.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="graphic novel comic book illustration, dynamic ink work and controlled halftone texture"><span><strong>Comics / roman graphique</strong><small>Encrage expressif, trames et composition de bande dessinée.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="watercolor illustration, translucent pigment washes and organic paper texture"><span><strong>Aquarelle</strong><small>Lav is translucides, pigments diffus et texture de papier.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="clean vector illustration, crisp geometric shapes and smooth color fields"><span><strong>Illustration vectorielle</strong><small>Formes propres, aplats réguliers et contours précis.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="pixel art aesthetic, deliberate pixel clusters and limited color palette"><span><strong>Pixel art</strong><small>Pixels visibles, palette maîtrisée et formes construites en blocs.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="stylized 2D animation background painting, layered shapes and atmospheric color design"><span><strong>Décor d'animation 2D</strong><small>Arrière-plans peints avec profondeur et couleurs de production animée.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="subtle cinematic vignette"><span><strong>Vignettage léger</strong><small>Bords légèrement assombris.</small></span></label>
 </div></details>
 
@@ -307,12 +344,32 @@ checks.forEach(c=>c.addEventListener('change',updateCompatibility));
 document.querySelectorAll('.local-zone-input').forEach(i=>i.addEventListener('input',updateCompatibility));
 updateCompatibility();
 
+const ratioEl=document.getElementById('aspectRatio');
+const pixelDimensions=document.getElementById('pixelDimensions');
+ratioEl.addEventListener('change',()=>{pixelDimensions.hidden=ratioEl.value!=='custom';});
+document.getElementById('animationMode').addEventListener('change',e=>{
+ const format=document.getElementById('fileFormat');
+ if(e.target.value==='animated' && !['GIF','APNG','WebP'].includes(format.value)) format.value='GIF';
+});
 function build(){
  const selected=checks.filter(c=>c.checked);
  const subject=document.getElementById('subject').value.trim();
  const preserve=document.getElementById('preserve').value.trim();
  const customNegative=document.getElementById('customNegative').value.trim();
  const positives=selected.map(c=>c.dataset.positive).filter(Boolean);
+ const ratio=ratioEl.value;
+ const fileFormat=document.getElementById('fileFormat').value;
+ const animation=document.getElementById('animationMode').value;
+ const transparent=document.getElementById('transparentBg').checked;
+ const styleReference=document.getElementById('styleReference').value.trim();
+ if(ratio==='custom'){
+  const w=document.getElementById('pixelWidth').value.trim(),h=document.getElementById('pixelHeight').value.trim();
+  if(w && h) positives.push('output dimensions '+w+' x '+h+' pixels');
+ }else if(ratio) positives.push('aspect ratio '+ratio);
+ if(fileFormat) positives.push('file format '+fileFormat);
+ if(transparent) positives.push('transparent background, isolated subject, clean alpha channel');
+ if(animation==='animated') positives.push('animated output, consistent character and scene across frames');
+ if(styleReference) positives.push('art direction inspired by '+styleReference+', capture its broad visual characteristics');
  const negatives=[...new Set(selected.map(c=>c.dataset.negative).filter(Boolean))];
  selected.forEach(c=>{
   const zone=c.closest('.effect')?.querySelector('.local-zone-input')?.value.trim();
@@ -338,6 +395,14 @@ document.getElementById('reset').addEventListener('click',()=>{
  document.getElementById('subject').value='';
  document.getElementById('preserve').value='';
  document.getElementById('customNegative').value='';
+ document.getElementById('aspectRatio').value='';
+ document.getElementById('pixelWidth').value='';
+ document.getElementById('pixelHeight').value='';
+ document.getElementById('pixelDimensions').hidden=true;
+ document.getElementById('fileFormat').value='';
+ document.getElementById('animationMode').value='still';
+ document.getElementById('transparentBg').checked=false;
+ document.getElementById('styleReference').value='';
  generated={positive:'',negative:''};
  positiveEl.textContent='Ton prompt positif apparaîtra ici.';
  positiveEl.classList.add('empty');
