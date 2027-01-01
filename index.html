@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b20">
+<meta name="description" content="Compose des prompts visuels en sélectionnant les effets graphiques souhaités.">
+<title>Visual Prompt Builder — Drisnel’s Univers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./theme.css">
+<style>
+:root{--gold:#f6c66f;--lav:#c69aff;--panel:rgba(13,10,42,.91);--muted:#c4bad8}
+body{background:#05051b url('./assets/drisnel-nebula.svg') center center/cover fixed no-repeat!important}
+@media(max-width:650px){body{background:#05051b url('./assets/drisnel-nebula-mobile.svg') center top/100% auto repeat-y!important;background-attachment:fixed!important}}
+main{width:min(1120px,calc(100% - 34px));padding-top:26px}
+.hero{margin:0 0 28px}.eyebrow{text-transform:uppercase;font-size:.72rem;font-weight:700;letter-spacing:.22em;color:#e4bbff}
+h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.08;margin:12px 0}
+.lead{max-width:720px;margin:0 0 24px;line-height:1.65}
+.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:20px;align-items:start}
+.panel{padding:24px;border-radius:20px;position:relative;overflow:hidden}
+.panel h2{margin:0 0 8px;font-size:1.35rem}.panel-intro{font-size:.88rem;margin:0 0 20px}
+.field{display:flex;flex-direction:column;gap:7px;margin:0 0 16px}.field label{font-size:.88rem;font-weight:700;color:#fff0d0}
+input[type=text],textarea,select{width:100%;padding:12px 13px;border-radius:11px;background:rgba(16,13,48,.94);border:1px solid rgba(180,143,232,.48);color:var(--text);font:inherit}
+textarea{min-height:76px;resize:vertical}input:focus,textarea:focus,select:focus{outline:none;border-color:#e2baff;box-shadow:0 0 0 3px rgba(122,79,255,.2)}
+details.category{border:1px solid rgba(246,190,92,.34);border-radius:14px;background:rgba(17,13,48,.64);margin:10px 0;overflow:hidden}
+details.category[open]{border-color:rgba(246,190,92,.7);box-shadow:0 0 20px rgba(137,82,255,.12)}
+summary{list-style:none;cursor:pointer;padding:15px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#ffe7b0;font-weight:700}
+summary::-webkit-details-marker{display:none}summary:after{content:'＋';color:#c69aff;font-size:1.2rem}details[open] summary:after{content:'−'}
+.category-content{padding:0 15px 14px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.effect{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid rgba(178,143,224,.2);border-radius:10px;background:rgba(27,20,61,.56);cursor:pointer;min-height:62px;transition:.18s}
+.effect:hover{border-color:rgba(246,190,92,.55);background:rgba(61,35,102,.5)}
+.effect:has(input:checked){border-color:#d6a6ff;background:rgba(122,79,255,.2)}
+.effect input{margin:3px 0 0;accent-color:#b67cff;flex:0 0 auto}
+.effect strong{display:block;color:#fff4dc;font-size:.83rem}.effect small{display:block;color:#bfb3d5;font-size:.72rem;line-height:1.35;margin-top:3px}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 0}
+button{border-radius:11px;padding:11px 15px;font:600 .86rem 'DM Sans',sans-serif;cursor:pointer}
+.btn-primary{background:linear-gradient(110deg,#7937ed,#a34cff 48%,#e0a4ff);border:1px solid rgba(255,224,171,.86);color:#fff7ff;box-shadow:0 0 18px rgba(137,82,255,.32)}
+.btn-secondary{background:rgba(27,20,61,.9);color:#f6e8ff;border:1px solid rgba(246,190,92,.4)}
+.outputs{position:sticky;top:18px}.output-block{border:1px solid rgba(246,190,92,.4);border-radius:14px;background:rgba(7,9,32,.7);padding:14px;margin-top:14px}
+.output-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}.output-head h3{margin:0;color:#ffe7b0;font-size:1rem}
+.output-text{white-space:pre-wrap;overflow-wrap:anywhere;min-height:94px;color:#f8efff;font-size:.85rem;line-height:1.6;margin:0}
+.copy{padding:7px 10px;font-size:.75rem}
+.empty{color:#a99bbf;font-style:italic}
+.status{min-height:20px;color:#a7f2d2;font-size:.78rem;margin:9px 0 0}
+.counter{color:#d8c6f4;font-size:.78rem}
+.note{font-size:.75rem;color:#b7a9ce;line-height:1.5;margin:12px 0 0}
+footer{padding-top:24px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.outputs{position:static}}
+@media(max-width:650px){main{width:calc(100% - 28px);padding-top:14px}.panel{padding:17px}.category-content{grid-template-columns:1fr}.brand-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.brand-nav a{text-align:center}}
+</style>
+</head>
+<body>
+<main>
+<header class="brandbar">
+<a href="./" style="text-decoration:none"><div class="brand-name">Drisnel’s Univers<span>VISUAL PROMPT BUILDER</span></div></a>
+<nav class="brand-nav"><a href="./">Générateur</a><a href="#results">Résultats</a></nav>
+</header>
+
+<section class="hero">
+<div class="eyebrow">Création visuelle · Prompt assistant</div>
+<h1>Compose ton<br>rendu graphique.</h1>
+<p class="lead">Sélectionne les effets que tu souhaites retrouver dans ton image. Le générateur assemble les éléments en un prompt positif et n'ajoute un prompt négatif que lorsque certaines exclusions sont réellement utiles.</p>
+</section>
+
+<div class="layout">
+<section class="panel" aria-label="Options du rendu">
+<h2>✦ Construire le rendu</h2>
+<p class="panel-intro">Commence par décrire ton sujet, puis sélectionne les effets à appliquer.</p>
+<div class="field"><label for="subject">Sujet / scène</label><textarea id="subject" placeholder="Ex. : portrait d'une femme dans une ruelle nocturne, pluie légère…"></textarea></div>
+<div class="field"><label for="preserve">Éléments à préserver (facultatif)</label><input id="preserve" type="text" placeholder="Ex. : traits du visage, tenue, couleurs des yeux…"></div>
+
+<div id="categories">
+<details class="category" open><summary>🔎 Netteté, résolution et détails</summary><div class="category-content">
+<label class="effect"><input type="checkbox" data-positive="high-resolution, finely detailed image"><span><strong>Haute résolution</strong><small>Rendu détaillé et propre.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="crisp focus, precise fine details"><span><strong>Netteté précise</strong><small>Contours et détails bien définis.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="natural micro-texture, realistic surface detail"><span><strong>Micro-textures</strong><small>Petits détails de surface visibles.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="subtle film grain, fine organic grain"><span><strong>Grain subtil</strong><small>Texture légère de pellicule.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="clean anti-aliased edges" data-negative="jagged edges, aliasing artifacts"><span><strong>Contours anticrénelés</strong><small>Bords plus réguliers, sans crénelage.</small></span></label>
+</div></details>
+
+<details class="category"><summary>💡 Lumière et ombres</summary><div class="category-content">
+<label class="effect"><input type="checkbox" data-positive="soft diffused lighting, gentle shadows"><span><strong>Lumière diffuse</strong><small>Éclairage doux et homogène.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="cinematic dramatic lighting, controlled contrast"><span><strong>Éclairage cinématographique</strong><small>Contraste et ambiance de cinéma.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="warm golden hour sunlight"><span><strong>Golden hour</strong><small>Lumière chaude de fin de journée.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="subtle rim lighting outlining the subject"><span><strong>Rim light</strong><small>Liseré lumineux autour du sujet.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="volumetric light beams, atmospheric light rays" data-negative="excessive bloom, blown-out highlights"><span><strong>Lumière volumétrique</strong><small>Rayons visibles dans l'atmosphère.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="soft realistic ambient occlusion"><span><strong>Ambient occlusion</strong><small>Ombres de contact et profondeur.</small></span></label>
+</div></details>
+
+<details class="category"><summary>🎨 Couleurs et étalonnage</summary><div class="category-content">
+<label class="effect"><input type="checkbox" data-positive="cinematic color grading, cohesive color palette"><span><strong>Color grading cinéma</strong><small>Palette harmonisée et travaillée.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="warm highlights and cool shadows"><span><strong>Contraste chaud / froid</strong><small>Opposition de températures colorées.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="muted colors, restrained saturation"><span><strong>Couleurs désaturées</strong><small>Palette douce et retenue.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="rich vibrant colors, controlled saturation" data-negative="oversaturated colors, color clipping"><span><strong>Couleurs vibrantes</strong><small>Couleurs intenses mais maîtrisées.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="deep blacks, preserved highlight detail"><span><strong>Noirs profonds</strong><small>Ombres denses sans perdre les détails.</small></span></label>
+</div></details>
+
+<details class="category"><summary>📷 Objectifs et effets optiques</summary><div class="category-content">
+<label class="effect"><input type="checkbox" data-positive="shallow depth of field, softly blurred background"><span><strong>Faible profondeur de champ</strong><small>Sujet net, arrière-plan flou.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="soft optical bokeh in the background"><span><strong>Bokeh</strong><small>Flou d'arrière-plan esthétique.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="wide-angle lens perspective"><span><strong>Grand-angle</strong><small>Perspective ample et immersive.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="telephoto lens compression, flattering perspective"><span><strong>Téléobjectif</strong><small>Perspective resserrée et aplatie.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="subtle anamorphic lens flare"><span><strong>Lens flare anamorphique</strong><small>Reflets optiques horizontaux.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="natural perspective, realistic lens rendering" data-negative="fisheye distortion, warped proportions"><span><strong>Perspective naturelle</strong><small>Proportions visuelles cohérentes.</small></span></label>
+</div></details>
+
+<details class="category"><summary>🧱 Matériaux et rendu 3D</summary><div class="category-content">
+<label class="effect"><input type="checkbox" data-positive="physically based rendering, realistic material response"><span><strong>PBR</strong><small>Réaction réaliste des matériaux à la lumière.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="subsurface scattering, soft light transmission through skin"><span><strong>Subsurface scattering</strong><small>Translucidité douce de la peau.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="detailed natural skin texture" data-negative="plastic skin, waxy skin, airbrushed texture"><span><strong>Texture de peau naturelle</strong><small>Détails organiques, sans effet plastique.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="realistic fabric weave and textile folds"><span><strong>Textures de tissu</strong><small>Fibres, trame et plis visibles.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="polished metallic material, realistic reflections"><span><strong>Métal réaliste</strong><small>Reflets et surfaces métalliques.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="high-quality 3D render, refined material shading"><span><strong>Rendu 3D soigné</strong><small>Ombrage et matières travaillés.</small></span></label>
+</div></details>
+
+<details class="category"><summary>🌫️ Atmosphère et profondeur</summary><div class="category-content">
+<label class="effect"><input type="checkbox" data-positive="volumetric fog, layered atmospheric depth"><span><strong>Brume volumétrique</strong><small>Brume avec volume et profondeur.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="atmospheric perspective, distant elements fading softly"><span><strong>Perspective atmosphérique</strong><small>Plans lointains plus doux.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="subtle floating dust particles"><span><strong>Particules en suspension</strong><small>Poussière ou fines particules visibles.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="realistic rain streaks and wet reflections"><span><strong>Pluie et reflets mouillés</strong><small>Surface humide et pluie visible.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="soft atmospheric haze"><span><strong>Haze</strong><small>Voile atmosphérique léger.</small></span></label>
+</div></details>
+
+<details class="category"><summary>🖼️ Composition et cadrage</summary><div class="category-content">
+<label class="effect"><input type="checkbox" data-positive="balanced rule-of-thirds composition"><span><strong>Règle des tiers</strong><small>Composition équilibrée et dynamique.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="centered symmetrical composition"><span><strong>Composition symétrique</strong><small>Sujet centré et équilibre visuel.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="low-angle camera view"><span><strong>Contre-plongée</strong><small>Caméra placée sous le sujet.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="high-angle camera view"><span><strong>Plongée</strong><small>Caméra placée au-dessus du sujet.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="strong leading lines guiding the eye"><span><strong>Lignes directrices</strong><small>Guident le regard dans l'image.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="clear foreground, midground and background separation"><span><strong>Plans distincts</strong><small>Premier plan, sujet et arrière-plan lisibles.</small></span></label>
+</div></details>
+
+<details class="category"><summary>✧ Styles et finitions</summary><div class="category-content">
+<label class="effect"><input type="checkbox" data-positive="photorealistic visual style"><span><strong>Photorealism</strong><small>Aspect photographique réaliste.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="cinematic film still aesthetic"><span><strong>Film still</strong><small>Image évoquant une scène de film.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="detailed anime illustration"><span><strong>Illustration anime</strong><small>Trait et rendu d'animation japonaise.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="painterly brushwork, visible artistic texture"><span><strong>Rendu pictural</strong><small>Aspect peinture et coups de pinceau.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="professional concept art finish"><span><strong>Concept art</strong><small>Illustration de conception visuelle.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="subtle cinematic vignette"><span><strong>Vignettage léger</strong><small>Bords légèrement assombris.</small></span></label>
+</div></details>
+</div>
+<div class="field" style="margin-top:18px"><label for="customNegative">Exclusions personnelles (facultatif)</label><input id="customNegative" type="text" placeholder="Ex. : texte, watermark, logo…"><small>Ajoutées au négatif uniquement si tu renseignes ce champ.</small></div>
+<div class="controls"><button class="btn-primary" id="generate" type="button">Générer les prompts</button><button class="btn-secondary" id="reset" type="button">Réinitialiser</button></div>
+</section>
+
+<section class="panel outputs" id="results" aria-label="Prompts générés">
+<h2>✧ Tes prompts</h2>
+<p class="panel-intro"><span class="counter" id="count">0 effet sélectionné</span></p>
+<div class="output-block">
+<div class="output-head"><h3>Prompt positif</h3><button class="btn-secondary copy" data-copy="positive">Copier</button></div>
+<p class="output-text empty" id="positive">Ton prompt positif apparaîtra ici.</p>
+</div>
+<div class="output-block" id="negativeBlock" hidden>
+<div class="output-head"><h3>Prompt négatif</h3><button class="btn-secondary copy" data-copy="negative">Copier</button></div>
+<p class="output-text" id="negative"></p>
+</div>
+<p class="note" id="negativeNote">Aucun prompt négatif n'est nécessaire pour le moment.</p>
+<p class="status" id="status" aria-live="polite"></p>
+</section>
+</div>
+<footer>Drisnel’s Univers · Visual Prompt Builder</footer>
+</main>
+<script>
+const checks=[...document.querySelectorAll('input[type="checkbox"][data-positive]')];
+const positiveEl=document.getElementById('positive');
+const negativeEl=document.getElementById('negative');
+const negativeBlock=document.getElementById('negativeBlock');
+const negativeNote=document.getElementById('negativeNote');
+const countEl=document.getElementById('count');
+const statusEl=document.getElementById('status');
+let generated={positive:'',negative:''};
+
+function build(){
+ const selected=checks.filter(c=>c.checked);
+ const subject=document.getElementById('subject').value.trim();
+ const preserve=document.getElementById('preserve').value.trim();
+ const customNegative=document.getElementById('customNegative').value.trim();
+ const positives=selected.map(c=>c.dataset.positive);
+ const negatives=[...new Set(selected.map(c=>c.dataset.negative).filter(Boolean))];
+ if(subject) positives.unshift(subject);
+ if(preserve) positives.push('preserve '+preserve);
+ if(customNegative) negatives.push(customNegative);
+ generated={positive:positives.join(', '),negative:negatives.join(', ')};
+ positiveEl.textContent=generated.positive||'Ajoute une description ou sélectionne au moins un effet.';
+ positiveEl.classList.toggle('empty',!generated.positive);
+ negativeBlock.hidden=!generated.negative;
+ negativeEl.textContent=generated.negative;
+ negativeNote.hidden=!!generated.negative;
+ countEl.textContent=selected.length+' effet'+(selected.length>1?'s':'')+' sélectionné'+(selected.length>1?'s':'');
+ statusEl.textContent='';
+}
+document.getElementById('generate').addEventListener('click',build);
+document.getElementById('reset').addEventListener('click',()=>{
+ checks.forEach(c=>c.checked=false);
+ document.getElementById('subject').value='';
+ document.getElementById('preserve').value='';
+ document.getElementById('customNegative').value='';
+ generated={positive:'',negative:''};
+ positiveEl.textContent='Ton prompt positif apparaîtra ici.';
+ positiveEl.classList.add('empty');
+ negativeBlock.hidden=true;
+ negativeNote.hidden=false;
+ negativeNote.textContent='Aucun prompt négatif n\'est nécessaire pour le moment.';
+ countEl.textContent='0 effet sélectionné';
+ statusEl.textContent='';
+});
+document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
+ const key=button.dataset.copy;
+ const value=generated[key];
+ if(!value){statusEl.textContent='Rien à copier pour le moment.';return;}
+ try{await navigator.clipboard.writeText(value);statusEl.textContent='Prompt copié.';}
+ catch{statusEl.textContent='La copie automatique a échoué. Sélectionne le texte pour le copier.';}
+}));
+checks.forEach(c=>c.addEventListener('change',()=>{
+ const selected=checks.filter(x=>x.checked).length;
+ countEl.textContent=selected+' effet'+(selected>1?'s':'')+' sélectionné'+(selected>1?'s':'');
+}));
+</script>
+</body></html>
