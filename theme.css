@@ -57,7 +57,7 @@ button,.submit,.primary{background:linear-gradient(110deg,#7937ed,#a34cff 48%,#e
 h1{ text-shadow:0 0 22px rgba(183,125,255,.36),0 2px 0 #5c347d}
 @media(max-width:650px){
  /* Keep the CSS nebula gradient from index.html; never load the decorative SVG on mobile. */
- body{background-image:inherit!important;background-attachment:fixed!important;background-size:cover!important}
+ body{background-attachment:fixed!important;background-size:cover!important}
  body:before{display:none!important}
  body:after{inset:5px;border-radius:10px}
  main{width:calc(100% - 28px);padding:14px 0 42px}
