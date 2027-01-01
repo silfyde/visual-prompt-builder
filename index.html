@@ -107,7 +107,10 @@ footer{padding-top:24px}
 .effect-boost:before{content:'↑';font-size:.8rem}
 .effect-boost[aria-pressed="true"]{border-color:rgba(246,198,111,.9)!important;background:rgba(151,102,35,.28)!important;color:#ffe0a0!important}
 .effect-boost[aria-pressed="true"]:before{content:'↑↑'}
-.effect-boost:disabled{opacity:.42;cursor:not-allowed}
+.effect-boost:disabled,.effect-negative:disabled{opacity:.42;cursor:not-allowed}
+.effect-negative{display:inline-flex;align-items:center;width:auto;margin:8px 0 0 6px;padding:5px 9px!important;border:1px solid rgba(255,135,145,.4)!important;border-radius:999px!important;background:rgba(125,45,65,.2)!important;color:#f2b9c1!important;font-size:.68rem!important;font-weight:700;line-height:1.2;box-shadow:none!important}
+.effect-negative:before{content:'⊘';font-size:.8rem}
+.effect-negative[aria-pressed="true"]{border-color:rgba(255,135,145,.95)!important;background:rgba(145,45,65,.42)!important;color:#ffe0e4!important}
 .effect-help-close{position:absolute;right:5px;top:5px;width:25px;height:25px;padding:0!important;border-radius:50%!important;background:rgba(120,80,170,.35)!important;border:1px solid rgba(205,174,255,.45)!important;color:#fff!important;box-shadow:none!important;font-size:1.1rem!important}
 
 .effect{padding-right:70px}
@@ -442,7 +445,10 @@ details.category[hidden]{display:none!important}
 <section class="panel outputs" id="results" aria-label="Prompts générés">
 <h2>✧ Tes prompts</h2>
 <p class="panel-intro"><span class="counter" id="count">0 effet sélectionné</span></p>
-<div class="output-block">
+<div class="output-block" id="technicalBlock" hidden>
+<div class="output-head"><h3>Paramètres techniques</h3><button class="btn-secondary copy" data-copy="technical">Copier</button></div>
+<p class="output-text" id="technical"></p>
+</div><div class="output-block">
 <div class="output-head"><h3>Prompt positif</h3><button class="btn-secondary copy" data-copy="positive">Copier</button></div>
 <p class="output-text empty" id="positive">Ton prompt positif apparaîtra ici.</p>
 </div>
@@ -658,33 +664,15 @@ addLocalFields();
 
 // Renforcement individuel des effets : priorité textuelle explicite dans le prompt.
 const boostKey='visualPromptBuilderBoostsV1';
-function readBoosts(){try{return JSON.parse(localStorage.getItem(boostKey)||'[]')}catch{return []}}
-let boosted=new Set(readBoosts());
-function saveBoosts(){try{localStorage.setItem(boostKey,JSON.stringify([...boosted]));}catch{statusEl.textContent='Impossible d’enregistrer les renforcements sur cet appareil.';}}
-function syncBoostButtons(){
- checks.forEach(c=>{
-  const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim(),btn=card?.querySelector('.effect-boost');
-  if(!btn)return;
-  btn.disabled=!c.checked;
-  btn.setAttribute('aria-pressed',String(!!name&&boosted.has(name)));
-  btn.textContent=boosted.has(name)?'Renforcé':'Renforcer';
- });
-}
-checks.forEach(c=>{
- const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim(),description=card?.querySelector('span');
- if(!card||!name||!description)return;
- const btn=document.createElement('button');btn.type='button';btn.className='effect-boost';btn.textContent=boosted.has(name)?'Renforcé':'Renforcer';
- btn.setAttribute('aria-label','Renforcer la priorité visuelle : '+name);
- btn.setAttribute('aria-pressed',String(boosted.has(name)));btn.disabled=!c.checked;
- btn.addEventListener('click',e=>{
-  e.preventDefault();e.stopPropagation();
-  if(!c.checked)return;
-  if(boosted.has(name))boosted.delete(name);else boosted.add(name);
-  saveBoosts();syncBoostButtons();
-  if(generated.positive||generated.negative)build();
-  saveDraft();
- });
- description.appendChild(btn);
+const strictKey='visualPromptBuilderStrictNegativesV1';
+function readSet(key){try{const value=JSON.parse(localStorage.getItem(key)||'[]');return new Set(Array.isArray(value)?value.filter(v=>typeof v==='string'):[])}catch{return new Set()}}
+let boosted=readSet(boostKey),strictNegatives=readSet(strictKey);
+function saveBoosts(){try{localStorage.setItem(boostKey,JSON.stringify([...boosted]))}catch{statusEl.textContent='Impossible d’enregistrer les renforcements sur cet appareil.';}}
+function saveStrictNegatives(){try{localStorage.setItem(strictKey,JSON.stringify([...strictNegatives]))}catch{statusEl.textContent='Impossible d’enregistrer les exclusions strictes sur cet appareil.';}}
+function syncEffectModes(){checks.forEach(c=>{const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim(),boost=card?.querySelector('.effect-boost'),negative=card?.querySelector('.effect-negative');if(boost){boost.disabled=!c.checked;boost.setAttribute('aria-pressed',String(!!name&&boosted.has(name)));boost.textContent=boosted.has(name)?'Renforcé':'Renforcer';}if(negative){negative.disabled=!c.checked;negative.setAttribute('aria-pressed',String(!!name&&strictNegatives.has(name)));negative.textContent=strictNegatives.has(name)?'Exclusion stricte active':'Exclusion stricte';}});}
+checks.forEach(c=>{const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim(),description=card?.querySelector('span');if(!card||!name||!description)return;
+ const btn=document.createElement('button');btn.type='button';btn.className='effect-boost';btn.setAttribute('aria-label','Renforcer la priorité visuelle : '+name);btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!c.checked)return;if(boosted.has(name))boosted.delete(name);else boosted.add(name);saveBoosts();syncEffectModes();build();saveDraft();});description.appendChild(btn);
+ if(c.dataset.negative){const neg=document.createElement('button');neg.type='button';neg.className='effect-negative';neg.setAttribute('aria-label','Activer les exclusions strictes : '+name);neg.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!c.checked)return;if(strictNegatives.has(name))strictNegatives.delete(name);else strictNegatives.add(name);saveStrictNegatives();syncEffectModes();build();saveDraft();});description.appendChild(neg);}
 });
 // Restauration du brouillon local : aucune donnée n'est envoyée à un serveur.
 const draftKey='visualPromptBuilderDraftV1';
@@ -695,6 +683,7 @@ function saveDraft(){
   transparentBg:document.getElementById('transparentBg').checked,
   selected:checks.map(c=>c.checked),
   boosted:[...boosted],
+  strictNegatives:[...strictNegatives],
   zones:[...document.querySelectorAll('.local-zone-input')].map(i=>i.value),
   renderProfile:document.getElementById('renderProfile').value
  };
@@ -706,6 +695,7 @@ function restoreDraft(){
  document.getElementById('transparentBg').checked=!!draft.transparentBg;
  if(Array.isArray(draft.selected))checks.forEach((c,i)=>c.checked===!!draft.selected[i]||(c.checked=!!draft.selected[i]));
  if(Array.isArray(draft.boosted))boosted=new Set(draft.boosted.filter(name=>typeof name==='string'));
+ if(Array.isArray(draft.strictNegatives))strictNegatives=new Set(draft.strictNegatives.filter(name=>typeof name==='string'));
  if(Array.isArray(draft.zones))document.querySelectorAll('.local-zone-input').forEach((el,i)=>{el.value=typeof draft.zones[i]==='string'?draft.zones[i]:'';});
  if(typeof draft.renderProfile==='string')document.getElementById('renderProfile').value=draft.renderProfile;
  document.getElementById('pixelDimensions').hidden=document.getElementById('aspectRatio').value!=='custom';
@@ -760,7 +750,7 @@ document.getElementById('toggleCategories').addEventListener('click',()=>{
 });
 document.getElementById('effectFilter').addEventListener('change',applyEffectFilter);
 document.getElementById('effectSearch').addEventListener('input',applyEffectFilter);
-document.getElementById('clearEffects').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);boosted.clear();saveBoosts();syncBoostButtons();document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');updateCompatibility();saveDraft();if(generated.positive||generated.negative)build();else{countEl.textContent='0 effet sélectionné';}});
+document.getElementById('clearEffects').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);boosted.clear();strictNegatives.clear();saveBoosts();saveStrictNegatives();syncEffectModes();document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');updateCompatibility();saveDraft();if(generated.positive||generated.negative)build();else{countEl.textContent='0 effet sélectionné';}});
 const profiles={
  photo:['Photoréalisme','Photographie éditoriale','Lumière diffuse','Perspective naturelle','Détails de surface maîtrisés'],
  cinema:['Photoréalisme','Photographie cinématographique','Éclairage cinématographique','Color grading cinéma','Plans distincts','Contraste chaud / froid'],
@@ -783,7 +773,7 @@ let savedProfiles=readSavedProfiles();
 function getConfiguration(){
  const fields={};['subject','preserve','customNegative','styleReference','aspectRatio','pixelWidth','pixelHeight','fileFormat','animationMode','premiumTarget','premiumDetails','premiumAvoid'].forEach(id=>fields[id]=document.getElementById(id).value);
  const zones={};checks.forEach(c=>{const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim();const value=c.closest('.effect')?.querySelector('.local-zone-input')?.value;if(name&&value)zones[name]=value;});
- return {format:'visual-prompt-builder',version:1,fields,transparentBg:document.getElementById('transparentBg').checked,selected:checks.filter(c=>c.checked).map(c=>c.closest('.effect')?.querySelector('strong')?.textContent.trim()).filter(Boolean),boosted:[...boosted],zones};
+ return {format:'visual-prompt-builder',version:1,fields,transparentBg:document.getElementById('transparentBg').checked,selected:checks.filter(c=>c.checked).map(c=>c.closest('.effect')?.querySelector('strong')?.textContent.trim()).filter(Boolean),boosted:[...boosted],strictNegatives:[...strictNegatives],zones};
 }
 function applyConfiguration(data){
  if(!data||data.format!=='visual-prompt-builder'||data.version!==1||!data.fields||!Array.isArray(data.selected))throw new Error('Ce fichier ne correspond pas à un export valide du Générateur de Prompts Visuels.');
@@ -792,7 +782,8 @@ function applyConfiguration(data){
  const selectedNames=new Set(data.selected);
  checks.forEach(c=>{const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim();c.checked=selectedNames.has(name);const zone=c.closest('.effect')?.querySelector('.local-zone-input');if(zone){zone.value=typeof data.zones?.[name]==='string'?data.zones[name]:'';const field=zone.closest('.local-zone-field');const toggle=zone.closest('.local-zone-wrap')?.querySelector('.local-zone-toggle');if(field)field.hidden=!zone.value;if(toggle)toggle.textContent=zone.value?'− Masquer la précision':'+ Préciser la zone';}});
  boosted=new Set(Array.isArray(data.boosted)?data.boosted.filter(n=>selectedNames.has(n)) : []);
- saveBoosts();syncBoostButtons();
+ strictNegatives=new Set(Array.isArray(data.strictNegatives)?data.strictNegatives.filter(n=>selectedNames.has(n)) : []);
+ saveBoosts();saveStrictNegatives();syncEffectModes();
  document.getElementById('renderProfile').value='';
  document.getElementById('pixelDimensions').hidden=document.getElementById('aspectRatio').value!=='custom';
  updateCompatibility();updateFormatCompatibility();saveDraft();build();
@@ -879,7 +870,7 @@ document.getElementById('importLibraryFile').addEventListener('change',async e=>
  e.target.value='';
 });
 
-checks.forEach(c=>c.addEventListener('change',()=>{updateCompatibility();syncBoostButtons();saveDraft();if(generated.positive||generated.negative)build();}));
+checks.forEach(c=>c.addEventListener('change',()=>{updateCompatibility();const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim();if(!c.checked&&name){boosted.delete(name);strictNegatives.delete(name);saveBoosts();saveStrictNegatives();}syncEffectModes();saveDraft();build();}));
 document.querySelectorAll('.local-zone-input').forEach(i=>i.addEventListener('input',updateCompatibility));
 updateCompatibility();
 
@@ -914,11 +905,11 @@ function build(){
  const preserve=document.getElementById('preserve').value.trim();
  const customNegative=document.getElementById('customNegative').value.trim();
  const sectionOrder=[
+  ['OPTIQUE & COMPOSITION',[8,11]],
   ['DIRECTION ARTISTIQUE',[0,1,2,3,12]],
   ['MATIÈRES & SURFACES',[4,9]],
   ['LUMIÈRE & ATMOSPHÈRE',[6,10]],
   ['COULEURS & ÉTALONNAGE',[7]],
-  ['OPTIQUE & COMPOSITION',[8,11]],
   ['FINITION & QUALITÉ',[5]]
  ];
  const sectionForCategory=new Map(sectionOrder.flatMap(([label,indices])=>indices.map(i=>[i,label])));
@@ -991,7 +982,9 @@ function build(){
   return key;
  };
  const splitNegative=value=>value.split(/[;,]+/).flatMap(part=>part.split(String.fromCharCode(10)));
- const negativeEntries=selected.flatMap(c=>splitNegative(c.dataset.negative||'')).concat(customNegative?splitNegative(customNegative):[]);
+ const baseNegatives=['unintended text','watermark','signature','compression artifacts'];
+ const strictEntries=selected.filter(c=>strictNegatives.has(c.closest('.effect')?.querySelector('strong')?.textContent.trim())).flatMap(c=>splitNegative(c.dataset.negative||''));
+ const negativeEntries=baseNegatives.concat(strictEntries,customNegative?splitNegative(customNegative):[]);
  const negatives=[],seenNegatives=new Set();
  negativeEntries.forEach(entry=>{
   const phrase=entry.trim();if(!phrase)return;
@@ -1003,9 +996,9 @@ function build(){
  if(fileFormat)technical.push('Format de fichier souhaité : '+fileFormat);
  technical.push(animation==='animated'?'Sortie animée / séquence animée':'Image fixe');if(transparent)technical.push('Fond transparent souhaité');
  const promptParts=[];
- if(priorityNames.length)promptParts.push('PRIORITÉS VISUELLES\nGive these selected elements clearly stronger visual emphasis and prominence than the other requested effects: '+priorityNames.join(', ')+'. Preserve the other selected effects, but make these priorities stand out.');
- if(subject)promptParts.push(subject);
- if(preserve)promptParts.push('Preserve: '+preserve);
+ if(subject)promptParts.push('SUJET PRINCIPAL\n'+subject);
+ if(preserve)promptParts.push('ÉLÉMENTS À PRÉSERVER\nPreserve: '+preserve);
+ if(priorityNames.length)promptParts.push('PRIORITÉS VISUELLES RENFORCÉES\nGive these selected elements clearly stronger visual emphasis and prominence than the other requested effects: '+priorityNames.join(', ')+'. Preserve the other selected effects, but make these priorities stand out.');
  sectionOrder.forEach(([label])=>{const fragments=grouped.get(label);if(fragments.length)promptParts.push(label+'\n'+[...new Set(fragments)].join(', '));});
  if(zoneInstructions.length)promptParts.push('ZONAGE\n'+zoneInstructions.join('; '));
  generated={positive:promptParts.join('\n\n'),negative:[...new Set(negatives)].join(', '),technical:technical.join(' · ')};
@@ -1071,10 +1064,10 @@ document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener
 document.querySelectorAll('#subject,#preserve,#customNegative,#styleReference,#aspectRatio,#pixelWidth,#pixelHeight,#fileFormat,#animationMode,#transparentBg,#renderProfile,#premiumTarget,#premiumDetails,#premiumAvoid,.local-zone-input').forEach(el=>{
  el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input',saveDraft);
 });
-checks.forEach(c=>c.addEventListener('change',()=>{saveDraft();build();}));
+checks.forEach(c=>c.addEventListener('change',()=>{const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim();if(!c.checked&&name){boosted.delete(name);strictNegatives.delete(name);saveBoosts();saveStrictNegatives();}syncEffectModes();saveDraft();build();}));
 document.addEventListener('input',e=>{if(e.target.matches('.local-zone-input'))build();});
 saveDraft();
-syncBoostButtons();
+syncEffectModes();
 if(restoredDraft){updateCompatibility();updateFormatCompatibility();}
 build();
 
