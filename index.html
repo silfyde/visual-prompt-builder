@@ -143,6 +143,19 @@ footer{padding-top:24px}
 .effect-search small{display:block;margin-top:6px;color:#c4bad8;font-size:.74rem;line-height:1.45}
 .effect-search #noEffectsMatch{padding:9px 10px;border-left:2px solid #e6ad58;background:rgba(105,65,23,.18);border-radius:0 7px 7px 0;color:#ffdda0}
 details.category[hidden]{display:none!important}
+
+/* Simplification des profils et des sauvegardes */
+.profile-manager{display:block}
+.profile-manager>summary,.library-transfer>summary{padding:10px 11px;color:#ffe7b0;font-size:.88rem;line-height:1.35}
+.profile-manager[open]>summary,.library-transfer[open]>summary{margin-bottom:10px}
+.profile-manager .profile-actions{margin-top:10px}
+.profile-manager>small{display:block;margin-top:9px;color:#c4bad8;font-size:.74rem;line-height:1.45}
+.profile-description,.profile-hint{font-size:.75rem;line-height:1.45;margin:6px 0 10px;color:#cfc1e4}
+.builder-tools .profile-hint{grid-column:1/-1;margin:0 0 4px}
+.library-transfer{display:block}
+.library-transfer>summary{padding:9px 10px;font-size:.82rem}
+#reset{border-color:rgba(255,125,137,.9)!important;background:linear-gradient(110deg,#8f1d35,#d52d48)!important;color:#fff!important;box-shadow:0 0 14px rgba(213,45,72,.2)!important}
+#reset:hover{background:linear-gradient(110deg,#ad203d,#ef4058)!important}
 </style>
 </head>
 <body>
@@ -185,37 +198,39 @@ details.category[hidden]{display:none!important}
 </div>
 
 <div class="builder-tools">
-<label for="effectFilter">Affichage des effets</label>
-<select id="effectFilter"><option value="all">Tous les effets</option><option value="favorites">Mes favoris uniquement</option></select>
 <label for="renderProfile">Profil de départ</label>
-<select id="renderProfile"><option value="">Choisir un profil…</option><option value="photo">Photographie réaliste</option><option value="cinema">Cinématique</option><option value="anime">Illustration anime</option><option value="cgi">CGI / 3D</option></select>
+<select id="renderProfile"><option value="">Aucun profil prédéfini</option><option value="photo">Photographie réaliste</option><option value="cinema">Cinématique</option><option value="anime">Illustration anime</option><option value="cgi">CGI / 3D</option></select>
+<small class="profile-hint">Un profil prépare une sélection d’effets. Tu peux ensuite la modifier librement.</small>
+<label for="effectFilter">Afficher les effets</label>
+<select id="effectFilter"><option value="all">Tous les effets</option><option value="favorites">Mes favoris uniquement</option></select>
 <button type="button" class="btn-secondary" id="clearEffects">Tout désélectionner</button>
 </div>
-<div class="profile-manager field" id="profiles">
-<label for="savedProfileName">Mes profils enregistrés</label>
+<details class="profile-manager field" id="profiles">
+<summary>Gérer mes profils enregistrés</summary>
 <div class="profile-actions">
-<input id="savedProfileName" type="text" maxlength="60" placeholder="Nom du profil (ex. : Portrait fantasy)">
-<button type="button" class="btn-secondary" id="saveProfile">Enregistrer la configuration</button>
+<input id="savedProfileName" type="text" maxlength="60" placeholder="Nom du profil (ex. : Portrait fantasy)" aria-label="Nom du profil à enregistrer">
+<button type="button" class="btn-secondary" id="saveProfile">Enregistrer ce profil</button>
 </div>
 <div class="profile-actions">
-<select id="savedProfiles"><option value="">Choisir un profil enregistré…</option></select>
+<select id="savedProfiles" aria-label="Profils enregistrés"><option value="">Choisir un profil enregistré…</option></select>
 <button type="button" class="btn-secondary" id="loadProfile" disabled>Charger</button>
 <button type="button" class="btn-secondary" id="deleteProfile" disabled>Supprimer</button>
 </div>
-<small>Les profils restent enregistrés dans ce navigateur. Ils comprennent les effets, les renforcements, les zones et les champs de configuration.</small>
-<div class="library-transfer">
-<strong>Sauvegarde de ta bibliothèque</strong>
-<p>Transfère tes profils enregistrés et tes favoris vers un autre navigateur ou appareil avec un seul fichier JSON. L’import ajoute les profils sans écraser ceux qui existent déjà et fusionne les favoris.</p>
+<small>Les profils sont conservés dans ce navigateur et mémorisent tes réglages, effets, renforcements et zones.</small>
+<details class="library-transfer">
+<summary>Sauvegarder toute ma bibliothèque</summary>
+<p>Exporte tes profils et favoris dans un fichier pour les transférer vers un autre navigateur ou appareil, ou pour garder une copie de secours. L’import les ajoute à ceux déjà présents sans les écraser.</p>
 <div class="profile-actions">
 <button type="button" class="btn-secondary" id="exportLibrary">Exporter profils + favoris</button>
 <button type="button" class="btn-secondary" id="importLibrary">Importer profils + favoris</button>
 <input id="importLibraryFile" type="file" accept=".json,application/json" hidden>
 </div>
-<p class="storage-warning"><strong>Important :</strong> les données sont stockées dans le navigateur. Effacer les données du site peut supprimer les favoris et profils. Pense à télécharger une sauvegarde de temps en temps.</p>
-</div>
-</div>
-<div class="profile-manager field">
-<label>Partager ou transférer une configuration</label>
+<p class="storage-warning"><strong>À savoir :</strong> les profils et favoris sont stockés dans le navigateur. Effacer ses données peut les supprimer ; conserve une copie JSON.</p>
+</details>
+</details>
+<details class="profile-manager field">
+<summary>Partager ou transférer une configuration</summary>
+<p class="profile-description">Exporte uniquement les réglages de ta configuration actuelle pour les réutiliser ou les partager sur un autre appareil. L’import remplace les réglages actuellement affichés.</p>
 <label for="exportFileName">Nom du fichier à exporter</label>
 <input id="exportFileName" type="text" maxlength="100" value="ma-configuration-visuelle" placeholder="Ex. : portrait-fantasy">
 <div class="profile-actions">
@@ -223,8 +238,7 @@ details.category[hidden]{display:none!important}
 <button type="button" class="btn-secondary" id="importConfig">Importer un fichier JSON</button>
 <input id="importConfigFile" type="file" accept=".json,application/json" hidden>
 </div>
-<small>Choisis le nom de ton fichier avant l’export. L’extension .json sera ajoutée automatiquement. Le fichier contient les réglages nécessaires pour reconstituer la configuration sur un autre appareil ou la partager. L’import remplace la configuration actuellement affichée.</small>
-</div>
+</details>
 <div class="field effect-search">
 <label for="effectSearch">Rechercher un effet</label>
 <input id="effectSearch" type="search" placeholder="Ex. : lumière, peau, couleurs, cinéma…">
@@ -402,7 +416,7 @@ details.category[hidden]{display:none!important}
 </div></details>
 </div>
 <div class="field" style="margin-top:18px"><label for="customNegative">Exclusions personnelles (facultatif)</label><input id="customNegative" type="text" placeholder="Ex. : texte, watermark, logo…"><small>Ajoutées au négatif uniquement si tu renseignes ce champ.</small></div>
-<div class="controls"><button class="btn-primary" id="generate" type="button">Générer les prompts</button><button class="btn-secondary" id="reset" type="button">Réinitialiser</button></div>
+<div class="controls"><button class="btn-primary" id="generate" type="button">Générer les prompts</button><button class="btn-reset-top" id="reset" type="button">Réinitialiser</button></div>
 </section>
 
 <section class="panel outputs" id="results" aria-label="Prompts générés">
