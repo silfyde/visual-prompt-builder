@@ -1404,12 +1404,9 @@ document.getElementById('reset').addEventListener('click',()=>{
  document.getElementById('renderProfile').value='';
  try{localStorage.removeItem(draftKey)}catch{}
  updateFormatCompatibility();
- generated={positive:'',negative:'',technical:''};
- positiveEl.textContent='Ton prompt positif apparaîtra ici.';
- positiveEl.classList.add('empty');
- negativeBlock.hidden=true;
- document.getElementById('technicalBlock').hidden=true;
- document.getElementById('technical').textContent='';
+ generated={positive:'',negative:'',technical:'',complete:''};
+ completePromptEl.textContent='Les paramètres techniques et les prompts apparaîtront ici.';
+ completePromptEl.classList.add('empty');
  document.getElementById('promptLength').textContent='Longueur du prompt positif : 0 caractère.';
  document.getElementById('redundancyNote').hidden=true;
  document.getElementById('redundancyNote').textContent='';
