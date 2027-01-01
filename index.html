@@ -540,7 +540,7 @@ const completePromptEl=document.getElementById('completePrompt');
 const negativeNote=document.getElementById('negativeNote');
 const countEl=document.getElementById('count');
 const statusEl=document.getElementById('status');
-let generated={positive:'',negative:'',technical:'',complete:''};
+let generated={positive:'',negative:'',strictNegative:'',technical:'',complete:''};
 
 const effectHelpText={
   "Photoréalisme": "À choisir quand tu veux que l'image puisse passer pour une photographie. Le modèle cherchera des matières, une lumière et des proportions plausibles. Ce choix ne signifie pas forcément une image terne : tu peux garder une direction artistique forte.",
@@ -1361,8 +1361,7 @@ function build(){
  if(zoneInstructions.length)promptParts.push('LOCALIZED APPLICATION\n'+zoneInstructions.join('; '));
  if(hueInstructions.length)promptParts.push('COLORS TO PRESERVE\n'+hueInstructions.join('; '));
  if(technical.length)promptParts.push('TECHNICAL OUTPUT SETTINGS\n'+technical.join('; '));
- const negativeParts=[...negatives,...strictOnly];
- generated={positive:promptParts.join('\n\n'),negative:[...new Set(negativeParts)].join(';'),technical:technical.join(' · ')};
+ generated={positive:promptParts.join('\n\n'),negative:[...new Set(negatives)].join(';'),strictNegative:[...new Set(strictOnly)].join(';'),technical:technical.join(' · ')};
  const redundancyEl=document.getElementById('redundancyNote');
  redundancyEl.hidden=!redundancyMessages.length;
  redundancyEl.textContent=redundancyMessages.length?'À vérifier : '+redundancyMessages.join(' '):'';
@@ -1370,10 +1369,11 @@ function build(){
  if(generated.technical)completeParts.push('PARAMÈTRES TECHNIQUES\n'+generated.technical);
  if(generated.positive)completeParts.push('PROMPT POSITIF\n'+generated.positive);
  if(generated.negative)completeParts.push('PROMPT NÉGATIF\n'+generated.negative);
+ if(generated.strictNegative)completeParts.push('PROMPT NÉGATIF STRICT\n'+generated.strictNegative);
  generated.complete=completeParts.join('\n\n');
  completePromptEl.textContent=generated.complete||'Les paramètres techniques et les prompts apparaîtront ici.';
  completePromptEl.classList.toggle('empty',!generated.complete);
- negativeNote.hidden=!!generated.negative;
+ negativeNote.hidden=!(generated.negative||generated.strictNegative);
  document.getElementById('promptLength').textContent='Longueur du prompt positif : '+generated.positive.length+' caractères'+(generated.positive.length>4000?' — très long, pense à retirer les répétitions.':generated.positive.length>2000?' — prompt assez long.':' — longueur raisonnable.');
  countEl.textContent=selected.length+' effet'+(selected.length>1?'s':'')+' sélectionné'+(selected.length>1?'s':'');statusEl.textContent='';
 }
@@ -1404,7 +1404,7 @@ document.getElementById('reset').addEventListener('click',()=>{
  document.getElementById('renderProfile').value='';
  try{localStorage.removeItem(draftKey)}catch{}
  updateFormatCompatibility();
- generated={positive:'',negative:'',technical:'',complete:''};
+ generated={positive:'',negative:'',strictNegative:'',technical:'',complete:''};
  completePromptEl.textContent='Les paramètres techniques et les prompts apparaîtront ici.';
  completePromptEl.classList.add('empty');
  document.getElementById('promptLength').textContent='Longueur du prompt positif : 0 caractère.';
