@@ -141,3 +141,11 @@ body{background-image:
 #promptLength{font-size:.78rem;line-height:1.45;margin-top:12px;color:#cdbde7}
 #technicalBlock{border-top:1px solid rgba(246,190,92,.2);padding-top:12px;margin-top:14px}
 #technicalBlock .note{font-size:.74rem}
+
+.builder-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-items:center;margin:0 0 16px;padding:12px;border:1px solid rgba(198,154,255,.25);border-radius:12px;background:rgba(12,10,37,.55)}
+.builder-tools label{font-size:.78rem;color:#d9c9f0}
+.builder-tools select,.builder-tools button{width:100%;min-width:0}
+.effect-favorite{position:absolute;right:32px;top:7px;width:25px;height:25px;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#f6c66f!important;font-size:1.12rem!important;line-height:1}
+.effect-favorite[aria-pressed="true"]{color:#ffe09a!important}
+.effect[hidden]{display:none!important}
+@media(max-width:650px){.builder-tools{grid-template-columns:1fr}.effect-favorite{right:32px;top:7px}}
