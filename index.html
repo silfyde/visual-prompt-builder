@@ -209,13 +209,13 @@ footer{padding-top:24px}
 </div></details>
 
 <details class="category"><summary>📷 Objectifs et effets optiques</summary><div class="category-content">
-<label class="effect"><input type="checkbox" data-positive="shallow depth of field, softly blurred background" data-localizable="true"><span><strong>Faible profondeur de champ</strong><small>Sujet net, arrière-plan flou.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="shallow depth of field, softly blurred background" data-localizable="true" data-conflict="focus:shallow"><span><strong>Faible profondeur de champ</strong><small>Sujet net, arrière-plan flou.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="soft optical bokeh in the background" data-localizable="true"><span><strong>Bokeh</strong><small>Flou d'arrière-plan esthétique.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="wide-angle lens perspective"><span><strong>Grand-angle</strong><small>Perspective ample et immersive.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="telephoto lens compression, flattering perspective"><span><strong>Téléobjectif</strong><small>Perspective resserrée et aplatie.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="subtle anamorphic lens flare"><span><strong>Lens flare anamorphique</strong><small>Reflets optiques horizontaux.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="natural perspective, realistic lens rendering" data-negative="fisheye distortion, warped proportions"><span><strong>Perspective naturelle</strong><small>Proportions visuelles cohérentes.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="deep depth of field, foreground subject and background all in sharp focus, edge-to-edge clarity" data-negative="background blur, shallow depth of field, bokeh, soft focus"><span><strong>Arrière-plan entièrement net</strong><small>Garde le sujet et le décor nets, sans flou de profondeur de champ.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="deep depth of field, foreground subject and background all in sharp focus, edge-to-edge clarity" data-negative="background blur, shallow depth of field, bokeh, soft focus" data-conflict="focus:deep"><span><strong>Arrière-plan entièrement net</strong><small>Garde le sujet et le décor nets, sans flou de profondeur de champ.</small></span></label>
 </div></details>
 
 <details class="category"><summary>🧱 Matériaux et rendu 3D</summary><div class="category-content">
@@ -254,7 +254,7 @@ footer{padding-top:24px}
 <label class="effect"><input type="checkbox" data-positive="manga line art, expressive ink contours and screentone shading"><span><strong>Manga noir et blanc</strong><small>Encrage, trames et contrastes typiques de la planche manga.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="cel-shaded animation style, clean contour lines and stepped shadow regions"><span><strong>Cel-shading</strong><small>Contours nets et ombres en aplats, comme dans certaines animations et jeux.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="graphic novel comic book illustration, dynamic ink work and controlled halftone texture"><span><strong>Comics / roman graphique</strong><small>Encrage expressif, trames et composition de bande dessinée.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="watercolor illustration, translucent pigment washes and organic paper texture"><span><strong>Aquarelle</strong><small>Lav is translucides, pigments diffus et texture de papier.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="watercolor illustration, translucent pigment washes and organic paper texture"><span><strong>Aquarelle</strong><small>Lavis translucides, pigments diffus et texture de papier.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="clean vector illustration, crisp geometric shapes and smooth color fields"><span><strong>Illustration vectorielle</strong><small>Formes propres, aplats réguliers et contours précis.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="pixel art aesthetic, deliberate pixel clusters and limited color palette"><span><strong>Pixel art</strong><small>Pixels visibles, palette maîtrisée et formes construites en blocs.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="stylized 2D animation background painting, layered shapes and atmospheric color design"><span><strong>Décor d'animation 2D</strong><small>Arrière-plans peints avec profondeur et couleurs de production animée.</small></span></label>
@@ -322,7 +322,7 @@ function addLocalFields(){
   field.appendChild(input); wrap.append(toggle,field); label.appendChild(wrap);
  });
 }
-const conflictPairs=[['style:realism','style:anime','Photoréalisme et illustration anime tirent le rendu dans des directions différentes.'],['style:realism','style:painterly','Le photoréalisme et les coups de pinceau picturaux peuvent se contredire.'],['palette:muted','palette:vibrant','Désaturation et couleurs vibrantes sont des directions colorimétriques opposées.'],['lighting:soft','lighting:dramatic','Lumière diffuse et éclairage dramatique peuvent produire des contrastes opposés.']];
+const conflictPairs=[['style:realism','style:anime','Photoréalisme et illustration anime tirent le rendu dans des directions différentes.'],['style:realism','style:painterly','Le photoréalisme et les coups de pinceau picturaux peuvent se contredire.'],['palette:muted','palette:vibrant','Désaturation et couleurs vibrantes sont des directions colorimétriques opposées.'],['lighting:soft','lighting:dramatic','Lumière diffuse et éclairage dramatique peuvent produire des contrastes opposés.'],['focus:shallow','focus:deep','Flou d’arrière-plan et netteté intégrale du décor sont deux choix de profondeur de champ opposés.']];
 function updateCompatibility(){
  document.querySelectorAll('.compat-warning').forEach(n=>n.remove());
  const selected=checks.filter(c=>c.checked && c.dataset.conflict);
