@@ -159,6 +159,11 @@ details.category[hidden]{display:none!important}
 
 .category-controls{display:flex;justify-content:flex-end;margin:0 0 10px}
 .category-controls button{width:100%;font-size:.8rem}
+
+.scroll-top-button{position:fixed;right:18px;bottom:18px;z-index:1000;width:48px;height:48px;padding:0!important;border:1px solid rgba(255,215,143,.9)!important;border-radius:50%!important;background:linear-gradient(145deg,#32145f,#160b35)!important;color:#ffe4a0!important;font-size:1.75rem!important;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.48),0 0 14px rgba(176,105,255,.28)!important;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.scroll-top-button:hover{transform:translateY(-3px);box-shadow:0 6px 22px rgba(0,0,0,.55),0 0 18px rgba(255,193,99,.38)!important}
+.scroll-top-button:focus-visible{outline:2px solid #fff0c4;outline-offset:3px}
+@media(max-width:650px){.scroll-top-button{right:12px;bottom:14px;width:44px;height:44px;font-size:1.6rem!important}}
 </style>
 </head>
 <body>
@@ -447,8 +452,10 @@ details.category[hidden]{display:none!important}
 </div>
 <footer>Drisnel’s Univers · Visual Prompt Builder</footer>
 </main>
+<button type="button" class="scroll-top-button" id="scrollTopButton" aria-label="Remonter en haut de la page" title="Retour en haut">↑</button>
 <script>
 const checks=[...document.querySelectorAll('input[type="checkbox"][data-positive],input[type="checkbox"][data-negative]')];
+document.getElementById('scrollTopButton').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 const positiveEl=document.getElementById('positive');
 const negativeEl=document.getElementById('negative');
 const negativeBlock=document.getElementById('negativeBlock');
