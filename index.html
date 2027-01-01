@@ -100,6 +100,13 @@ footer{padding-top:24px}
 .effect-help-detail{color:#cdbde7}
 .effect-help-close{position:absolute;right:5px;top:5px;width:25px;height:25px;padding:0!important;border-radius:50%!important;background:rgba(120,80,170,.35)!important;border:1px solid rgba(205,174,255,.45)!important;color:#fff!important;box-shadow:none!important;font-size:1.1rem!important}
 
+.effect{padding-right:70px}
+.effect-info{position:absolute;right:37px;top:10px;margin:0!important;z-index:2}
+.effect-favorite{position:absolute;right:8px;top:9px;width:25px;height:25px;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#f6c66f!important;font-size:1.12rem!important;line-height:1;z-index:3}
+.effect-favorite:hover{transform:scale(1.12);box-shadow:none!important}
+.effect-favorite[aria-pressed="true"]{color:#ffe09a!important}
+.effect[hidden]{display:none!important}
+@media(max-width:650px){.builder-tools{grid-template-columns:1fr}.effect{padding-right:66px}.effect-info{right:35px;top:10px}.effect-favorite{right:7px;top:9px}}
 </style>
 </head>
 <body>
@@ -477,6 +484,31 @@ function updateCompatibility(){
 addEffectHelp();
 addLocalFields();
 
+// Restauration du brouillon local : aucune donnée n'est envoyée à un serveur.
+const draftKey='visualPromptBuilderDraftV1';
+function readDraft(){try{return JSON.parse(localStorage.getItem(draftKey)||'null')}catch{return null}}
+function saveDraft(){
+ const draft={
+  fields:Object.fromEntries(['subject','preserve','customNegative','styleReference','aspectRatio','pixelWidth','pixelHeight','fileFormat','animationMode'].map(id=>[id,document.getElementById(id).value])),
+  transparentBg:document.getElementById('transparentBg').checked,
+  selected:checks.map(c=>c.checked),
+  zones:[...document.querySelectorAll('.local-zone-input')].map(i=>i.value),
+  renderProfile:document.getElementById('renderProfile').value
+ };
+ try{localStorage.setItem(draftKey,JSON.stringify(draft))}catch{statusEl.textContent='La sauvegarde locale est indisponible sur ce navigateur.';}
+}
+function restoreDraft(){
+ const draft=readDraft();if(!draft)return false;
+ if(draft.fields)Object.entries(draft.fields).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&typeof value==='string')el.value=value;});
+ document.getElementById('transparentBg').checked=!!draft.transparentBg;
+ if(Array.isArray(draft.selected))checks.forEach((c,i)=>c.checked===!!draft.selected[i]||(c.checked=!!draft.selected[i]));
+ if(Array.isArray(draft.zones))document.querySelectorAll('.local-zone-input').forEach((el,i)=>{el.value=typeof draft.zones[i]==='string'?draft.zones[i]:'';});
+ if(typeof draft.renderProfile==='string')document.getElementById('renderProfile').value=draft.renderProfile;
+ document.getElementById('pixelDimensions').hidden=document.getElementById('aspectRatio').value!=='custom';
+ return true;
+}
+restoreDraft();
+
 // Favoris locaux au navigateur : aucun compte ni serveur requis.
 const favoriteKey='visualPromptBuilderFavoritesV1';
 function readFavorites(){try{return JSON.parse(localStorage.getItem(favoriteKey)||'[]')}catch{return []}}
@@ -587,6 +619,8 @@ document.getElementById('reset').addEventListener('click',()=>{
  document.getElementById('animationMode').value='still';
  document.getElementById('transparentBg').checked=false;
  document.getElementById('styleReference').value='';
+ document.getElementById('renderProfile').value='';
+ try{localStorage.removeItem(draftKey)}catch{}
  updateFormatCompatibility();
  generated={positive:'',negative:'',technical:''};
  positiveEl.textContent='Ton prompt positif apparaîtra ici.';
@@ -607,6 +641,13 @@ document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener
  try{const heading=key==='positive'?'Positive Prompt:':key==='negative'?'Negative Prompt:':'Technical Settings:';await navigator.clipboard.writeText(heading+'\n'+value);statusEl.textContent=(key==='positive'?'Positive':'Negative')+' Prompt copié.';}
  catch{statusEl.textContent='La copie automatique a échoué. Sélectionne le texte pour le copier.';}
 }));
+// Sauvegarde les réglages à chaque modification, y compris les sélections et zones ciblées.
+document.querySelectorAll('#subject,#preserve,#customNegative,#styleReference,#aspectRatio,#pixelWidth,#pixelHeight,#fileFormat,#animationMode,#transparentBg,#renderProfile,.local-zone-input').forEach(el=>{
+ el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input',saveDraft);
+});
+checks.forEach(c=>c.addEventListener('change',saveDraft));
+saveDraft();
+
 checks.forEach(c=>c.addEventListener('change',()=>{
  const selected=checks.filter(x=>x.checked).length;
  countEl.textContent=selected+' effet'+(selected>1?'s':'')+' sélectionné'+(selected>1?'s':'');
