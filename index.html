@@ -1004,7 +1004,8 @@ document.getElementById('toggleCategories').addEventListener('click',()=>{
 });
 document.getElementById('effectFilter').addEventListener('change',applyEffectFilter);
 document.getElementById('effectSearch').addEventListener('input',applyEffectFilter);
-document.getElementById('clearEffects').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);boosted.clear();boostedPlus.clear();saveBoosts();saveBoostsPlus();syncEffectModes();document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');updateCompatibility();saveDraft();if(generated.positive||generated.negative)build();else{countEl.textContent='0 effet sélectionné';}});
+document.getElementById('clearEffects').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);boosted.clear();boostedPlus.clear();saveBoosts();saveBoostsPlus();syncEffectModes();document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');
+ document.querySelectorAll('.preserve-hues-input').forEach(i=>i.value='');updateCompatibility();saveDraft();if(generated.positive||generated.negative)build();else{countEl.textContent='0 effet sélectionné';}});
 const profiles={
  photo:['Photoréalisme','Photographie éditoriale','Lumière diffuse','Perspective naturelle','Détails de surface maîtrisés'],
  cinema:['Photoréalisme','Photographie cinématographique','Éclairage cinématographique','Color grading cinéma','Plans distincts','Contraste chaud / froid'],
@@ -1190,17 +1191,17 @@ function build(){
  const selectedNames=selected.map(c=>c.closest('.effect')?.querySelector('strong')?.textContent.trim()).filter(Boolean);
  const redundancyMessages=redundantPairs.filter(([a,b])=>selectedNames.includes(a)&&selectedNames.includes(b)).map(x=>x[2]);
  const harmonizedGroups={
-  hair:{section:'MATIÈRES & SURFACES',base:'natural, highly realistic hair with coherent hairline, growth direction, density, volume and layered individual strands',members:{
+  hair:{section:'MATERIALS & SURFACES',base:'natural, highly realistic hair with coherent hairline, growth direction, density, volume and layered individual strands',members:{
    'Réalisme des cheveux':'believable highlights and subtle color variation',
    'Mèches individuelles':'clearly separated, individually readable strands and natural hair flow',
    'Textures humaines, identité stylisée':'realistic hair texture while preserving the character’s stylized identity'
   }},
-  skin:{section:'MATIÈRES & SURFACES',base:'natural, coherent skin rendering with realistic surface texture and facial detail',members:{
+  skin:{section:'MATERIALS & SURFACES',base:'natural, coherent skin rendering with realistic surface texture and facial detail',members:{
    'Micro-détails de peau':'fine natural pores and subtle vellus hair',
    'Détails du visage':'subtle lip texture, natural skin folds and refined facial details',
    'Portrait beauté':'flattering, controlled skin lighting and polished beauty-portrait presentation'
   }},
-  detail:{section:'FINITION & QUALITÉ',base:'highly defined image with precise focus, clean edges and controlled fine surface detail',members:{
+  detail:{section:'FINISHING & QUALITY',base:'highly defined image with precise focus, clean edges and controlled fine surface detail',members:{
    'Haute résolution':'high-resolution impression and finely resolved details',
    'Netteté précise':'crisp focus and precise contours on the specified zone',
    'Clarté maîtrisée':'controlled local contrast without harsh edge enhancement',
@@ -1208,20 +1209,20 @@ function build(){
    'Détails de surface maîtrisés':'selective enhancement while preserving natural texture scale',
    'Contours anticrénelés':'clean, smooth anti-aliased edges'
   }},
-  grading:{section:'COULEURS & ÉTALONNAGE',base:'coherent, intentional color grading with balanced tonal relationships',members:{
+  grading:{section:'COLOR & GRADING',base:'coherent, intentional color grading with balanced tonal relationships',members:{
    'Color grading cinéma':'cinematic color treatment',
    'Étalonnage professionnel':'professional, consistent color grading',
    'Harmonie chromatique équilibrée':'clearly differentiated dominant, secondary and accent hues with coherent subject-background separation',
    'Couleurs riches':'deep, nuanced and balanced color density',
    'Saturation maîtrisée':'controlled saturation and nuanced color separation'
   }},
-  premium:{section:'FINITION & QUALITÉ',base:'cohesive high-end visual production quality with refined materials, lighting and finish',members:{
+  premium:{section:'FINISHING & QUALITY',base:'cohesive high-end visual production quality with refined materials, lighting and finish',members:{
    'CGI haut de gamme':'polished high-end computer-generated imagery',
    'Rendu jeu vidéo AAA':'next-generation AAA game visual quality',
    'Finition premium':'refined character and environment details with cohesive production polish',
    'Finition luxe':'restrained luxury presentation and refined craftsmanship'
   }},
-  materials:{section:'MATIÈRES & SURFACES',base:'physically plausible material response to light and environment',members:{
+  materials:{section:'MATERIALS & SURFACES',base:'physically plausible material response to light and environment',members:{
    'PBR':'physically based material rendering',
    'Rendu temps réel':'consistent real-time material response and reflections',
    'Métal réaliste':'believable metallic surface and reflections',
@@ -1243,7 +1244,7 @@ function build(){
    return;
   }
   const category=[...document.querySelectorAll('details.category')].indexOf(c.closest('details.category'));
-  const section=sectionForCategory.get(category)||'FINITION & QUALITÉ';
+  const section=sectionForCategory.get(category)||'FINISHING & QUALITY';
   const fragment=c.dataset.positive.trim();
   const normalized=fragment.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   if(!seenFragments.has(normalized)){grouped.get(section).push(fragment);seenFragments.add(normalized);}
