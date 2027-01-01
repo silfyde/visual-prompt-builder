@@ -123,3 +123,7 @@ body:after{border:1.5px solid rgba(246,190,92,.82)!important;box-shadow:inset 0 
 .local-zone-field input{width:100%;font-size:.84rem;padding:8px 10px}
 .compat-warning{display:block;margin:7px 0 2px 27px;padding:7px 9px;border-left:2px solid #e6ad58;border-radius:0 7px 7px 0;background:rgba(105,65,23,.2);color:#ffdda0;font-size:.76rem;line-height:1.4}
 .compat-warning.local-ok{border-left-color:#72d6ae;background:rgba(30,100,75,.18);color:#b9f4d9}
+
+
+/* Keep the simple gold perimeter; remove decorative corner ornaments from content panels */
+.panel:after{display:none!important}
