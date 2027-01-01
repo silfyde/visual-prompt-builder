@@ -29,13 +29,6 @@
  <path d="M1530 760C1610 840 1550 955 1435 1008M1495 710C1585 790 1560 905 1460 980"/>
  <path d="M0 22H1600M0 978H1600" opacity=".16"/>
 </g>
-<!-- four prominent floating amethyst crystals -->
-<g filter="url(#shine)" stroke="#f0c4ff" stroke-width="2">
- <g transform="translate(82 430) rotate(8)"><path d="M0 -105L45 -35L28 75L-30 128L-44 10Z" fill="url(#crystal)"/><path d="M0 -105L4 18L-30 128L-44 10Z" fill="#e2a8ff" opacity=".42"/><path d="M0 -105L45 -35L4 18Z" fill="#fff" opacity=".25"/><path d="M4 18L28 75L-30 128" fill="none" stroke="#5ce5ff" opacity=".8"/></g>
- <g transform="translate(1515 385) rotate(-12)"><path d="M0 -100L44 -25L30 70L-25 125L-45 0Z" fill="url(#crystal)"/><path d="M0 -100L2 10L-25 125L-45 0Z" fill="#e2a8ff" opacity=".42"/><path d="M0 -100L44 -25L2 10Z" fill="#fff" opacity=".25"/><path d="M2 10L30 70L-25 125" fill="none" stroke="#5ce5ff" opacity=".8"/></g>
- <g transform="translate(180 740) scale(.48) rotate(-15)"><path d="M0 -100L44 -25L30 70L-25 125L-45 0Z" fill="url(#crystal)"/></g>
- <g transform="translate(1400 170) scale(.45) rotate(18)"><path d="M0 -100L44 -25L30 70L-25 125L-45 0Z" fill="url(#crystal)"/></g>
-</g>
 <!-- fine celestial corner frame, never crosses the content center -->
 <g fill="none" stroke="url(#gold)" stroke-width="2.4" opacity=".95">
  <path d="M24 110V24H250M1350 24H1576V110M24 890V976H250M1350 976H1576V890"/>
