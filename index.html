@@ -456,11 +456,7 @@ details.category[hidden]{display:none!important}
 <div class="output-head"><h3>Prompt négatif</h3><button class="btn-secondary copy" data-copy="negative">Copier</button></div>
 <p class="output-text" id="negative"></p>
 </div>
-<div class="output-block" id="technicalBlock" hidden>
-<div class="output-head"><h3>Paramètres techniques</h3><button class="btn-secondary copy" data-copy="technical">Copier</button></div>
-<p class="output-text" id="technical"></p>
-<small class="note">Ces paramètres sont des indications pour le modèle, pas une garantie de format ou de dimensions.</small>
-</div>
+
 <p class="note" id="negativeNote">Aucun prompt négatif n'est nécessaire pour le moment.</p>
 <p class="note" id="promptLength" aria-live="polite">Longueur du prompt : 0 caractère.</p>
 <p class="note" id="redundancyNote" aria-live="polite" hidden></p>
@@ -670,6 +666,8 @@ let boosted=readSet(boostKey),strictNegatives=readSet(strictKey);
 function saveBoosts(){try{localStorage.setItem(boostKey,JSON.stringify([...boosted]))}catch{statusEl.textContent='Impossible d’enregistrer les renforcements sur cet appareil.';}}
 function saveStrictNegatives(){try{localStorage.setItem(strictKey,JSON.stringify([...strictNegatives]))}catch{statusEl.textContent='Impossible d’enregistrer les exclusions strictes sur cet appareil.';}}
 function syncEffectModes(){checks.forEach(c=>{const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim(),boost=card?.querySelector('.effect-boost'),negative=card?.querySelector('.effect-negative');if(boost){boost.disabled=!c.checked;boost.setAttribute('aria-pressed',String(!!name&&boosted.has(name)));boost.textContent=boosted.has(name)?'Renforcé':'Renforcer';}if(negative){negative.disabled=!c.checked;negative.setAttribute('aria-pressed',String(!!name&&strictNegatives.has(name)));negative.textContent=strictNegatives.has(name)?'Exclusion stricte active':'Exclusion stricte';}});}
+function syncBoostButtons(){syncEffectModes();}
+
 checks.forEach(c=>{const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim(),description=card?.querySelector('span');if(!card||!name||!description)return;
  const btn=document.createElement('button');btn.type='button';btn.className='effect-boost';btn.setAttribute('aria-label','Renforcer la priorité visuelle : '+name);btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!c.checked)return;if(boosted.has(name))boosted.delete(name);else boosted.add(name);saveBoosts();syncEffectModes();build();saveDraft();});description.appendChild(btn);
  if(c.dataset.negative){const neg=document.createElement('button');neg.type='button';neg.className='effect-negative';neg.setAttribute('aria-label','Activer les exclusions strictes : '+name);neg.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!c.checked)return;if(strictNegatives.has(name))strictNegatives.delete(name);else strictNegatives.add(name);saveStrictNegatives();syncEffectModes();build();saveDraft();});description.appendChild(neg);}
@@ -760,7 +758,7 @@ const profiles={
 function applyBuiltInProfile(key){
  const profile=profiles[key];if(!profile)return;
  checks.forEach(c=>{const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim();c.checked=profile.includes(name);});
- boosted.clear();saveBoosts();syncBoostButtons();
+ boosted.clear();strictNegatives.clear();saveBoosts();saveStrictNegatives();syncEffectModes();
  document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');
  updateCompatibility();saveDraft();build();
 }
