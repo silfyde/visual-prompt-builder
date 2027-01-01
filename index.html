@@ -1367,10 +1367,10 @@ function build(){
  redundancyEl.hidden=!redundancyMessages.length;
  redundancyEl.textContent=redundancyMessages.length?'À vérifier : '+redundancyMessages.join(' '):'';
  const completeParts=[];
- if(generated.technical)completeParts.push('PARAMÈTRES TECHNIQUES\\n'+generated.technical);
- if(generated.positive)completeParts.push('PROMPT POSITIF\\n'+generated.positive);
- if(generated.negative)completeParts.push('PROMPT NÉGATIF\\n'+generated.negative);
- generated.complete=completeParts.join('\\n\\n');
+ if(generated.technical)completeParts.push('PARAMÈTRES TECHNIQUES\n'+generated.technical);
+ if(generated.positive)completeParts.push('PROMPT POSITIF\n'+generated.positive);
+ if(generated.negative)completeParts.push('PROMPT NÉGATIF\n'+generated.negative);
+ generated.complete=completeParts.join('\n\n');
  completePromptEl.textContent=generated.complete||'Les paramètres techniques et les prompts apparaîtront ici.';
  completePromptEl.classList.toggle('empty',!generated.complete);
  negativeNote.hidden=!!generated.negative;
