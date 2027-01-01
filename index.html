@@ -159,15 +159,6 @@ footer{padding-top:24px}
 </div>
 <p class="note">La transparence dépend du format et de l'outil de génération. Le GIF animé utilise une transparence limitée ; le PNG convient aux images fixes, l'APNG ou WebP animé sont souvent plus adaptés si l'outil les accepte.</p>
 </div>
-<div class="field" id="premiumDetailControls">
-<label for="premiumTarget">Finition premium — zones à enrichir</label>
-<select id="premiumTarget"><option value="both">Personnage et arrière-plan</option><option value="character">Personnage uniquement</option><option value="background">Arrière-plan uniquement</option></select>
-<label for="premiumDetails">Détails à ajouter ou à renforcer (facultatif)</label>
-<textarea id="premiumDetails" placeholder="Ex. : personnage : détails des vêtements et accessoires ; arrière-plan : architecture, textures du sol, éclairage…"></textarea>
-<label for="premiumAvoid">Éléments à ne pas ajouter (facultatif)</label>
-<input id="premiumAvoid" type="text" placeholder="Ex. : trop de plantes, fleurs, feuillages, objets décoratifs…">
-<small>Ces précisions sont intégrées au prompt uniquement si « Finition premium » est sélectionné. Elles permettent de contrôler le niveau de détail sans imposer des éléments décoratifs non souhaités.</small>
-</div>
 <div class="field">
 <label for="styleReference">Référence de direction artistique (facultatif)</label>
 <input id="styleReference" type="text" placeholder="Ex. : style visuel de [jeu, manga, film, série, studio ou artiste]…">
@@ -231,6 +222,15 @@ footer{padding-top:24px}
 <label class="effect"><input type="checkbox" data-positive="refined local contrast, controlled clarity and crisp material definition"><span><strong>Clarté maîtrisée</strong><small>Renforce la lisibilité des matières sans rendre l'image artificiellement nette.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Clarté maîtrisée" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Clarté maîtrisée</strong><p>Renforce la lisibilité des matières sans rendre l'image artificiellement nette.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="subtle optical bloom around bright light sources" data-localizable="true"><span><strong>Bloom subtil</strong><small>Halo léger autour des sources lumineuses, sans brûler les détails.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Bloom subtil" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Bloom subtil</strong><p>Halo léger autour des sources lumineuses, sans brûler les détails.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="fine cinematic film grain, restrained analog texture"><span><strong>Grain de finition</strong><small>Ajoute une texture discrète pour éviter un rendu trop lisse.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Grain de finition" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Grain de finition</strong><p>Ajoute une texture discrète pour éviter un rendu trop lisse.</p><p class="effect-help-detail"></p></div></label>
+<div class="field" id="premiumDetailControls">
+<label for="premiumTarget">Finition premium — zones à enrichir</label>
+<select id="premiumTarget"><option value="both">Personnage et arrière-plan</option><option value="character">Personnage uniquement</option><option value="background">Arrière-plan uniquement</option></select>
+<label for="premiumDetails">Détails à ajouter ou à renforcer (facultatif)</label>
+<textarea id="premiumDetails" placeholder="Ex. : personnage : détails des vêtements et accessoires ; arrière-plan : architecture, textures du sol, éclairage…"></textarea>
+<label for="premiumAvoid">Éléments à ne pas ajouter (facultatif)</label>
+<input id="premiumAvoid" type="text" placeholder="Ex. : trop de plantes, fleurs, feuillages, objets décoratifs…">
+<small>Ces précisions sont intégrées au prompt uniquement si « Finition premium » est sélectionné. Elles permettent de contrôler le niveau de détail sans imposer des éléments décoratifs non souhaités.</small>
+</div>
 </div></details>
 
 <details class="category" open><summary>🔎 Netteté, résolution et détails</summary><div class="category-content">
