@@ -1240,7 +1240,7 @@ function build(){
   if(groupKey){
    const group=harmonizedGroups[groupKey];
    if(!activeHarmonized.has(groupKey))activeHarmonized.set(groupKey,new Set());
-   activeHarmonized.get(groupKey).add(group.members[name]);
+   activeHarmonized.get(groupKey).add(boosted.has(name)?'PRIORITY: '+group.members[name]:group.members[name]);
    return;
   }
   const category=[...document.querySelectorAll('details.category')].indexOf(c.closest('details.category'));
@@ -1283,7 +1283,7 @@ function build(){
  // Exclusions courtes par famille : le ++ verrouille l'intention sans répéter une liste par effet.
  const strictBySection={
   'OPTICS & COMPOSITION':['unwanted perspective distortion','unintended depth-of-field blur','warped proportions'],
-  'ART DIRECTION':['unwanted style shift','unintended cartoonish features','inconsistent visual style'],
+  'ART DIRECTION':['unwanted style shift','inconsistent visual style'],
   'MATERIALS & SURFACES':['plastic-looking materials','incorrect material reflections','unnatural surface response'],
   'LIGHTING & ATMOSPHERE':['flat lighting','unwanted overexposure','crushed shadows'],
   'COLOR & GRADING':['washed-out colors','dull tones','muddy color relationships','unwanted desaturation'],
