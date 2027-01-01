@@ -517,16 +517,9 @@ details.category[hidden]{display:none!important}
 <section class="panel outputs" id="results" aria-label="Prompts générés">
 <h2>✧ Tes prompts</h2>
 <p class="panel-intro"><span class="counter" id="count">0 effet sélectionné</span></p>
-<div class="output-block" id="technicalBlock" hidden>
-<div class="output-head"><h3>Paramètres techniques</h3><button class="btn-secondary copy" data-copy="technical">Copier</button></div>
-<p class="output-text" id="technical"></p>
-</div><div class="output-block">
-<div class="output-head"><h3>Prompt positif</h3><button class="btn-secondary copy" data-copy="positive">Copier</button></div>
-<p class="output-text empty" id="positive">Ton prompt positif apparaîtra ici.</p>
-</div>
-<div class="output-block" id="negativeBlock" hidden>
-<div class="output-head"><h3>Prompt négatif</h3><button class="btn-secondary copy" data-copy="negative">Copier</button></div>
-<p class="output-text" id="negative"></p>
+<div class="output-block" id="completePromptBlock">
+<div class="output-head"><h3>Prompt complet</h3><button class="btn-secondary copy" data-copy="complete">Copier</button></div>
+<pre class="output-text empty" id="completePrompt">Les paramètres techniques et les prompts apparaîtront ici.</pre>
 </div>
 
 <p class="note" id="negativeNote">Aucun prompt négatif n'est nécessaire pour le moment.</p>
@@ -543,13 +536,11 @@ details.category[hidden]{display:none!important}
 const checks=[...document.querySelectorAll('input[type="checkbox"][data-positive],input[type="checkbox"][data-negative]')];
 document.getElementById('scrollTopButton').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 document.getElementById('scrollResultsButton').addEventListener('click',()=>document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'}));
-const positiveEl=document.getElementById('positive');
-const negativeEl=document.getElementById('negative');
-const negativeBlock=document.getElementById('negativeBlock');
+const completePromptEl=document.getElementById('completePrompt');
 const negativeNote=document.getElementById('negativeNote');
 const countEl=document.getElementById('count');
 const statusEl=document.getElementById('status');
-let generated={positive:'',negative:'',technical:''};
+let generated={positive:'',negative:'',technical:'',complete:''};
 
 const effectHelpText={
   "Photoréalisme": "À choisir quand tu veux que l'image puisse passer pour une photographie. Le modèle cherchera des matières, une lumière et des proportions plausibles. Ce choix ne signifie pas forcément une image terne : tu peux garder une direction artistique forte.",
@@ -1376,10 +1367,14 @@ function build(){
  const redundancyEl=document.getElementById('redundancyNote');
  redundancyEl.hidden=!redundancyMessages.length;
  redundancyEl.textContent=redundancyMessages.length?'À vérifier : '+redundancyMessages.join(' '):'';
- positiveEl.textContent=generated.positive||'Ajoute une description ou sélectionne au moins un effet.';
- positiveEl.classList.add('prompt-structured');
- positiveEl.classList.toggle('empty',!generated.positive);negativeBlock.hidden=!generated.negative;negativeEl.textContent=generated.negative;negativeNote.hidden=!!generated.negative;
- document.getElementById('technicalBlock').hidden=!generated.technical;document.getElementById('technical').textContent=generated.technical;
+ const completeParts=[];
+ if(generated.technical)completeParts.push('PARAMÈTRES TECHNIQUES\\n'+generated.technical);
+ if(generated.positive)completeParts.push('PROMPT POSITIF\\n'+generated.positive);
+ if(generated.negative)completeParts.push('PROMPT NÉGATIF\\n'+generated.negative);
+ generated.complete=completeParts.join('\\n\\n');
+ completePromptEl.textContent=generated.complete||'Les paramètres techniques et les prompts apparaîtront ici.';
+ completePromptEl.classList.toggle('empty',!generated.complete);
+ negativeNote.hidden=!!generated.negative;
  document.getElementById('promptLength').textContent='Longueur du prompt positif : '+generated.positive.length+' caractères'+(generated.positive.length>4000?' — très long, pense à retirer les répétitions.':generated.positive.length>2000?' — prompt assez long.':' — longueur raisonnable.');
  countEl.textContent=selected.length+' effet'+(selected.length>1?'s':'')+' sélectionné'+(selected.length>1?'s':'');statusEl.textContent='';
 }
@@ -1425,11 +1420,10 @@ document.getElementById('reset').addEventListener('click',()=>{
  statusEl.textContent='';
 });
 document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
- const key=button.dataset.copy;
- const value=generated[key];
+ const value=generated.complete;
  if(!value){statusEl.textContent='Rien à copier pour le moment.';return;}
- try{const heading=key==='positive'?'Positive Prompt:':key==='negative'?'Negative Prompt:':'Technical Settings:';await navigator.clipboard.writeText(heading+'\n'+value);statusEl.textContent=(key==='positive'?'Positive':'Negative')+' Prompt copié.';}
- catch{statusEl.textContent='La copie automatique a échoué. Sélectionne le texte pour le copier.';}
+ try{await navigator.clipboard.writeText(value);statusEl.textContent='Prompt complet copié.';}
+ catch{statusEl.textContent='La copie automatique a échoué.';}
 }));
 // Sauvegarde les réglages à chaque modification, y compris les sélections et zones ciblées.
 document.querySelectorAll('#subject,#preserve,#customNegative,#styleReference,#aspectRatio,#pixelWidth,#pixelHeight,#fileFormat,#animationMode,#transparentBg,#renderProfile,#premiumTarget,#premiumDetails,#premiumAvoid,.local-zone-input').forEach(el=>{
