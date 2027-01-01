@@ -373,6 +373,24 @@ document.getElementById('animationMode').addEventListener('change',e=>{
  const format=document.getElementById('fileFormat');
  if(e.target.value==='animated' && !['GIF','APNG','WebP'].includes(format.value)) format.value='GIF';
 });
+const formatWarning=document.createElement('p');
+formatWarning.className='compat-warning format-warning';
+formatWarning.hidden=true;
+formatWarning.setAttribute('role','status');
+document.querySelector('.format-options').after(formatWarning);
+function updateFormatCompatibility(){
+ const format=document.getElementById('fileFormat').value;
+ const animated=document.getElementById('animationMode').value==='animated';
+ const transparent=document.getElementById('transparentBg').checked;
+ const messages=[];
+ if(transparent && format==='JPEG') messages.push('JPEG ne prend pas en charge la transparence : choisis plutôt PNG ou WebP.');
+ if(transparent && format==='GIF') messages.push('Le GIF animé ne gère qu’une transparence limitée, sans alpha progressif.');
+ if(animated && ['PNG','JPEG'].includes(format)) messages.push(format+' standard est un format fixe : choisis GIF, APNG ou WebP animé pour une animation.');
+ formatWarning.textContent=messages.join(' ');
+ formatWarning.hidden=!messages.length;
+}
+['fileFormat','animationMode','transparentBg'].forEach(id=>document.getElementById(id).addEventListener('change',updateFormatCompatibility));
+updateFormatCompatibility();
 function build(){
  const selected=checks.filter(c=>c.checked);
  const subject=document.getElementById('subject').value.trim();
@@ -425,6 +443,7 @@ document.getElementById('reset').addEventListener('click',()=>{
  document.getElementById('animationMode').value='still';
  document.getElementById('transparentBg').checked=false;
  document.getElementById('styleReference').value='';
+ updateFormatCompatibility();
  generated={positive:'',negative:''};
  positiveEl.textContent='Ton prompt positif apparaîtra ici.';
  positiveEl.classList.add('empty');
