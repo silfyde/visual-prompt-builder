@@ -67,13 +67,13 @@ footer{padding-top:24px}
 <div class="layout">
 <section class="panel" aria-label="Options du rendu">
 <h2>✦ Construire le rendu</h2>
-<p class="panel-intro">Décris ton sujet, choisis le type de rendu, puis sélectionne les effets souhaités et les défauts à éviter.</p>
+<p class="panel-intro">Décris ton sujet, choisis les effets souhaités. Certains effets peuvent être limités à une zone précise et les associations délicates affichent une alerte.</p>
 <div class="field"><label for="subject">Sujet / scène</label><textarea id="subject" placeholder="Ex. : portrait d'une femme dans une ruelle nocturne, pluie légère…"></textarea></div>
 <div class="field"><label for="preserve">Éléments à préserver (facultatif)</label><input id="preserve" type="text" placeholder="Ex. : traits du visage, tenue, couleurs des yeux…"></div>
 
 <div id="categories">
 <details class="category"><summary>🎚️ Niveau de réalisme</summary><div class="category-content">
-<label class="effect"><input type="checkbox" data-positive="photorealistic rendering, lifelike visual details"><span><strong>Photoréalisme</strong><small>Aspect proche d'une photographie, avec lumière, matières et détails crédibles.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="photorealistic rendering, lifelike visual details" data-negative="unintended cartoon style, painterly brushstrokes, exaggerated anime proportions" data-conflict="style:realism"><span><strong>Photoréalisme</strong><small>Aspect proche d'une photographie, avec lumière, matières et détails crédibles.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="hyperrealistic rendering, exceptionally lifelike detail"><span><strong>Hyperréalisme</strong><small>Détails fins et textures très poussés, parfois au-delà d'une photo ordinaire.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="semi-realistic visual style, balanced realistic anatomy and stylized features"><span><strong>Semi-réaliste</strong><small>Mélange anatomie crédible et stylisation artistique encore visible.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="stylized realism, controlled artistic simplification with realistic lighting"><span><strong>Réalisme stylisé</strong><small>Formes légèrement simplifiées avec lumière et matières réalistes.</small></span></label>
@@ -81,7 +81,7 @@ footer{padding-top:24px}
 <label class="effect"><input type="checkbox" data-positive="naturalistic digital art, believable proportions and subtle artistic rendering"><span><strong>Réalisme doux</strong><small>Rendu naturel sans hyper-détails agressifs ni effet photo excessif.</small></span></label>
 </div></details>
 <details class="category"><summary>🖥️ CGI, 3D et jeux vidéo</summary><div class="category-content">
-<label class="effect"><input type="checkbox" data-positive="high-end CGI character render, polished computer-generated imagery"><span><strong>CGI haut de gamme</strong><small>Image de synthèse soignée, matériaux propres et éclairage maîtrisé.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="high-end CGI character render, polished computer-generated imagery" data-localizable="true"><span><strong>CGI haut de gamme</strong><small>Image de synthèse soignée, matériaux propres et éclairage maîtrisé.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="AAA video game character render, next-generation game graphics"><span><strong>Rendu jeu vidéo AAA</strong><small>Qualité visuelle de jeu à gros budget : shaders avancés et finition premium.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="Unreal Engine 5 style real-time rendering, global illumination, detailed virtual environment"><span><strong>Esthétique Unreal Engine 5</strong><small>Éclairage global, matériaux détaillés et rendu 3D temps réel contemporain.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="cinematic video game cutscene, high-end real-time character rendering"><span><strong>Cinématique de jeu</strong><small>Scène narrative de jeu vidéo avec cadrage et lumière de cinéma.</small></span></label>
@@ -108,9 +108,9 @@ footer{padding-top:24px}
 </div></details>
 <details class="category"><summary>🧬 Peau, cheveux et détails organiques</summary><div class="category-content">
 <label class="effect"><input type="checkbox" data-positive="fine natural skin pores, subtle vellus hair and realistic skin microtexture"><span><strong>Micro-détails de peau</strong><small>Pores discrets, duvet et variations naturelles sans exagérer les imperfections.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="individual hair strands, natural hair flow and realistic hair volume"><span><strong>Mèches individuelles</strong><small>Chevelure composée de mèches lisibles avec volume et mouvement naturels.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="realistic eye anatomy, detailed iris fibers and natural corneal reflections"><span><strong>Détails réalistes des yeux</strong><small>Iris structuré, reflets cornéens et regard vivant.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="natural lip texture, subtle skin folds and realistic facial details"><span><strong>Détails du visage</strong><small>Texture naturelle des lèvres et petits reliefs qui donnent de la crédibilité.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="individual hair strands, natural hair flow and realistic hair volume" data-localizable="true"><span><strong>Mèches individuelles</strong><small>Chevelure composée de mèches lisibles avec volume et mouvement naturels.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="realistic eye anatomy, detailed iris fibers and natural corneal reflections" data-localizable="true"><span><strong>Détails réalistes des yeux</strong><small>Iris structuré, reflets cornéens et regard vivant.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="natural lip texture, subtle skin folds and realistic facial details" data-localizable="true"><span><strong>Détails du visage</strong><small>Texture naturelle des lèvres et petits reliefs qui donnent de la crédibilité.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="realistic fabric draping, fine textile fibers and physically plausible folds"><span><strong>Tissus et plis physiques</strong><small>Les vêtements suivent le poids, la matière et les mouvements du corps.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="subtle subsurface scattering in skin and ears, natural light transmission"><span><strong>Translucidité de la peau</strong><small>Laisse légèrement passer la lumière dans les zones fines comme les oreilles.</small></span></label>
 </div></details>
@@ -119,7 +119,7 @@ footer{padding-top:24px}
 <label class="effect"><input type="checkbox" data-positive="high dynamic range lighting, preserved shadow and highlight detail"><span><strong>Plage dynamique étendue</strong><small>Préserve les détails dans les zones sombres et lumineuses.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="subtle professional color grading, cohesive cinematic finishing"><span><strong>Étalonnage professionnel</strong><small>Harmonise les couleurs pour une finition cohérente.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="refined local contrast, controlled clarity and crisp material definition"><span><strong>Clarté maîtrisée</strong><small>Renforce la lisibilité des matières sans rendre l'image artificiellement nette.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="subtle optical bloom around bright light sources"><span><strong>Bloom subtil</strong><small>Halo léger autour des sources lumineuses, sans brûler les détails.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="subtle optical bloom around bright light sources" data-localizable="true"><span><strong>Bloom subtil</strong><small>Halo léger autour des sources lumineuses, sans brûler les détails.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="fine cinematic film grain, restrained analog texture"><span><strong>Grain de finition</strong><small>Ajoute une texture discrète pour éviter un rendu trop lisse.</small></span></label>
 </div></details>
 
@@ -132,25 +132,25 @@ footer{padding-top:24px}
 </div></details>
 
 <details class="category"><summary>💡 Lumière et ombres</summary><div class="category-content">
-<label class="effect"><input type="checkbox" data-positive="soft diffused lighting, gentle shadows"><span><strong>Lumière diffuse</strong><small>Éclairage doux et homogène.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="cinematic dramatic lighting, controlled contrast"><span><strong>Éclairage cinématographique</strong><small>Contraste et ambiance de cinéma.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="warm golden hour sunlight"><span><strong>Golden hour</strong><small>Lumière chaude de fin de journée.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="subtle rim lighting outlining the subject"><span><strong>Rim light</strong><small>Liseré lumineux autour du sujet.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="volumetric light beams, atmospheric light rays" data-negative="excessive bloom, blown-out highlights"><span><strong>Lumière volumétrique</strong><small>Rayons visibles dans l'atmosphère.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="soft diffused lighting, gentle shadows" data-localizable="true" data-conflict="lighting:soft"><span><strong>Lumière diffuse</strong><small>Éclairage doux et homogène.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="cinematic dramatic lighting, controlled contrast" data-localizable="true" data-conflict="lighting:dramatic"><span><strong>Éclairage cinématographique</strong><small>Contraste et ambiance de cinéma.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="warm golden hour sunlight" data-localizable="true"><span><strong>Golden hour</strong><small>Lumière chaude de fin de journée.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="subtle rim lighting outlining the subject" data-localizable="true"><span><strong>Rim light</strong><small>Liseré lumineux autour du sujet.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="volumetric light beams, atmospheric light rays" data-negative="excessive bloom, blown-out highlights" data-localizable="true"><span><strong>Lumière volumétrique</strong><small>Rayons visibles dans l'atmosphère.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="soft realistic ambient occlusion"><span><strong>Ambient occlusion</strong><small>Ombres de contact et profondeur.</small></span></label>
 </div></details>
 
 <details class="category"><summary>🎨 Couleurs et étalonnage</summary><div class="category-content">
 <label class="effect"><input type="checkbox" data-positive="cinematic color grading, cohesive color palette"><span><strong>Color grading cinéma</strong><small>Palette harmonisée et travaillée.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="warm highlights and cool shadows"><span><strong>Contraste chaud / froid</strong><small>Opposition de températures colorées.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="muted colors, restrained saturation"><span><strong>Couleurs désaturées</strong><small>Palette douce et retenue.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="rich vibrant colors, controlled saturation" data-negative="oversaturated colors, color clipping"><span><strong>Couleurs vibrantes</strong><small>Couleurs intenses mais maîtrisées.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="muted colors, restrained saturation" data-conflict="palette:muted"><span><strong>Couleurs désaturées</strong><small>Palette douce et retenue.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="rich vibrant colors, controlled saturation" data-negative="oversaturated colors, color clipping" data-conflict="palette:vibrant"><span><strong>Couleurs vibrantes</strong><small>Couleurs intenses mais maîtrisées.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="deep blacks, preserved highlight detail"><span><strong>Noirs profonds</strong><small>Ombres denses sans perdre les détails.</small></span></label>
 </div></details>
 
 <details class="category"><summary>📷 Objectifs et effets optiques</summary><div class="category-content">
-<label class="effect"><input type="checkbox" data-positive="shallow depth of field, softly blurred background"><span><strong>Faible profondeur de champ</strong><small>Sujet net, arrière-plan flou.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="soft optical bokeh in the background"><span><strong>Bokeh</strong><small>Flou d'arrière-plan esthétique.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="shallow depth of field, softly blurred background" data-localizable="true"><span><strong>Faible profondeur de champ</strong><small>Sujet net, arrière-plan flou.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="soft optical bokeh in the background" data-localizable="true"><span><strong>Bokeh</strong><small>Flou d'arrière-plan esthétique.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="wide-angle lens perspective"><span><strong>Grand-angle</strong><small>Perspective ample et immersive.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="telephoto lens compression, flattering perspective"><span><strong>Téléobjectif</strong><small>Perspective resserrée et aplatie.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="subtle anamorphic lens flare"><span><strong>Lens flare anamorphique</strong><small>Reflets optiques horizontaux.</small></span></label>
@@ -160,18 +160,18 @@ footer{padding-top:24px}
 <details class="category"><summary>🧱 Matériaux et rendu 3D</summary><div class="category-content">
 <label class="effect"><input type="checkbox" data-positive="physically based rendering, realistic material response"><span><strong>PBR</strong><small>Réaction réaliste des matériaux à la lumière.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="subsurface scattering, soft light transmission through skin"><span><strong>Subsurface scattering</strong><small>Translucidité douce de la peau.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="detailed natural skin texture" data-negative="plastic skin, waxy skin, airbrushed texture"><span><strong>Texture de peau naturelle</strong><small>Détails organiques, sans effet plastique.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="realistic fabric weave and textile folds"><span><strong>Textures de tissu</strong><small>Fibres, trame et plis visibles.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="polished metallic material, realistic reflections"><span><strong>Métal réaliste</strong><small>Reflets et surfaces métalliques.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="high-quality 3D render, refined material shading"><span><strong>Rendu 3D soigné</strong><small>Ombrage et matières travaillés.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="detailed natural skin texture" data-negative="plastic skin, waxy skin, airbrushed texture" data-localizable="true"><span><strong>Texture de peau naturelle</strong><small>Détails organiques, sans effet plastique.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="realistic fabric weave and textile folds" data-localizable="true"><span><strong>Textures de tissu</strong><small>Fibres, trame et plis visibles.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="polished metallic material, realistic reflections" data-localizable="true"><span><strong>Métal réaliste</strong><small>Reflets et surfaces métalliques.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="high-quality 3D render, refined material shading" data-localizable="true"><span><strong>Rendu 3D soigné</strong><small>Ombrage et matières travaillés.</small></span></label>
 </div></details>
 
 <details class="category"><summary>🌫️ Atmosphère et profondeur</summary><div class="category-content">
-<label class="effect"><input type="checkbox" data-positive="volumetric fog, layered atmospheric depth"><span><strong>Brume volumétrique</strong><small>Brume avec volume et profondeur.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="volumetric fog, layered atmospheric depth" data-localizable="true"><span><strong>Brume volumétrique</strong><small>Brume avec volume et profondeur.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="atmospheric perspective, distant elements fading softly"><span><strong>Perspective atmosphérique</strong><small>Plans lointains plus doux.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="subtle floating dust particles"><span><strong>Particules en suspension</strong><small>Poussière ou fines particules visibles.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="realistic rain streaks and wet reflections"><span><strong>Pluie et reflets mouillés</strong><small>Surface humide et pluie visible.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="soft atmospheric haze"><span><strong>Haze</strong><small>Voile atmosphérique léger.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="soft atmospheric haze" data-localizable="true"><span><strong>Haze</strong><small>Voile atmosphérique léger.</small></span></label>
 </div></details>
 
 <details class="category"><summary>🖼️ Composition et cadrage</summary><div class="category-content">
@@ -186,8 +186,8 @@ footer{padding-top:24px}
 <details class="category"><summary>✧ Styles et finitions</summary><div class="category-content">
 <label class="effect"><input type="checkbox" data-positive="photorealistic visual style"><span><strong>Photorealism</strong><small>Aspect photographique réaliste.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="cinematic film still aesthetic"><span><strong>Film still</strong><small>Image évoquant une scène de film.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="detailed anime illustration"><span><strong>Illustration anime</strong><small>Trait et rendu d'animation japonaise.</small></span></label>
-<label class="effect"><input type="checkbox" data-positive="painterly brushwork, visible artistic texture"><span><strong>Rendu pictural</strong><small>Aspect peinture et coups de pinceau.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="detailed anime illustration" data-negative="photorealistic skin texture, live-action facial rendering" data-conflict="style:anime"><span><strong>Illustration anime</strong><small>Trait et rendu d'animation japonaise.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="painterly brushwork, visible artistic texture" data-conflict="style:painterly"><span><strong>Rendu pictural</strong><small>Aspect peinture et coups de pinceau.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="professional concept art finish"><span><strong>Concept art</strong><small>Illustration de conception visuelle.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="subtle cinematic vignette"><span><strong>Vignettage léger</strong><small>Bords légèrement assombris.</small></span></label>
 </div></details>
@@ -238,6 +238,43 @@ const countEl=document.getElementById('count');
 const statusEl=document.getElementById('status');
 let generated={positive:'',negative:''};
 
+function addLocalFields(){
+ checks.filter(c=>c.dataset.localizable==='true').forEach(c=>{
+  const label=c.closest('.effect');
+  if(!label || label.querySelector('.local-zone-wrap')) return;
+  const wrap=document.createElement('div');
+  wrap.className='local-zone-wrap';
+  const toggle=document.createElement('button');
+  toggle.type='button'; toggle.className='local-zone-toggle'; toggle.textContent='+ Préciser la zone';
+  const field=document.createElement('div'); field.className='local-zone-field'; field.hidden=true;
+  const input=document.createElement('input'); input.type='text'; input.className='local-zone-input'; input.placeholder='Ex. : uniquement sur les cheveux, le visage, le fond…';
+  input.setAttribute('aria-label','Zone d’application locale');
+  toggle.addEventListener('click',()=>{field.hidden=!field.hidden;toggle.textContent=field.hidden?'+ Préciser la zone':'− Masquer la précision';});
+  field.appendChild(input); wrap.append(toggle,field); label.appendChild(wrap);
+ });
+}
+const conflictPairs=[['style:realism','style:anime','Photoréalisme et illustration anime tirent le rendu dans des directions différentes.'],['style:realism','style:painterly','Le photoréalisme et les coups de pinceau picturaux peuvent se contredire.'],['palette:muted','palette:vibrant','Désaturation et couleurs vibrantes sont des directions colorimétriques opposées.'],['lighting:soft','lighting:dramatic','Lumière diffuse et éclairage dramatique peuvent produire des contrastes opposés.']];
+function updateCompatibility(){
+ document.querySelectorAll('.compat-warning').forEach(n=>n.remove());
+ const selected=checks.filter(c=>c.checked && c.dataset.conflict);
+ conflictPairs.forEach(([a,b,message])=>{
+  const left=selected.find(c=>c.dataset.conflict===a), right=selected.find(c=>c.dataset.conflict===b);
+  if(!left || !right) return;
+  const leftZone=left.closest('.effect')?.querySelector('.local-zone-input')?.value.trim();
+  const rightZone=right.closest('.effect')?.querySelector('.local-zone-input')?.value.trim();
+  const separate=leftZone && rightZone && leftZone.toLowerCase()!==rightZone.toLowerCase();
+  [left,right].forEach(c=>{
+   const note=document.createElement('small'); note.className='compat-warning'+(separate?' local-ok':'');
+   note.textContent=separate?'✓ Zones distinctes précisées : les deux effets peuvent être appliqués séparément.':'⚠ '+message+' Ils peuvent coexister si tu les limites à des zones différentes ; précise la zone avec « + Préciser la zone ».';
+   c.closest('.effect')?.appendChild(note);
+  });
+ });
+}
+addLocalFields();
+checks.forEach(c=>c.addEventListener('change',updateCompatibility));
+document.querySelectorAll('.local-zone-input').forEach(i=>i.addEventListener('input',updateCompatibility));
+updateCompatibility();
+
 function build(){
  const selected=checks.filter(c=>c.checked);
  const subject=document.getElementById('subject').value.trim();
@@ -245,10 +282,14 @@ function build(){
  const customNegative=document.getElementById('customNegative').value.trim();
  const positives=selected.map(c=>c.dataset.positive).filter(Boolean);
  const negatives=[...new Set(selected.map(c=>c.dataset.negative).filter(Boolean))];
+ selected.forEach(c=>{
+  const zone=c.closest('.effect')?.querySelector('.local-zone-input')?.value.trim();
+  if(zone && c.dataset.positive) positives.push('apply this effect only to '+zone);
+ });
  if(subject) positives.unshift(subject);
  if(preserve) positives.push('preserve '+preserve);
  if(customNegative) negatives.push(customNegative);
- generated={positive:positives.join(', '),negative:negatives.join(', ')};
+ generated={positive:positives.join(', '),negative:[...new Set(negatives)].join(', ')};
  positiveEl.textContent=generated.positive||'Ajoute une description ou sélectionne au moins un effet.';
  positiveEl.classList.toggle('empty',!generated.positive);
  negativeBlock.hidden=!generated.negative;
@@ -260,6 +301,8 @@ function build(){
 document.getElementById('generate').addEventListener('click',build);
 document.getElementById('reset').addEventListener('click',()=>{
  checks.forEach(c=>c.checked=false);
+ document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');
+ updateCompatibility();
  document.getElementById('subject').value='';
  document.getElementById('preserve').value='';
  document.getElementById('customNegative').value='';
