@@ -604,6 +604,27 @@ const effectHelpText={
   "Pluie et reflets mouillés": "Ajoute pluie, humidité et reflets sur les surfaces concernées. Précise si la pluie doit être visible dans l’air, si seul le sol est mouillé, ou les deux.",
   "Particules en suspension": "Ajoute poussière ou fines particules visibles dans une zone de l’atmosphère. Précise si elles se trouvent dans un rayon de lumière, autour du sujet ou au fond du décor."
 };
+const negativeFrench={
+ 'plastic skin':'peau plastique','waxy skin':'peau cireuse','overly smooth skin':'peau excessivement lissée','excessive airbrushing':'retouche excessive de la peau',
+ 'visible pores':'pores visibles','enlarged pores':'pores dilatés','acne':'acné','pimples':'boutons','blemishes':'imperfections','spots':'taches','scars':'cicatrices','rough uneven skin texture':'texture de peau rugueuse et irrégulière','pronounced wrinkles':'rides prononcées',
+ 'beard':'barbe','moustache':'moustache','mustache':'moustache','goatee':'bouc','sideburns':'favoris','stubble':'barbe naissante','five o’clock shadow':'ombre de barbe','facial hair':'pilosité faciale','visible beard follicles':'follicules de barbe visibles','hair roots':'racines des poils','follicle dots':'points folliculaires',
+ 'plastic hair':'cheveux d’aspect plastique','synthetic hair':'cheveux synthétiques','wig-like hair':'cheveux ressemblant à une perruque','painted hair':'cheveux d’aspect peint','solid hair clumps':'mèches agglomérées','unnatural hairline':'ligne d’implantation artificielle','repeated hair patterns':'motifs de cheveux répétitifs','stiff hair':'cheveux raides et figés','artificial glossy strands':'mèches artificiellement brillantes',
+ 'jagged edges':'bords en escalier','aliasing artifacts':'défauts d’anticrénelage',
+ 'excessive bloom':'halo lumineux excessif','blown-out highlights':'hautes lumières brûlées','oversaturated colors':'couleurs trop saturées','color clipping':'écrêtage des couleurs',
+ 'monochromatic color palette':'palette monochrome','excessive same-hue toning':'dominante excessive d’une seule teinte','clashing colors':'couleurs discordantes','random rainbow-like color distribution':'répartition aléatoire des couleurs façon arc-en-ciel','muddy color relationships':'harmonie des couleurs brouillée',
+ 'fisheye distortion':'déformation en œil-de-poisson','warped proportions':'proportions déformées','background blur':'arrière-plan flou','shallow depth of field':'faible profondeur de champ','bokeh':'flou lumineux d’arrière-plan','soft focus':'mise au point douce',
+ 'deformed face':'visage déformé','asymmetrical facial features':'traits du visage asymétriques','distorted facial anatomy':'anatomie du visage déformée',
+ 'deformed hands':'mains déformées','malformed fingers':'doigts mal formés','extra fingers':'doigts supplémentaires','missing fingers':'doigts manquants','fused fingers':'doigts fusionnés',
+ 'bad anatomy':'anatomie incorrecte','unnatural body proportions':'proportions corporelles anormales','malformed limbs':'membres mal formés','extra limbs':'membres supplémentaires',
+ 'blurry details':'détails flous','muddy textures':'textures brouillonnes','low detail':'manque de détails','smeared features':'traits brouillés',
+ 'overexposed highlights':'hautes lumières surexposées','blown-out whites':'blancs brûlés','crushed shadows':'ombres bouchées',
+ 'unintended cartoon style':'style cartoon involontaire','chibi proportions':'proportions chibi','exaggerated anime eyes':'yeux anime exagérés',
+ 'uncanny valley':'effet de vallée dérangeante','lifeless eyes':'yeux sans vie','artificial expression':'expression artificielle','mannequin-like appearance':'apparence de mannequin',
+ 'unwanted westernized facial features':'traits du visage occidentalisés non souhaités','altered ethnic appearance':'apparence ethnique modifiée','generic face':'visage générique',
+ 'compression artifacts':'défauts de compression','jpeg artifacts':'artefacts JPEG','banding':'bandes de couleur','aliasing':'crénelage',
+ 'unwanted text':'texte non souhaité','watermark':'filigrane','signature':'signature','logo':'logo','caption':'légende',
+ 'overprocessed image':'image excessivement retouchée','excessive sharpening':'accentuation excessive','harsh clarity':'netteté artificiellement dure'
+};
 function addEffectHelp(){
  document.querySelectorAll('.effect').forEach(card=>{
   const btn=card.querySelector('.effect-info'), box=card.querySelector('.effect-help');
@@ -620,8 +641,8 @@ function addEffectHelp(){
    section.append(title,paragraph);box.appendChild(section);
   };
   if(card.querySelector('input[type="checkbox"]')?.dataset.negative){
-   const exclusions=card.querySelector('input[type="checkbox"]').dataset.negative.split(',').map(x=>x.trim()).filter(Boolean);
-   addHelpSection('Exclusions ajoutées si « Exclusion stricte » est activée',exclusions.join(' · '));
+   const exclusions=card.querySelector('input[type="checkbox"]').dataset.negative.split(',').map(x=>x.trim()).filter(Boolean).map(x=>negativeFrench[x.toLowerCase()]||x);
+   addHelpSection('Éléments exclus si « Exclusion stricte » est activée',exclusions.join(' · '));
   }
   const tradeoffs={
    'Micro-détails de peau':'Fait ressortir pores et duvet. À l’inverse, la peau peut paraître moins lisse ; évite de le cumuler avec un lissage marqué sur la même zone.',
