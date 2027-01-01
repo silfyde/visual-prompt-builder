@@ -103,21 +103,21 @@ footer{padding-top:24px}
 .effect-help strong{color:#ffe7b0;font-size:.82rem}
 .effect-help p{margin:5px 0 0}
 .effect-help-detail{color:#cdbde7}
-.effect-actions{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:6px;margin-top:9px}
-.effect-actions .effect-boost,.effect-actions .effect-plus{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:auto;min-height:32px;margin:0;padding:5px 10px!important;border-radius:999px!important;font-size:.68rem!important;font-weight:700;line-height:1.2;box-shadow:none!important}
+.effect-actions{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:6px;margin-top:9px;min-width:0}
+.effect-actions .effect-boost,.effect-actions .effect-plus{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:auto;min-height:32px;margin:0;padding:5px 10px!important;border-radius:999px!important;font-size:.64rem!important;font-weight:700;line-height:1.2;white-space:nowrap;flex:0 1 auto;min-width:0;box-shadow:none!important}
 .effect-boost{border:1px solid rgba(198,154,255,.42)!important;background:rgba(83,55,130,.28)!important;color:#d9c8f2!important}
 .effect-boost:before{content:'↑';font-size:.8rem}
 .effect-boost[aria-pressed="true"]{border-color:rgba(246,198,111,.9)!important;background:rgba(151,102,35,.28)!important;color:#ffe0a0!important}
 .effect-boost[aria-pressed="true"]:before{content:'↑↑'}
 .effect-plus{border:1px solid rgba(198,154,255,.55)!important;background:rgba(83,55,130,.2)!important;color:#e3d3ff!important}
-.effect-plus:before{content:'✦';font-size:.8rem}
+
 .effect-plus[aria-pressed="true"]{border-color:rgba(198,154,255,.95)!important;background:rgba(105,70,160,.38)!important;color:#f0e5ff!important}
 .effect-actions button:disabled{opacity:.42;cursor:not-allowed}
 .effect-help-section{margin-top:10px;padding-top:9px;border-top:1px solid rgba(198,154,255,.2)}
 .effect-help-section strong{display:block;color:#ffe7b0;font-size:.78rem}
 .effect-help-section p{margin:4px 0 0;font-size:.78rem;line-height:1.45}
 .effect-plus:before{content:'✦';font-size:.8rem}
-.effect-plus[aria-pressed="true"]{border-color:rgba(255,135,145,.95)!important;background:rgba(145,45,65,.42)!important;color:#ffe0e4!important}
+
 .effect-help-close{position:absolute;right:5px;top:5px;width:25px;height:25px;padding:0!important;border-radius:50%!important;background:rgba(120,80,170,.35)!important;border:1px solid rgba(205,174,255,.45)!important;color:#fff!important;box-shadow:none!important;font-size:1.1rem!important}
 
 .effect{padding-right:70px}
@@ -839,13 +839,13 @@ function readSet(key){try{const value=JSON.parse(localStorage.getItem(key)||'[]'
 let boosted=readSet(boostKey),boostedPlus=readSet(strictKey);
 function saveBoosts(){try{localStorage.setItem(boostKey,JSON.stringify([...boosted]))}catch{statusEl.textContent='Impossible d’enregistrer les renforcements sur cet appareil.';}}
 function saveBoostsPlus(){try{localStorage.setItem(strictKey,JSON.stringify([...boostedPlus]))}catch{statusEl.textContent='Impossible d’enregistrer les renforcements + sur cet appareil.';}}
-function syncEffectModes(){checks.forEach(c=>{const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim(),boost=card?.querySelector('.effect-boost'),negative=card?.querySelector('.effect-plus');if(boost){boost.disabled=!c.checked;boost.setAttribute('aria-pressed',String(!!name&&boosted.has(name)));boost.textContent=boosted.has(name)?'Renforcé':'Renforcer';}if(negative){negative.disabled=!c.checked;negative.setAttribute('aria-pressed',String(!!name&&boostedPlus.has(name)));negative.textContent=boostedPlus.has(name)?'Renforcement + actif':'Renforcement +';}});}
+function syncEffectModes(){checks.forEach(c=>{const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim(),boost=card?.querySelector('.effect-boost'),negative=card?.querySelector('.effect-plus');if(boost){boost.disabled=!c.checked;boost.setAttribute('aria-pressed',String(!!name&&boosted.has(name)));boost.textContent=boosted.has(name)?'Renforcé':'Renforcer';}if(negative){negative.disabled=!c.checked;negative.setAttribute('aria-pressed',String(!!name&&boostedPlus.has(name)));negative.textContent='Renforcement ++';}});}
 function syncBoostButtons(){syncEffectModes();}
 
 checks.forEach(c=>{const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim(),description=card?.querySelector('span');if(!card||!name||!description)return;
  const actions=document.createElement('div');actions.className='effect-actions';
  const btn=document.createElement('button');btn.type='button';btn.className='effect-boost';btn.setAttribute('aria-label','Renforcer la priorité visuelle : '+name);btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!c.checked)return;if(boosted.has(name))boosted.delete(name);else boosted.add(name);saveBoosts();syncEffectModes();build();saveDraft();});actions.appendChild(btn);
- if(c.dataset.positive){const neg=document.createElement('button');neg.type='button';neg.className='effect-plus';neg.setAttribute('aria-label','Activer le renforcement plus : '+name);neg.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!c.checked)return;if(boostedPlus.has(name))boostedPlus.delete(name);else boostedPlus.add(name);saveBoostsPlus();syncEffectModes();build();saveDraft();});actions.appendChild(neg);}
+ if(c.dataset.positive){const neg=document.createElement('button');neg.type='button';neg.className='effect-plus';neg.setAttribute('aria-label','Activer le renforcement ++ : '+name);neg.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!c.checked)return;if(boostedPlus.has(name))boostedPlus.delete(name);else boostedPlus.add(name);saveBoostsPlus();syncEffectModes();build();saveDraft();});actions.appendChild(neg);}
  card.appendChild(actions);
 });
 // Restauration du brouillon local : aucune donnée n'est envoyée à un serveur.
