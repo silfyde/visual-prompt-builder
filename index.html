@@ -507,6 +507,7 @@ function restoreDraft(){
  document.getElementById('pixelDimensions').hidden=document.getElementById('aspectRatio').value!=='custom';
  return true;
 }
+const restoredDraft=!!readDraft();
 restoreDraft();
 
 // Favoris locaux au navigateur : aucun compte ni serveur requis.
@@ -647,6 +648,7 @@ document.querySelectorAll('#subject,#preserve,#customNegative,#styleReference,#a
 });
 checks.forEach(c=>c.addEventListener('change',saveDraft));
 saveDraft();
+if(restoredDraft){updateCompatibility();updateFormatCompatibility();build();}
 
 checks.forEach(c=>c.addEventListener('change',()=>{
  const selected=checks.filter(x=>x.checked).length;
