@@ -103,12 +103,19 @@ footer{padding-top:24px}
 .effect-help strong{color:#ffe7b0;font-size:.82rem}
 .effect-help p{margin:5px 0 0}
 .effect-help-detail{color:#cdbde7}
-.effect-boost{display:inline-flex;align-items:center;gap:5px;width:auto;margin:8px 0 0;padding:5px 9px!important;border:1px solid rgba(198,154,255,.42)!important;border-radius:999px!important;background:rgba(83,55,130,.28)!important;color:#d9c8f2!important;font-size:.68rem!important;font-weight:700;line-height:1.2;box-shadow:none!important}
+.effect-actions{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px;margin-top:9px}
+.effect-actions .effect-boost,.effect-actions .effect-negative{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:auto;min-height:32px;margin:0;padding:5px 10px!important;border-radius:999px!important;font-size:.68rem!important;font-weight:700;line-height:1.2;box-shadow:none!important}
+.effect-boost{border:1px solid rgba(198,154,255,.42)!important;background:rgba(83,55,130,.28)!important;color:#d9c8f2!important}
 .effect-boost:before{content:'↑';font-size:.8rem}
 .effect-boost[aria-pressed="true"]{border-color:rgba(246,198,111,.9)!important;background:rgba(151,102,35,.28)!important;color:#ffe0a0!important}
 .effect-boost[aria-pressed="true"]:before{content:'↑↑'}
-.effect-boost:disabled,.effect-negative:disabled{opacity:.42;cursor:not-allowed}
-.effect-negative{display:inline-flex;align-items:center;width:auto;margin:8px 0 0 6px;padding:5px 9px!important;border:1px solid rgba(255,135,145,.4)!important;border-radius:999px!important;background:rgba(125,45,65,.2)!important;color:#f2b9c1!important;font-size:.68rem!important;font-weight:700;line-height:1.2;box-shadow:none!important}
+.effect-negative{border:1px solid rgba(255,135,145,.4)!important;background:rgba(125,45,65,.2)!important;color:#f2b9c1!important}
+.effect-negative:before{content:'⊘';font-size:.8rem}
+.effect-negative[aria-pressed="true"]{border-color:rgba(255,135,145,.95)!important;background:rgba(145,45,65,.42)!important;color:#ffe0e4!important}
+.effect-actions button:disabled{opacity:.42;cursor:not-allowed}
+.effect-help-section{margin-top:10px;padding-top:9px;border-top:1px solid rgba(198,154,255,.2)}
+.effect-help-section strong{display:block;color:#ffe7b0;font-size:.78rem}
+.effect-help-section p{margin:4px 0 0;font-size:.78rem;line-height:1.45}
 .effect-negative:before{content:'⊘';font-size:.8rem}
 .effect-negative[aria-pressed="true"]{border-color:rgba(255,135,145,.95)!important;background:rgba(145,45,65,.42)!important;color:#ffe0e4!important}
 .effect-help-close{position:absolute;right:5px;top:5px;width:25px;height:25px;padding:0!important;border-radius:50%!important;background:rgba(120,80,170,.35)!important;border:1px solid rgba(205,174,255,.45)!important;color:#fff!important;box-shadow:none!important;font-size:1.1rem!important}
@@ -605,6 +612,32 @@ function addEffectHelp(){
   const detail=box.querySelector('.effect-help-detail');
   const shortDescription=card.querySelector('span small')?.textContent.trim()||'';
   detail.textContent=effectHelpText[name]||(shortDescription+' Cette option ajoute cette caractéristique au prompt. Précise le sujet, la matière ou la zone concernée si tu veux éviter une interprétation trop générale.');
+  const addHelpSection=(heading,body)=>{
+   if(!body)return;
+   const section=document.createElement('div');section.className='effect-help-section';
+   const title=document.createElement('strong');title.textContent=heading;
+   const paragraph=document.createElement('p');paragraph.textContent=body;
+   section.append(title,paragraph);box.appendChild(section);
+  };
+  if(card.querySelector('input[type="checkbox"]')?.dataset.negative){
+   const exclusions=card.querySelector('input[type="checkbox"]').dataset.negative.split(',').map(x=>x.trim()).filter(Boolean);
+   addHelpSection('Exclusions ajoutées si « Exclusion stricte » est activée',exclusions.join(' · '));
+  }
+  const tradeoffs={
+   'Micro-détails de peau':'Fait ressortir pores et duvet. À l’inverse, la peau peut paraître moins lisse ; évite de le cumuler avec un lissage marqué sur la même zone.',
+   'Peau lisse sans imperfections':'Masque pores et petites irrégularités. En contrepartie, tu perds une partie de la microtexture naturelle ; cela peut contredire Micro-détails de peau.',
+   'Visage sans pilosité':'Supprime aussi l’ombre de barbe et les points folliculaires. Cela ne doit pas effacer les cheveux, sourcils ou cils ; vérifie la zone si le personnage porte une pilosité stylisée à conserver.',
+   'Réalisme des cheveux':'Améliore implantation, densité et fibres. Peut rendre la chevelure plus détaillée et moins stylisée ; à doser si tu veux conserver un design anime ou graphique.',
+   'Lumière volumétrique':'Ajoute des faisceaux visibles dans l’air. En contrepartie, l’atmosphère peut sembler plus chargée et les hautes lumières peuvent perdre du détail si l’effet est trop fort.',
+   'Couleurs vibrantes':'Augmente la richesse des couleurs. En contrepartie, certaines teintes peuvent devenir trop saturées ou perdre leurs nuances.',
+   'Harmonie chromatique équilibrée':'Clarifie les familles de couleurs et leur séparation. Une palette volontairement monochrome ou très discordante sera moins respectée.',
+   'Arrière-plan entièrement net':'Conserve les détails du décor. En contrepartie, tu perds le flou d’arrière-plan et le bokeh ; cela s’oppose à une faible profondeur de champ sur les mêmes plans.',
+   'Faible profondeur de champ':'Isole le sujet en floutant les plans hors mise au point. En contrepartie, les détails du décor peuvent disparaître ; ne la combine pas avec un arrière-plan entièrement net sur la même zone.',
+   'Manga noir et blanc':'Impose encrage et valeurs monochromes. Les couleurs ne seront pas conservées sur la zone concernée.',
+   'Cel-shading':'Remplace les dégradés continus par des aplats d’ombre. Cela réduit le rendu photographique des surfaces traitées.',
+   'Rendu pictural':'Les coups de pinceau et la matière peinte deviennent visibles. En contrepartie, les détails peuvent sembler moins photographiques ou moins nets.'
+  };
+  addHelpSection('À savoir · compromis et limites',tradeoffs[name]||'L’effet peut prendre le dessus sur des choix visuels proches. Si tu le combines avec un autre effet qui demande le résultat inverse, précise les zones concernées ou choisis lequel doit être prioritaire.');
   const close=box.querySelector('.effect-help-close');
   function hide(){box.hidden=true;btn.setAttribute('aria-expanded','false');}
   btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const open=box.hidden;document.querySelectorAll('.effect-help').forEach(x=>x.hidden=true);document.querySelectorAll('.effect-info').forEach(x=>x.setAttribute('aria-expanded','false'));box.hidden=!open;btn.setAttribute('aria-expanded',String(open));});
@@ -669,8 +702,10 @@ function syncEffectModes(){checks.forEach(c=>{const card=c.closest('.effect'),na
 function syncBoostButtons(){syncEffectModes();}
 
 checks.forEach(c=>{const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim(),description=card?.querySelector('span');if(!card||!name||!description)return;
- const btn=document.createElement('button');btn.type='button';btn.className='effect-boost';btn.setAttribute('aria-label','Renforcer la priorité visuelle : '+name);btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!c.checked)return;if(boosted.has(name))boosted.delete(name);else boosted.add(name);saveBoosts();syncEffectModes();build();saveDraft();});description.appendChild(btn);
- if(c.dataset.negative){const neg=document.createElement('button');neg.type='button';neg.className='effect-negative';neg.setAttribute('aria-label','Activer les exclusions strictes : '+name);neg.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!c.checked)return;if(strictNegatives.has(name))strictNegatives.delete(name);else strictNegatives.add(name);saveStrictNegatives();syncEffectModes();build();saveDraft();});description.appendChild(neg);}
+ const actions=document.createElement('div');actions.className='effect-actions';
+ const btn=document.createElement('button');btn.type='button';btn.className='effect-boost';btn.setAttribute('aria-label','Renforcer la priorité visuelle : '+name);btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!c.checked)return;if(boosted.has(name))boosted.delete(name);else boosted.add(name);saveBoosts();syncEffectModes();build();saveDraft();});actions.appendChild(btn);
+ if(c.dataset.negative){const neg=document.createElement('button');neg.type='button';neg.className='effect-negative';neg.setAttribute('aria-label','Activer les exclusions strictes : '+name);neg.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!c.checked)return;if(strictNegatives.has(name))strictNegatives.delete(name);else strictNegatives.add(name);saveStrictNegatives();syncEffectModes();build();saveDraft();});actions.appendChild(neg);}
+ card.appendChild(actions);
 });
 // Restauration du brouillon local : aucune donnée n'est envoyée à un serveur.
 const draftKey='visualPromptBuilderDraftV1';
