@@ -822,7 +822,7 @@ function downloadConfiguration(data,filename){
 document.getElementById('exportConfig').addEventListener('click',()=>{
  const data=getConfiguration();
  let filename=document.getElementById('exportFileName').value.trim()||'ma-configuration-visuelle';
- filename=filename.replace(/[\\\\/:*?"<>|]+/g,'-').replace(/\s+/g,'-').replace(/\\.json$/i,'').replace(/^-+|-+$/g,'')||'ma-configuration-visuelle';
+ filename=filename.replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,'-').replace(/\\.json$/i,'').replace(/^-+|-+$/g,'')||'ma-configuration-visuelle';
  downloadConfiguration(data,filename+'.json');
  statusEl.textContent='Fichier « '+filename+'.json » exporté.';
 });
