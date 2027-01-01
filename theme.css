@@ -47,6 +47,7 @@ main{isolation:isolate}
 .brandbar{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(246,190,92,.72);box-shadow:0 10px 38px rgba(0,0,0,.4),inset 0 0 22px rgba(145,90,255,.16)}
 form,.panel,.choice button,.stat,.request{position:relative;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(145deg,rgba(13,10,42,.91),rgba(8,10,34,.88));border:1px solid rgba(246,190,92,.68);box-shadow:0 16px 48px rgba(0,0,0,.42),inset 0 0 28px rgba(122,79,255,.14)}
 form:before,.panel:before{content:"";position:absolute;inset:6px;border:1px solid rgba(246,190,92,.3);border-radius:12px;pointer-events:none;z-index:0}
+.outputs:before{display:none}
 form:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.7;background:radial-gradient(circle at 0 0,rgba(255,208,112,.25) 0 2px,transparent 3px),radial-gradient(circle at 100% 0,rgba(255,208,112,.25) 0 2px,transparent 3px),radial-gradient(circle at 0 100%,rgba(255,208,112,.25) 0 2px,transparent 3px),radial-gradient(circle at 100% 100%,rgba(255,208,112,.25) 0 2px,transparent 3px)}
 form>* ,.panel>*{position:relative;z-index:1}
 input,select,textarea{background:rgba(16,13,48,.94)!important;border-color:rgba(180,143,232,.48)!important}
