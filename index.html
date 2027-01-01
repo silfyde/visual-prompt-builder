@@ -1230,6 +1230,7 @@ function build(){
  if(priorityNames.length||priorityPlusNames.length)promptParts.push('HIÉRARCHIE DES PRIORITÉS VISUELLES\nGive the following selected visual instructions higher priority without repeating or changing their content. Reinforced: '+(priorityNames.length?priorityNames.join(', '):'none')+'. Reinforcement plus (highest priority): '+(priorityPlusNames.length?priorityPlusNames.join(', '):'none')+'. Preserve all other selected instructions.');
  sectionOrder.forEach(([label])=>{const fragments=grouped.get(label);if(fragments.length)promptParts.push(label+'\n'+[...new Set(fragments)].join(', '));});
  if(zoneInstructions.length)promptParts.push('ZONAGE\n'+zoneInstructions.join('; '));
+ if(technical.length)promptParts.push('PARAMÈTRES DE SORTIE\n'+technical.join(', '));
  generated={positive:promptParts.join('\n\n'),negative:[...new Set(negatives)].join(', '),technical:technical.join(' · ')};
  const redundancyEl=document.getElementById('redundancyNote');
  redundancyEl.hidden=!redundancyMessages.length;
