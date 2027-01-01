@@ -1361,9 +1361,8 @@ function build(){
  if(zoneInstructions.length)promptParts.push('LOCALIZED APPLICATION\n'+zoneInstructions.join('; '));
  if(hueInstructions.length)promptParts.push('COLORS TO PRESERVE\n'+hueInstructions.join('; '));
  if(technical.length)promptParts.push('TECHNICAL OUTPUT SETTINGS\n'+technical.join('; '));
- const negativeParts=[...negatives];
- if(strictOnly.length)negativeParts.push('STRICTLY FORBIDDEN — ABSOLUTE EXCLUSIONS\n'+strictOnly.join('; '));
- generated={positive:promptParts.join('\n\n'),negative:negativeParts.join('\n\n'),technical:technical.join(' · ')};
+ const negativeParts=[...negatives,...strictOnly];
+ generated={positive:promptParts.join('\n\n'),negative:[...new Set(negativeParts)].join(';'),technical:technical.join(' · ')};
  const redundancyEl=document.getElementById('redundancyNote');
  redundancyEl.hidden=!redundancyMessages.length;
  redundancyEl.textContent=redundancyMessages.length?'À vérifier : '+redundancyMessages.join(' '):'';
