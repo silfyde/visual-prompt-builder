@@ -98,6 +98,11 @@ footer{padding-top:24px}
 .effect-help strong{color:#ffe7b0;font-size:.82rem}
 .effect-help p{margin:5px 0 0}
 .effect-help-detail{color:#cdbde7}
+.effect-boost{display:inline-flex;align-items:center;gap:5px;width:auto;margin:8px 0 0;padding:5px 9px!important;border:1px solid rgba(198,154,255,.42)!important;border-radius:999px!important;background:rgba(83,55,130,.28)!important;color:#d9c8f2!important;font-size:.68rem!important;font-weight:700;line-height:1.2;box-shadow:none!important}
+.effect-boost:before{content:'↑';font-size:.8rem}
+.effect-boost[aria-pressed="true"]{border-color:rgba(246,198,111,.9)!important;background:rgba(151,102,35,.28)!important;color:#ffe0a0!important}
+.effect-boost[aria-pressed="true"]:before{content:'↑↑'}
+.effect-boost:disabled{opacity:.42;cursor:not-allowed}
 .effect-help-close{position:absolute;right:5px;top:5px;width:25px;height:25px;padding:0!important;border-radius:50%!important;background:rgba(120,80,170,.35)!important;border:1px solid rgba(205,174,255,.45)!important;color:#fff!important;box-shadow:none!important;font-size:1.1rem!important}
 
 .effect{padding-right:70px}
@@ -552,6 +557,7 @@ function saveDraft(){
   fields:Object.fromEntries(['subject','preserve','customNegative','styleReference','aspectRatio','pixelWidth','pixelHeight','fileFormat','animationMode','premiumTarget','premiumDetails','premiumAvoid'].map(id=>[id,document.getElementById(id).value])),
   transparentBg:document.getElementById('transparentBg').checked,
   selected:checks.map(c=>c.checked),
+  boosted:[...boosted],
   zones:[...document.querySelectorAll('.local-zone-input')].map(i=>i.value),
   renderProfile:document.getElementById('renderProfile').value
  };
@@ -562,6 +568,7 @@ function restoreDraft(){
  if(draft.fields)Object.entries(draft.fields).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&typeof value==='string')el.value=value;});
  document.getElementById('transparentBg').checked=!!draft.transparentBg;
  if(Array.isArray(draft.selected))checks.forEach((c,i)=>c.checked===!!draft.selected[i]||(c.checked=!!draft.selected[i]));
+ if(Array.isArray(draft.boosted))boosted=new Set(draft.boosted.filter(name=>typeof name==='string'));
  if(Array.isArray(draft.zones))document.querySelectorAll('.local-zone-input').forEach((el,i)=>{el.value=typeof draft.zones[i]==='string'?draft.zones[i]:'';});
  if(typeof draft.renderProfile==='string')document.getElementById('renderProfile').value=draft.renderProfile;
  document.getElementById('pixelDimensions').hidden=document.getElementById('aspectRatio').value!=='custom';
@@ -571,6 +578,36 @@ const restoredDraft=!!readDraft();
 restoreDraft();
 
 // Favoris locaux au navigateur : aucun compte ni serveur requis.
+// Renforcement individuel des effets : priorité textuelle explicite dans le prompt.
+const boostKey='visualPromptBuilderBoostsV1';
+function readBoosts(){try{return JSON.parse(localStorage.getItem(boostKey)||'[]')}catch{return []}}
+let boosted=new Set(readBoosts());
+function saveBoosts(){try{localStorage.setItem(boostKey,JSON.stringify([...boosted]));}catch{statusEl.textContent='Impossible d’enregistrer les renforcements sur cet appareil.';}}
+function syncBoostButtons(){
+ checks.forEach(c=>{
+  const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim(),btn=card?.querySelector('.effect-boost');
+  if(!btn)return;
+  btn.disabled=!c.checked;
+  btn.setAttribute('aria-pressed',String(!!name&&boosted.has(name)));
+  btn.textContent=boosted.has(name)?'Renforcé':'Renforcer';
+ });
+}
+checks.forEach(c=>{
+ const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim(),description=card?.querySelector('span');
+ if(!card||!name||!description)return;
+ const btn=document.createElement('button');btn.type='button';btn.className='effect-boost';btn.textContent=boosted.has(name)?'Renforcé':'Renforcer';
+ btn.setAttribute('aria-label','Renforcer la priorité visuelle : '+name);
+ btn.setAttribute('aria-pressed',String(boosted.has(name)));btn.disabled=!c.checked;
+ btn.addEventListener('click',e=>{
+  e.preventDefault();e.stopPropagation();
+  if(!c.checked)return;
+  if(boosted.has(name))boosted.delete(name);else boosted.add(name);
+  saveBoosts();syncBoostButtons();
+  if(generated.positive||generated.negative)build();
+  saveDraft();
+ });
+ description.appendChild(btn);
+});
 const favoriteKey='visualPromptBuilderFavoritesV1';
 function readFavorites(){try{return JSON.parse(localStorage.getItem(favoriteKey)||'[]')}catch{return []}}
 let favorites=new Set(readFavorites());
@@ -589,7 +626,7 @@ function applyEffectFilter(){
  checks.forEach(c=>{const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim();if(card)card.hidden=mode==='favorites'&&!favorites.has(name);});
 }
 document.getElementById('effectFilter').addEventListener('change',applyEffectFilter);
-document.getElementById('clearEffects').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');updateCompatibility();saveDraft();if(generated.positive||generated.negative)build();else{countEl.textContent='0 effet sélectionné';}});
+document.getElementById('clearEffects').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);boosted.clear();saveBoosts();syncBoostButtons();document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');updateCompatibility();saveDraft();if(generated.positive||generated.negative)build();else{countEl.textContent='0 effet sélectionné';}});
 const profiles={
  photo:['Photoréalisme','Photographie éditoriale','Lumière diffuse','Perspective naturelle'],
  cinema:['Réalisme cinématographique','Photographie cinématographique','Éclairage cinématographique','Color grading cinéma','Plans distincts'],
@@ -602,7 +639,7 @@ document.getElementById('renderProfile').addEventListener('change',e=>{
  updateCompatibility();build();
 });
 
-checks.forEach(c=>c.addEventListener('change',updateCompatibility));
+checks.forEach(c=>c.addEventListener('change',()=>{updateCompatibility();syncBoostButtons();saveDraft();if(generated.positive||generated.negative)build();}));
 document.querySelectorAll('.local-zone-input').forEach(i=>i.addEventListener('input',updateCompatibility));
 updateCompatibility();
 
@@ -696,6 +733,8 @@ function build(){
   const target=premiumTarget==='character'?'the character only':premiumTarget==='background'?'the background / environment only':'both the character and the background / environment';
   grouped.get('FINITION & QUALITÉ').push('premium detail enhancement focused on '+target+(premiumDetails?': '+premiumDetails:'')+(premiumAvoid?'; explicitly avoid adding: '+premiumAvoid:''));
  }
+ const priorityNames=selected.map(c=>c.closest('.effect')?.querySelector('strong')?.textContent.trim()).filter(name=>name&&boosted.has(name));
+ if(priorityNames.length)promptParts.push('PRIORITÉS VISUELLES\nGive these selected elements clearly stronger visual emphasis and prominence than the other requested effects: '+priorityNames.join(', ')+'. Preserve the other selected effects, but make these priorities stand out.');
  const negatives=[...new Set(selected.map(c=>c.dataset.negative).filter(Boolean))];
  if(customNegative)negatives.push(customNegative);
  const technical=[];if(ratio==='custom')technical.push('Dimensions souhaitées : '+width+' × '+height+' px');
@@ -724,6 +763,7 @@ document.getElementById('premiumTarget').addEventListener('change',()=>{if(gener
 ['aspectRatio','fileFormat','animationMode','transparentBg'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{if(generated.positive||generated.negative)build();}));
 document.getElementById('reset').addEventListener('click',()=>{
  checks.forEach(c=>c.checked=false);
+ boosted.clear();saveBoosts();syncBoostButtons();
  document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');
  updateCompatibility();
  document.getElementById('subject').value='';
@@ -770,6 +810,7 @@ document.querySelectorAll('#subject,#preserve,#customNegative,#styleReference,#a
 });
 checks.forEach(c=>c.addEventListener('change',saveDraft));
 saveDraft();
+syncBoostButtons();
 if(restoredDraft){updateCompatibility();updateFormatCompatibility();build();}
 
 checks.forEach(c=>c.addEventListener('change',()=>{
