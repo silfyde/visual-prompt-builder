@@ -114,3 +114,12 @@ body:after{border:1.5px solid rgba(246,190,92,.82)!important;box-shadow:inset 0 
  .brand-nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
  .brand-nav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:42px;padding:8px 4px!important;font-size:clamp(.66rem,2.7vw,.78rem)!important}
 }
+
+
+/* Local effect targeting and compatibility feedback */
+.local-zone-wrap{margin:8px 0 2px 27px;position:relative;z-index:2}
+.local-zone-toggle{padding:5px 10px!important;font-size:.78rem!important;line-height:1.35;border-radius:999px!important;background:rgba(81,48,135,.45)!important;border:1px solid rgba(198,158,255,.5)!important;box-shadow:none!important}
+.local-zone-field{margin-top:7px;max-width:420px}
+.local-zone-field input{width:100%;font-size:.84rem;padding:8px 10px}
+.compat-warning{display:block;margin:7px 0 2px 27px;padding:7px 9px;border-left:2px solid #e6ad58;border-radius:0 7px 7px 0;background:rgba(105,65,23,.2);color:#ffdda0;font-size:.76rem;line-height:1.4}
+.compat-warning.local-ok{border-left-color:#72d6ae;background:rgba(30,100,75,.18);color:#b9f4d9}
