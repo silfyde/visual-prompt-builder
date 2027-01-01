@@ -128,3 +128,16 @@ body:after{border:1.5px solid rgba(246,190,92,.82)!important;box-shadow:inset 0 
 
 /* Keep the simple gold perimeter; remove decorative corner ornaments from content panels */
 .panel:after{display:none!important}
+
+/* Stabilisation : fond propre, sans étoiles ni particules */
+body:before{display:none!important}
+body{background-image:
+ radial-gradient(ellipse 42% 34% at 0% 8%,rgba(180,45,255,.82),transparent 74%),
+ radial-gradient(ellipse 38% 30% at 100% 20%,rgba(27,92,255,.76),transparent 72%),
+ radial-gradient(ellipse 48% 34% at 100% 86%,rgba(193,35,245,.72),transparent 75%),
+ radial-gradient(ellipse 40% 32% at 0% 78%,rgba(18,107,224,.68),transparent 74%),
+ radial-gradient(ellipse 55% 40% at 50% 48%,rgba(54,22,121,.58),transparent 80%),
+ linear-gradient(145deg,#05051b 0%,#10103a 28%,#080b2b 57%,#16072d 82%,#05051b 100%)!important}
+#promptLength{font-size:.78rem;line-height:1.45;margin-top:12px;color:#cdbde7}
+#technicalBlock{border-top:1px solid rgba(246,190,92,.2);padding-top:12px;margin-top:14px}
+#technicalBlock .note{font-size:.74rem}
