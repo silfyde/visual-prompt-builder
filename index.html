@@ -111,7 +111,7 @@ footer{padding-top:24px}
 .effect-boost[aria-pressed="true"]:before{content:'↑↑'}
 .effect-plus{border:1px solid rgba(198,154,255,.55)!important;background:rgba(83,55,130,.2)!important;color:#e3d3ff!important}
 
-.effect-plus[aria-pressed="true"]{border-color:rgba(198,154,255,.95)!important;background:rgba(105,70,160,.38)!important;color:#f0e5ff!important}
+.effect-plus[aria-pressed="true"]{border-color:rgba(246,198,111,.95)!important;background:rgba(151,102,35,.28)!important;color:#ffe0a0!important;box-shadow:0 0 10px rgba(246,198,111,.18)!important}
 .effect-actions button:disabled{opacity:.42;cursor:not-allowed}
 .effect-help-section{margin-top:10px;padding-top:9px;border-top:1px solid rgba(198,154,255,.2)}
 .effect-help-section strong{display:block;color:#ffe7b0;font-size:.78rem}
@@ -1278,8 +1278,25 @@ function build(){
   grouped.get('FINITION & QUALITÉ').push('premium detail enhancement focused on '+target+(premiumDetails?': '+premiumDetails:'')+(premiumAvoid?'; explicitly avoid adding: '+premiumAvoid:''));
  }
  const priorityNames=selected.map(c=>c.closest('.effect')?.querySelector('strong')?.textContent.trim()).filter(name=>name&&boosted.has(name));
- const priorityPlusNames=selected.map(c=>c.closest('.effect')?.querySelector('strong')?.textContent.trim()).filter(name=>name&&boostedPlus.has(name));
-
+ const priorityPlusEffects=selected.filter(c=>c.dataset.positive&&boostedPlus.has(c.closest('.effect')?.querySelector('strong')?.textContent.trim()));
+ 
+ // Exclusions courtes par famille : le ++ verrouille l'intention sans répéter une liste par effet.
+ const strictBySection={
+  'OPTICS & COMPOSITION':['unwanted perspective distortion','unintended depth-of-field blur','warped proportions'],
+  'ART DIRECTION':['unwanted style shift','unintended cartoonish features','inconsistent visual style'],
+  'MATERIALS & SURFACES':['plastic-looking materials','incorrect material reflections','unnatural surface response'],
+  'LIGHTING & ATMOSPHERE':['flat lighting','unwanted overexposure','crushed shadows'],
+  'COLOR & GRADING':['washed-out colors','dull tones','muddy color relationships','unwanted desaturation'],
+  'FINISHING & QUALITY':['blurred details','smeared textures','loss of fine detail','overprocessed edges']
+ };
+ const strictSpecific={
+  'Couleurs riches':['washed-out colors','dull tones','weak saturation','muddy color relationships'],
+  'Netteté précise':['blur','soft focus','smeared details','loss of edge definition'],
+  'Micro-détails de peau':['plastic skin','waxy skin','excessive airbrushing','artificial pore patterns'],
+  'Réalisme des cheveux':['plastic hair','wig-like hair','solid hair clumps','unnatural hairline'],
+  'Chrome poli':['diffuse dull reflections','rough unpolished chrome','incorrect metallic reflections'],
+  'Lumière volumétrique':['flat atmospheric lighting','missing light shafts','unwanted haze obstruction']
+ };
  // Harmonise les variantes d’écriture puis déduplique chaque exclusion, même si elle vient de plusieurs effets.
  const negativeAliases=new Map([
   ['moustache','mustache'],['mustaches','mustache'],['moustaches','mustache'],
@@ -1298,6 +1315,21 @@ function build(){
  const baseNegatives=['unintended text','watermark','signature','compression artifacts'];
  const selectedNegativeEffects=selected.filter(c=>!c.dataset.positive&&c.dataset.negative).flatMap(c=>splitNegative(c.dataset.negative||''));
  const negativeEntries=baseNegatives.concat(selectedNegativeEffects,customNegative?splitNegative(customNegative):[]);
+ const strictEntries=[];
+ const strictSections=new Map();
+ priorityPlusEffects.forEach(c=>{
+  const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim();
+  const category=[...document.querySelectorAll('details.category')].indexOf(c.closest('details.category'));
+  const section=sectionForCategory.get(category)||'FINISHING & QUALITY';
+  const family=strictBySection[section]||[];
+  const specific=strictSpecific[name]||[];
+  if(family.length||specific.length){
+   const entries=[...family,...specific];
+   if(!strictSections.has(section))strictSections.set(section,[]);
+   strictSections.get(section).push(...entries);
+   strictEntries.push(...entries);
+  }
+ });
  const negatives=[],seenNegatives=new Set();
  negativeEntries.forEach(entry=>{
   const phrase=entry.trim();if(!phrase)return;
@@ -1305,6 +1337,13 @@ function build(){
   if(!key||seenNegatives.has(key))return;
   seenNegatives.add(key);negatives.push(phrase);
  });
+ const strictNegatives=[],seenStrict=new Set();
+ strictEntries.forEach(entry=>{
+  const phrase=entry.trim(),key=normalizeNegative(phrase);
+  if(!phrase||seenStrict.has(key))return;
+  seenStrict.add(key);strictNegatives.push(phrase);
+ });
+ const strictOnly=strictNegatives.filter(entry=>!seenNegatives.has(normalizeNegative(entry)));
  const technical=[];
  if(ratio&&ratio!=='custom')technical.push('Aspect ratio: '+ratio);
  if(ratio==='custom')technical.push('Custom dimensions: '+width+' × '+height+' px');
@@ -1314,12 +1353,26 @@ function build(){
  const promptParts=[];
  if(subject)promptParts.push('MAIN SUBJECT\n'+subject);
  if(preserve)promptParts.push('ELEMENTS TO PRESERVE\nPreserve: '+preserve);
- if(priorityNames.length||priorityPlusNames.length)promptParts.push('VISUAL PRIORITY\nGive the selected reinforced instructions higher priority, and give the selected reinforcement-plus instructions the highest priority. Do not duplicate or alter the selected visual instructions. Preserve all other selected instructions.');
- sectionOrder.forEach(([label])=>{const fragments=grouped.get(label);if(fragments.length)promptParts.push(label+'\n'+[...new Set(fragments)].join(', '));});
+ // Renforcer ↑ : priorité compacte, attachée à la famille de mots-clés de l'effet concerné.
+ priorityNames.forEach(name=>{
+  const c=selected.find(item=>item.closest('.effect')?.querySelector('strong')?.textContent.trim()===name);
+  if(!c?.dataset.positive)return;
+  const category=[...document.querySelectorAll('details.category')].indexOf(c.closest('details.category'));
+  const section=sectionForCategory.get(category)||'FINISHING & QUALITY';
+  const fragment=c.dataset.positive.trim();
+  const list=grouped.get(section);
+  const normalized=fragment.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const index=list.findIndex(item=>item.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()===normalized);
+  if(index>=0)list[index]='PRIORITY: '+list[index];
+  else if(!effectToGroup.has(name))list.push('PRIORITY: '+fragment);
+ });
+ sectionOrder.forEach(([label])=>{const fragments=grouped.get(label);if(fragments.length)promptParts.push(label+'\n'+[...new Set(fragments)].join('; '));});
  if(zoneInstructions.length)promptParts.push('LOCALIZED APPLICATION\n'+zoneInstructions.join('; '));
  if(hueInstructions.length)promptParts.push('COLORS TO PRESERVE\n'+hueInstructions.join('; '));
- if(technical.length)promptParts.push('TECHNICAL OUTPUT SETTINGS\n'+technical.join(', '));
- generated={positive:promptParts.join('\n\n'),negative:[...new Set(negatives)].join(', '),technical:technical.join(' · ')};
+ if(technical.length)promptParts.push('TECHNICAL OUTPUT SETTINGS\n'+technical.join('; '));
+ const negativeParts=[...negatives];
+ if(strictOnly.length)negativeParts.push('STRICTLY FORBIDDEN — ABSOLUTE EXCLUSIONS\n'+strictOnly.join('; '));
+ generated={positive:promptParts.join('\n\n'),negative:negativeParts.join('\n\n'),technical:technical.join(' · ')};
  const redundancyEl=document.getElementById('redundancyNote');
  redundancyEl.hidden=!redundancyMessages.length;
  redundancyEl.textContent=redundancyMessages.length?'À vérifier : '+redundancyMessages.join(' '):'';
@@ -1337,7 +1390,7 @@ document.getElementById('premiumTarget').addEventListener('change',build);
 document.getElementById('resetTop').addEventListener('click',()=>document.getElementById('reset').click());
 document.getElementById('reset').addEventListener('click',()=>{
  checks.forEach(c=>c.checked=false);
- boosted.clear();saveBoosts();syncBoostButtons();
+ boosted.clear();boostedPlus.clear();saveBoosts();saveBoostsPlus();syncBoostButtons();
  document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');
  updateCompatibility();
  document.getElementById('subject').value='';
