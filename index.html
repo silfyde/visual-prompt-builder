@@ -12,8 +12,20 @@
 <link rel="stylesheet" href="./theme.css">
 <style>
 :root{--gold:#f6c66f;--lav:#c69aff;--panel:rgba(13,10,42,.91);--muted:#c4bad8}
-body{background:#05051b url('./assets/drisnel-nebula.svg') center center/cover fixed no-repeat!important}
-@media(max-width:650px){body{background:#05051b url('./assets/drisnel-nebula-mobile.svg') center top/100% auto repeat-y!important;background-attachment:fixed!important}}
+body{
+ background-color:#05051b!important;
+ background-image:
+  radial-gradient(ellipse 42% 34% at 0% 8%,rgba(180,45,255,.82),transparent 74%),
+  radial-gradient(ellipse 38% 30% at 100% 20%,rgba(27,92,255,.76),transparent 72%),
+  radial-gradient(ellipse 48% 34% at 100% 86%,rgba(193,35,245,.72),transparent 75%),
+  radial-gradient(ellipse 40% 32% at 0% 78%,rgba(18,107,224,.68),transparent 74%),
+  radial-gradient(ellipse 55% 40% at 50% 48%,rgba(54,22,121,.58),transparent 80%),
+  linear-gradient(145deg,#05051b 0%,#10103a 28%,#080b2b 57%,#16072d 82%,#05051b 100%)!important;
+ background-attachment:fixed!important;background-size:cover!important
+}
+body:before{display:none!important}
+body:after{inset:12px!important;border:1.5px solid rgba(246,190,92,.82)!important;border-radius:14px!important;box-shadow:none!important}
+@media(max-width:650px){body{background-attachment:fixed!important;background-size:cover!important}body:after{inset:5px!important;border-radius:10px!important}}
 main{width:min(1120px,calc(100% - 34px));padding-top:26px}
 .hero{margin:0 0 28px}.eyebrow{text-transform:uppercase;font-size:.72rem;font-weight:700;letter-spacing:.22em;color:#e4bbff}
 h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.08;margin:12px 0}
