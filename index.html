@@ -181,6 +181,50 @@ details.category[hidden]{display:none!important}
 .scroll-top-button:hover,.scroll-results-button:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 14px rgba(255,193,99,.3)!important}
 .scroll-top-button:focus-visible,.scroll-results-button:focus-visible{outline:2px solid #fff0c4;outline-offset:3px}
 @media(max-width:650px){.scroll-top-button,.scroll-results-button{right:11px;width:35px;height:35px;font-size:1.2rem!important}.scroll-top-button{bottom:57px}.scroll-results-button{bottom:13px}}
+
+/* Harmonisation des commandes de renforcement et des boutons de navigation */
+.effect-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:6px;
+  width:100%;
+  min-width:0;
+  margin-top:9px;
+  flex:0 0 100%;
+}
+.effect-actions .effect-boost,
+.effect-actions .effect-plus{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  flex:0 0 auto;
+  width:auto;
+  max-width:100%;
+  min-width:0;
+  min-height:32px;
+  margin:0;
+  padding:7px 11px!important;
+  border-radius:999px!important;
+  font-size:.78rem!important;
+  font-weight:700;
+  line-height:1.3;
+  white-space:nowrap;
+  box-shadow:none!important;
+}
+.effect-plus:before{content:none!important;display:none!important}
+@media(max-width:650px){
+  .effect-actions .effect-boost,
+  .effect-actions .effect-plus{
+    padding:7px 10px!important;
+    font-size:.76rem!important;
+  }
+}
+@media(min-width:651px){
+  .scroll-results-button{display:none!important}
+}
 </style>
 </head>
 <body>
