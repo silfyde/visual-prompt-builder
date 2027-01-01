@@ -676,6 +676,9 @@ function addEffectHelp(){
    'Traits anime atténués':'Les yeux et expressions peuvent perdre une partie de leur caractère anime. Évite-le si tu veux conserver une stylisation très marquée.',
    'Proportions humaines naturelles':'Peut réduire les yeux, la tête ou d’autres traits volontairement exagérés. Cela peut éloigner le résultat du design original.',
    'Préserver les traits d’origine':'Une demande de conservation trop large peut limiter les changements de style souhaités. Précise quels traits sont essentiels.',
+   'Finition premium':'L’ajout de détails peut encombrer l’image ou introduire des éléments non souhaités. Utilise les champs de détails à ajouter et à éviter pour garder le contrôle.',
+   'Finition luxe':'Les matières brillantes et les détails sophistiqués peuvent donner un aspect trop précieux ou publicitaire. À éviter pour une scène brute ou usée.',
+   'Détails de surface maîtrisés':'Peut renforcer les textures au point de rendre les surfaces trop chargées. Précise les matériaux qui doivent rester lisses.',
    'Fidélité au design original':'La fidélité aux vêtements et accessoires peut limiter les variations créatives. Elle ne garantit pas la reproduction exacte de chaque détail.',
    'Adaptation live-action':'Les formes dessinées peuvent être remplacées par des choix plus réalistes. Cela entre en conflit avec un rendu anime ou bande dessinée sur le même sujet.',
    'Textures humaines, identité stylisée':'Les matières réalistes peuvent contraster avec les formes stylisées. Le visage peut paraître plus réaliste que le reste du personnage.',
@@ -709,6 +712,9 @@ function addEffectHelp(){
    'Color grading cinéma':'La palette peut modifier les teintes d’origine et donner une dominante générale. Indique les couleurs qui doivent rester inchangées.',
    'Contraste chaud / froid':'La séparation des couleurs peut sembler artificielle si elle est trop forte. Précise quelles zones doivent rester chaudes ou froides.',
    'Couleurs désaturées':'Les couleurs distinctives peuvent perdre leur intensité. À éviter si certains vêtements ou éléments doivent rester très vifs.',
+   'Saturation maîtrisée':'Peut réduire les couleurs très vives si tu souhaites une palette expressive. Précise les teintes qui doivent rester intenses.',
+   'Couleurs riches':'Les couleurs peuvent devenir trop présentes et concurrencer le sujet. À doser si tu recherches une ambiance discrète.',
+   'Palette pastel':'Les couleurs très pâles peuvent manquer de contraste et de force. À éviter si tu veux des teintes profondes ou des noirs très marqués.',
    'Noirs profonds':'Les détails dans les cheveux, vêtements et arrière-plans sombres peuvent disparaître. Évite de pousser les noirs si ces éléments doivent rester lisibles.',
    'Bokeh':'Les lumières du fond deviennent des formes floues et peuvent attirer l’attention. Peut gêner si les détails du décor sont importants.',
    'Grand-angle':'Les visages et objets proches des bords peuvent être étirés. Évite-le pour un portrait serré sans déformation.',
@@ -764,7 +770,7 @@ function addEffectHelp(){
    'Contraste clair-obscur renforcé':'Les ombres peuvent devenir trop denses et masquer les yeux, les traits du visage ou les détails des vêtements. À associer à un éclairage de visage si le sujet doit rester lisible.',
    'Visage éclairci, ombres réduites':'Peut réduire l’effet dramatique du contre-jour et rendre le visage moins sombre que l’éclairage ambiant. Garde une part d’ombre si tu veux conserver une ambiance très dramatique.'
   };
-  addHelpSection('À savoir · compromis et limites',tradeoffs[name]||'L’effet peut prendre le dessus sur des choix visuels proches. Si tu le combines avec un autre effet qui demande le résultat inverse, précise les zones concernées ou choisis lequel doit être prioritaire.');
+  addHelpSection('Limites et points de vigilance',tradeoffs[name]||'Le résultat dépend du sujet et des autres effets sélectionnés. Vérifie que cette option ne modifie pas un élément que tu souhaites conserver.');
   const close=box.querySelector('.effect-help-close');
   function hide(){box.hidden=true;btn.setAttribute('aria-expanded','false');}
   btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const open=box.hidden;document.querySelectorAll('.effect-help').forEach(x=>x.hidden=true);document.querySelectorAll('.effect-info').forEach(x=>x.setAttribute('aria-expanded','false'));box.hidden=!open;btn.setAttribute('aria-expanded',String(open));});
