@@ -650,7 +650,6 @@ function build(){
  if(transparent)grouped.get('MATIÈRES & SURFACES').push('transparent background where supported');
  if(animation==='animated')grouped.get('FINITION & QUALITÉ').push('animated output, consistent character and scene across frames');
  if(styleReference)grouped.get('DIRECTION ARTISTIQUE').push('art direction inspired by '+styleReference+', capture its broad visual characteristics');
- if(zoneInstructions.length)grouped.get('COMPOSITION & CIBLAGE')?.push(...zoneInstructions);
  const negatives=[...new Set(selected.map(c=>c.dataset.negative).filter(Boolean))];
  if(customNegative)negatives.push(customNegative);
  const technical=[];if(ratio==='custom')technical.push('Dimensions souhaitées : '+width+' × '+height+' px');
@@ -659,9 +658,9 @@ function build(){
  const promptParts=[];
  if(subject)promptParts.push(subject);
  if(preserve)promptParts.push('Preserve: '+preserve);
- sectionOrder.forEach(([label])=>{const fragments=grouped.get(label);if(fragments.length)promptParts.push(label+'\\n'+[...new Set(fragments)].join(', '));});
- if(zoneInstructions.length)promptParts.push('ZONAGE\\n'+zoneInstructions.join('; '));
- generated={positive:promptParts.join('\\n\\n'),negative:[...new Set(negatives)].join(', '),technical:technical.join(' · ')};
+ sectionOrder.forEach(([label])=>{const fragments=grouped.get(label);if(fragments.length)promptParts.push(label+'\n'+[...new Set(fragments)].join(', '));});
+ if(zoneInstructions.length)promptParts.push('ZONAGE\n'+zoneInstructions.join('; '));
+ generated={positive:promptParts.join('\n\n'),negative:[...new Set(negatives)].join(', '),technical:technical.join(' · ')};
  const redundancyEl=document.getElementById('redundancyNote');
  redundancyEl.hidden=!redundancyMessages.length;
  redundancyEl.textContent=redundancyMessages.length?'À vérifier : '+redundancyMessages.join(' '):'';
