@@ -236,6 +236,14 @@ details.category[hidden]{display:none!important}
 .effect{
   row-gap:6px;
 }
+
+/* Long generated prompts stay scrollable on desktop without trapping page navigation */
+@media(min-width:851px){
+ .outputs{max-height:calc(100vh - 36px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+}
+@media(max-width:850px){
+ .outputs{max-height:none;overflow:visible}
+}
 </style>
 </head>
 <body>
@@ -369,7 +377,7 @@ details.category[hidden]{display:none!important}
 <details class="category"><summary>✨ Finitions et postproduction</summary><div class="category-content">
 <label class="effect"><input type="checkbox" data-positive="filmic tone mapping, smooth highlight rolloff and balanced dynamic range"><span><strong>Filmic tonemapping</strong><small>Contraste inspiré du cinéma avec hautes lumières progressives.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Filmic tonemapping" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Filmic tonemapping</strong><p>Contraste inspiré du cinéma avec hautes lumières progressives.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="high dynamic range lighting, preserved shadow and highlight detail"><span><strong>Plage dynamique étendue</strong><small>Préserve les détails dans les zones sombres et lumineuses.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Plage dynamique étendue" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Plage dynamique étendue</strong><p>Préserve les détails dans les zones sombres et lumineuses.</p><p class="effect-help-detail"></p></div></label>
-<label class="effect"><input type="checkbox" data-positive="subtle professional color grading, cohesive cinematic finishing"><span><strong>Étalonnage professionnel</strong><small>Harmonise les couleurs pour une finition cohérente.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Étalonnage professionnel" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Étalonnage professionnel</strong><p>Harmonise les couleurs pour une finition cohérente.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="subtle professional color grading, cohesive cinematic finishing" data-preserve-hues="true"><span><strong>Étalonnage professionnel</strong><small>Harmonise les couleurs pour une finition cohérente.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Étalonnage professionnel" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Étalonnage professionnel</strong><p>Harmonise les couleurs pour une finition cohérente.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="refined local contrast, controlled clarity and crisp material definition"><span><strong>Clarté maîtrisée</strong><small>Renforce la lisibilité des matières sans rendre l'image artificiellement nette.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Clarté maîtrisée" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Clarté maîtrisée</strong><p>Renforce la lisibilité des matières sans rendre l'image artificiellement nette.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="subtle optical bloom around bright light sources" data-localizable="true"><span><strong>Bloom subtil</strong><small>Halo léger autour des sources lumineuses, sans brûler les détails.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Bloom subtil" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Bloom subtil</strong><p>Halo léger autour des sources lumineuses, sans brûler les détails.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="fine cinematic film grain, restrained analog texture"><span><strong>Grain de finition</strong><small>Ajoute une texture discrète pour éviter un rendu trop lisse.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Grain de finition" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Grain de finition</strong><p>Ajoute une texture discrète pour éviter un rendu trop lisse.</p><p class="effect-help-detail"></p></div></label>
@@ -379,11 +387,11 @@ details.category[hidden]{display:none!important}
 <details class="category" open><summary>🔎 Netteté, résolution et détails</summary><div class="category-content">
 <label class="effect"><input type="checkbox" data-positive="high-resolution, finely detailed image"><span><strong>Haute résolution</strong><small>Rendu détaillé et propre.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Haute résolution" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Haute résolution</strong><p>Rendu détaillé et propre.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="crisp focus, precise fine details" data-localizable="true"><span><strong>Netteté précise</strong><small>Contours et détails bien définis, sur la zone de ton choix.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Netteté précise" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Netteté précise</strong><p>Contours et détails bien définis.</p><p class="effect-help-detail"></p></div></label>
-<label class="effect"><input type="checkbox" data-positive="natural micro-texture, realistic surface detail"><span><strong>Micro-textures</strong><small>Petits détails de surface visibles.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Micro-textures" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Micro-textures</strong><p>Petits détails de surface visibles.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="natural micro-texture, realistic surface detail" data-localizable="true"><span><strong>Micro-textures</strong><small>Petits détails de surface visibles.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Micro-textures" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Micro-textures</strong><p>Petits détails de surface visibles.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="clean anti-aliased edges" data-negative="jagged edges, aliasing artifacts"><span><strong>Contours anticrénelés</strong><small>Bords plus réguliers, sans crénelage.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Contours anticrénelés" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Contours anticrénelés</strong><p>Bords plus réguliers, sans crénelage.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="premium production finish, refined character and environment detail, cohesive high-end visual polish" data-localizable="true"><span><strong>Finition premium</strong><small>Recherche une finition de production haut de gamme, soignée et cohérente, sans surtraitement.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Finition premium" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Finition premium</strong><p>Recherche une finition de production haut de gamme, soignée et cohérente, sans surtraitement.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="luxury visual presentation, refined craftsmanship, elegant material highlights and restrained polish"><span><strong>Finition luxe</strong><small>Évoque une présentation luxueuse par la précision des matières, des détails et de la lumière.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Finition luxe" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Finition luxe</strong><p>Évoque une présentation luxueuse par la précision des matières, des détails et de la lumière.</p><p class="effect-help-detail"></p></div></label>
-<label class="effect"><input type="checkbox" data-positive="selective surface detail enhancement, preserve natural texture scale and avoid artificial over-sharpening"><span><strong>Détails de surface maîtrisés</strong><small>Renforce les détails utiles sans ajouter de texture artificielle partout.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Détails de surface maîtrisés" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Détails de surface maîtrisés</strong><p>Renforce les détails utiles sans ajouter de texture artificielle partout.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="selective surface detail enhancement, preserve natural texture scale and avoid artificial over-sharpening" data-localizable="true"><span><strong>Détails de surface maîtrisés</strong><small>Renforce les détails utiles sans ajouter de texture artificielle partout.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Détails de surface maîtrisés" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Détails de surface maîtrisés</strong><p>Renforce les détails utiles sans ajouter de texture artificielle partout.</p><p class="effect-help-detail"></p></div></label>
 <div class="field" id="premiumDetailControls">
 <label for="premiumTarget">Finition premium — zones à enrichir</label>
 <select id="premiumTarget"><option value="both">Personnage et arrière-plan</option><option value="character">Personnage uniquement</option><option value="background">Arrière-plan uniquement</option></select>
@@ -412,8 +420,8 @@ details.category[hidden]{display:none!important}
 <label class="effect"><input type="checkbox" data-positive="muted colors, restrained saturation" data-conflict="palette:muted" data-localizable="true"><span><strong>Couleurs désaturées</strong><small>Palette douce et retenue.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Couleurs désaturées" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Couleurs désaturées</strong><p>Palette douce et retenue.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="rich vibrant colors, controlled saturation" data-negative="oversaturated colors, color clipping" data-conflict="palette:vibrant" data-localizable="true"><span><strong>Couleurs vibrantes</strong><small>Couleurs intenses mais maîtrisées.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Couleurs vibrantes" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Couleurs vibrantes</strong><p>Couleurs intenses mais maîtrisées.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="deep blacks, preserved highlight detail"><span><strong>Noirs profonds</strong><small>Ombres denses sans perdre les détails.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Noirs profonds" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Noirs profonds</strong><p>Ombres denses sans perdre les détails.</p><p class="effect-help-detail"></p></div></label>
-<label class="effect"><input type="checkbox" data-positive="rich but controlled color saturation, nuanced color separation, no clipping" data-conflict="palette:vibrant"><span><strong>Saturation maîtrisée</strong><small>Augmente la richesse des couleurs sans écrêter les tons ni rendre l'image criarde.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Saturation maîtrisée" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Saturation maîtrisée</strong><p>Augmente la richesse des couleurs sans écrêter les tons ni rendre l'image criarde.</p><p class="effect-help-detail"></p></div></label>
-<label class="effect"><input type="checkbox" data-positive="rich color density, deep nuanced hues, balanced chroma"><span><strong>Couleurs riches</strong><small>Renforce la profondeur et la densité chromatique tout en conservant des teintes distinctes.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Couleurs riches" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Couleurs riches</strong><p>Renforce la profondeur et la densité chromatique tout en conservant des teintes distinctes.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="rich but controlled color saturation, nuanced color separation, no clipping" data-conflict="palette:vibrant" data-preserve-hues="true"><span><strong>Saturation maîtrisée</strong><small>Augmente la richesse des couleurs sans écrêter les tons ni rendre l'image criarde.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Saturation maîtrisée" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Saturation maîtrisée</strong><p>Augmente la richesse des couleurs sans écrêter les tons ni rendre l'image criarde.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="rich color density, deep nuanced hues, balanced chroma" data-localizable="true"><span><strong>Couleurs riches</strong><small>Renforce la profondeur et la densité chromatique tout en conservant des teintes distinctes.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Couleurs riches" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Couleurs riches</strong><p>Renforce la profondeur et la densité chromatique tout en conservant des teintes distinctes.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="balanced harmonious color palette with clearly differentiated hue families, one coherent dominant color supported by distinct secondary hues and restrained accent colors, nuanced warm-cool contrast where appropriate, intentional color separation between subject and background, cohesive overall color relationships without monochromatic toning or random rainbow-like distribution" data-negative="monochromatic color palette, excessive same-hue toning, clashing colors, random rainbow-like color distribution, oversaturated colors, muddy color relationships"><span><strong>Harmonie chromatique équilibrée</strong><small>Associe plusieurs teintes distinctes dans une palette cohérente, avec une couleur dominante, des couleurs secondaires et quelques accents maîtrisés. Évite le ton sur ton systématique comme les mélanges criards.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Harmonie chromatique équilibrée" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Harmonie chromatique équilibrée</strong><p>Crée une palette riche mais cohérente : plusieurs familles de teintes réellement distinctes, une dominante, des couleurs secondaires et quelques accents. Favorise une séparation lisible entre le sujet et le décor, sans imposer une opposition complémentaire systématique, un ton sur ton généralisé ou un arc-en-ciel désordonné.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="soft pastel color palette, gentle low-saturation hues" data-conflict="palette:muted"><span><strong>Palette pastel</strong><small>Privilégie des couleurs claires, douces et peu saturées.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Palette pastel" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Palette pastel</strong><p>Privilégie des couleurs claires, douces et peu saturées.</p><p class="effect-help-detail"></p></div></label>
 
@@ -850,10 +858,23 @@ function addLocalFields(){
   const toggle=document.createElement('button');
   toggle.type='button'; toggle.className='local-zone-toggle'; toggle.textContent='+ Préciser la zone';
   const field=document.createElement('div'); field.className='local-zone-field'; field.hidden=true;
-  const input=document.createElement('input'); input.type='text'; input.className='local-zone-input'; input.placeholder='Ex. : uniquement sur les cheveux, le visage, le fond…';
+  const input=document.createElement('input'); input.type='text'; input.className='local-zone-input'; input.placeholder='Ex. : cheveux, visage, vêtement, arrière-plan…';
   input.setAttribute('aria-label','Zone d’application locale');
   toggle.addEventListener('click',()=>{field.hidden=!field.hidden;toggle.textContent=field.hidden?'+ Préciser la zone':'− Masquer la précision';});
   field.appendChild(input); wrap.append(toggle,field); label.appendChild(wrap);
+ });
+}
+function addPreserveHueFields(){
+ checks.filter(c=>c.dataset.preserveHues==='true').forEach(c=>{
+  const label=c.closest('.effect');
+  if(!label || label.querySelector('.preserve-hues-wrap')) return;
+  const wrap=document.createElement('div');wrap.className='local-zone-wrap preserve-hues-wrap';
+  const toggle=document.createElement('button');toggle.type='button';toggle.className='local-zone-toggle';toggle.textContent='+ Préciser les teintes à préserver';
+  const field=document.createElement('div');field.className='local-zone-field';field.hidden=true;
+  const input=document.createElement('input');input.type='text';input.className='preserve-hues-input';input.placeholder='Ex. : bleu des yeux, rouge du vêtement, blond des cheveux…';
+  input.setAttribute('aria-label','Teintes et couleurs à préserver');
+  toggle.addEventListener('click',()=>{field.hidden=!field.hidden;toggle.textContent=field.hidden?'+ Préciser les teintes à préserver':'− Masquer la précision';});
+  field.appendChild(input);wrap.append(toggle,field);label.appendChild(wrap);
  });
 }
 const conflictPairs=[
@@ -886,6 +907,7 @@ function updateCompatibility(){
 }
 addEffectHelp();
 addLocalFields();
+addPreserveHueFields();
 
 // Renforcement individuel des effets : priorité textuelle explicite dans le prompt.
 const boostKey='visualPromptBuilderBoostsV1';
@@ -913,7 +935,8 @@ function saveDraft(){
   selected:checks.map(c=>c.checked),
   boosted:[...boosted],
   boostedPlus:[...boostedPlus],
-  zones:[...document.querySelectorAll('.local-zone-input')].map(i=>i.value),
+  zones:Object.fromEntries([...document.querySelectorAll('.local-zone-input')].map(i=>[i.closest('.effect')?.querySelector('strong')?.textContent.trim()||'',i.value])),
+  preserveHues:Object.fromEntries([...document.querySelectorAll('.preserve-hues-input')].map(i=>[i.closest('.effect')?.querySelector('strong')?.textContent.trim()||'',i.value])),
   renderProfile:document.getElementById('renderProfile').value
  };
  try{localStorage.setItem(draftKey,JSON.stringify(draft))}catch{statusEl.textContent='La sauvegarde locale est indisponible sur ce navigateur.';}
@@ -926,6 +949,8 @@ function restoreDraft(){
  if(Array.isArray(draft.boosted))boosted=new Set(draft.boosted.filter(name=>typeof name==='string'));
  if(Array.isArray(draft.boostedPlus||draft.strictNegatives))boostedPlus=new Set((draft.boostedPlus||draft.strictNegatives).filter(name=>typeof name==='string'));
  if(Array.isArray(draft.zones))document.querySelectorAll('.local-zone-input').forEach((el,i)=>{el.value=typeof draft.zones[i]==='string'?draft.zones[i]:'';});
+ if(draft.zones&&!Array.isArray(draft.zones))document.querySelectorAll('.local-zone-input').forEach(el=>{const key=el.closest('.effect')?.querySelector('strong')?.textContent.trim();el.value=typeof draft.zones[key]==='string'?draft.zones[key]:'';});
+ if(draft.preserveHues&&typeof draft.preserveHues==='object')document.querySelectorAll('.preserve-hues-input').forEach(el=>{const key=el.closest('.effect')?.querySelector('strong')?.textContent.trim();el.value=typeof draft.preserveHues[key]==='string'?draft.preserveHues[key]:'';});
  if(typeof draft.renderProfile==='string')document.getElementById('renderProfile').value=draft.renderProfile;
  document.getElementById('pixelDimensions').hidden=document.getElementById('aspectRatio').value!=='custom';
  return true;
@@ -1100,7 +1125,8 @@ document.getElementById('importLibraryFile').addEventListener('change',async e=>
 });
 
 checks.forEach(c=>c.addEventListener('change',()=>{updateCompatibility();const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim();if(!c.checked&&name){boosted.delete(name);boostedPlus.delete(name);saveBoosts();saveBoostsPlus();}syncEffectModes();saveDraft();build();}));
-document.querySelectorAll('.local-zone-input').forEach(i=>i.addEventListener('input',updateCompatibility));
+document.querySelectorAll('.local-zone-input').forEach(i=>i.addEventListener('input',()=>{updateCompatibility();build();saveDraft();}));
+document.querySelectorAll('.preserve-hues-input').forEach(i=>i.addEventListener('input',()=>{build();saveDraft();}));
 updateCompatibility();
 
 const ratioEl=document.getElementById('aspectRatio');
@@ -1134,12 +1160,12 @@ function build(){
  const preserve=document.getElementById('preserve').value.trim();
  const customNegative=document.getElementById('customNegative').value.trim();
  const sectionOrder=[
-  ['OPTIQUE & COMPOSITION',[8,11]],
-  ['DIRECTION ARTISTIQUE',[0,1,2,3,12]],
-  ['MATIÈRES & SURFACES',[4,9]],
-  ['LUMIÈRE & ATMOSPHÈRE',[6,10]],
-  ['COULEURS & ÉTALONNAGE',[7]],
-  ['FINITION & QUALITÉ',[5]]
+  ['OPTICS & COMPOSITION',[8,11]],
+  ['ART DIRECTION',[0,1,2,3,12]],
+  ['MATERIALS & SURFACES',[4,9]],
+  ['LIGHTING & ATMOSPHERE',[6,10]],
+  ['COLOR & GRADING',[7]],
+  ['FINISHING & QUALITY',[5]]
  ];
  const sectionForCategory=new Map(sectionOrder.flatMap(([label,indices])=>indices.map(i=>[i,label])));
  const grouped=new Map(sectionOrder.map(([label])=>[label,[]]));
@@ -1227,7 +1253,9 @@ function build(){
   grouped.get(group.section).push(group.base+(members.size?'; '+[...members].join('; '):''));
  });
  const zoneInstructions=[];
- selected.forEach(c=>{const zone=c.closest('.effect')?.querySelector('.local-zone-input')?.value.trim();if(zone&&c.dataset.positive){const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim()||'selected effect';zoneInstructions.push('Apply '+name+' to '+zone+' only');}});
+ selected.forEach(c=>{const zone=c.closest('.effect')?.querySelector('.local-zone-input')?.value.trim();if(zone&&c.dataset.positive)zoneInstructions.push('Apply the selected visual treatment only to '+zone);});
+ const hueInstructions=[];
+ selected.forEach(c=>{const hues=c.closest('.effect')?.querySelector('.preserve-hues-input')?.value.trim();if(hues&&c.dataset.positive)hueInstructions.push('Preserve these specified colors and hues: '+hues);});
  const premiumTarget=document.getElementById('premiumTarget').value;
  const premiumDetails=document.getElementById('premiumDetails').value.trim();
  const premiumAvoid=document.getElementById('premiumAvoid').value.trim();
@@ -1240,10 +1268,10 @@ function build(){
   statusEl.textContent='Renseigne une largeur et une hauteur valides (1 à 20 000 px) pour le format personnalisé.';
   document.getElementById('pixelDimensions').hidden=false;return;
  }
- if(ratio&&ratio!=='custom')grouped.get('OPTIQUE & COMPOSITION').push('aspect ratio '+ratio);
- if(transparent)grouped.get('MATIÈRES & SURFACES').push('transparent background where supported');
- if(animation==='animated')grouped.get('FINITION & QUALITÉ').push('animated output, consistent character and scene across frames');
- if(styleReference)grouped.get('DIRECTION ARTISTIQUE').push('art direction inspired by '+styleReference+', capture its broad visual characteristics');
+ 
+ if(transparent)grouped.get('MATERIALS & SURFACES').push('transparent background where supported');
+ if(animation==='animated')grouped.get('FINISHING & QUALITY').push('animated output, consistent character and scene across frames');
+ if(styleReference)grouped.get('ART DIRECTION').push('art direction inspired by '+styleReference+', capture its broad visual characteristics');
  if(selectedNames.includes('Finition premium')&&(premiumDetails||premiumAvoid)){
   const target=premiumTarget==='character'?'the character only':premiumTarget==='background'?'the background / environment only':'both the character and the background / environment';
   grouped.get('FINITION & QUALITÉ').push('premium detail enhancement focused on '+target+(premiumDetails?': '+premiumDetails:'')+(premiumAvoid?'; explicitly avoid adding: '+premiumAvoid:''));
@@ -1276,16 +1304,20 @@ function build(){
   if(!key||seenNegatives.has(key))return;
   seenNegatives.add(key);negatives.push(phrase);
  });
- const technical=[];if(ratio==='custom')technical.push('Dimensions souhaitées : '+width+' × '+height+' px');
- if(fileFormat)technical.push('Format de fichier souhaité : '+fileFormat);
- if(animation==='animated')technical.push('Sortie animée / séquence animée');if(transparent)technical.push('Fond transparent souhaité');
+ const technical=[];
+ if(ratio&&ratio!=='custom')technical.push('Aspect ratio: '+ratio);
+ if(ratio==='custom')technical.push('Custom dimensions: '+width+' × '+height+' px');
+ if(fileFormat)technical.push('Requested file format: '+fileFormat);
+ if(animation==='animated')technical.push('Animated output');
+ if(transparent)technical.push('Transparent background requested');
  const promptParts=[];
- if(subject)promptParts.push('SUJET PRINCIPAL\n'+subject);
- if(preserve)promptParts.push('ÉLÉMENTS À PRÉSERVER\nPreserve: '+preserve);
- if(priorityNames.length||priorityPlusNames.length)promptParts.push('HIÉRARCHIE DES PRIORITÉS VISUELLES\nGive the following selected visual instructions higher priority without repeating or changing their content. Reinforced: '+(priorityNames.length?priorityNames.join(', '):'none')+'. Reinforcement plus (highest priority): '+(priorityPlusNames.length?priorityPlusNames.join(', '):'none')+'. Preserve all other selected instructions.');
+ if(subject)promptParts.push('MAIN SUBJECT\n'+subject);
+ if(preserve)promptParts.push('ELEMENTS TO PRESERVE\nPreserve: '+preserve);
+ if(priorityNames.length||priorityPlusNames.length)promptParts.push('VISUAL PRIORITY\nGive the selected reinforced instructions higher priority, and give the selected reinforcement-plus instructions the highest priority. Do not duplicate or alter the selected visual instructions. Preserve all other selected instructions.');
  sectionOrder.forEach(([label])=>{const fragments=grouped.get(label);if(fragments.length)promptParts.push(label+'\n'+[...new Set(fragments)].join(', '));});
- if(zoneInstructions.length)promptParts.push('ZONAGE\n'+zoneInstructions.join('; '));
- if(technical.length)promptParts.push('PARAMÈTRES DE SORTIE\n'+technical.join(', '));
+ if(zoneInstructions.length)promptParts.push('LOCALIZED APPLICATION\n'+zoneInstructions.join('; '));
+ if(hueInstructions.length)promptParts.push('COLORS TO PRESERVE\n'+hueInstructions.join('; '));
+ if(technical.length)promptParts.push('TECHNICAL OUTPUT SETTINGS\n'+technical.join(', '));
  generated={positive:promptParts.join('\n\n'),negative:[...new Set(negatives)].join(', '),technical:technical.join(' · ')};
  const redundancyEl=document.getElementById('redundancyNote');
  redundancyEl.hidden=!redundancyMessages.length;
