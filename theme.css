@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--bg:#080b20;--panel:rgba(12,13,39,.84);--panel2:rgba(27,20,61,.88);--text:#fff8ed;--muted:#c4bad8;--line:rgba(246,190,92,.42);--accent:#f6c66f;--accent2:#a879ff;--violet:#7a4fff;--ok:#70e6b3;--danger:#ff8ca8;--gold:#f6c66f}
+*{box-sizing:border-box}
+html{min-height:100%;background:#080b20}
+body{margin:0;min-height:100vh;color:var(--text);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 50% 5%,rgba(83,38,151,.42),transparent 42%),radial-gradient(ellipse at 5% 85%,rgba(48,33,133,.4),transparent 32%),radial-gradient(ellipse at 95% 78%,rgba(80,29,130,.34),transparent 30%),linear-gradient(145deg,#070b1d,#100a2c 55%,#080b20);background-attachment:fixed;position:relative}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.34;background-image:radial-gradient(2px 2px at 12% 18%,#fff 45%,transparent 60%),radial-gradient(1px 1px at 78% 12%,#f8c76f 45%,transparent 60%),radial-gradient(2px 2px at 88% 62%,#b58aff 45%,transparent 60%),radial-gradient(1px 1px at 32% 78%,#fff 45%,transparent 60%),radial-gradient(1px 1px at 60% 42%,#c9a5ff 45%,transparent 60%);background-size:370px 310px,420px 360px,510px 420px,460px 390px,330px 280px}
+body:after{content:"";position:fixed;inset:10px;pointer-events:none;z-index:0;border:1px solid rgba(246,190,92,.22);border-radius:16px;box-shadow:inset 0 0 40px rgba(106,53,183,.12)}
+main{position:relative;z-index:1;width:min(1080px,calc(100% - 34px));margin:0 auto;padding:32px 0 70px}
+h1,h2,h3,.brand-name{font-family:'Cinzel','Playfair Display',serif;letter-spacing:.015em}
+h1{color:#fff1cf;text-shadow:0 0 24px rgba(183,125,255,.32),0 2px 0 #5c347d}
+h2{color:#ffe7b0}
+p{color:var(--muted)}
+.eyebrow{color:#e4bbff;letter-spacing:.22em}
+.brandbar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 18px;margin:0 0 34px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(110deg,rgba(13,11,39,.94),rgba(35,17,68,.84));box-shadow:0 10px 38px rgba(0,0,0,.24),inset 0 0 24px rgba(145,90,255,.1)}
+.brand-name{font-size:clamp(1rem,3vw,1.42rem);line-height:1.05;color:#ffe2a1;text-shadow:0 0 15px rgba(246,190,92,.28)}
+.brand-name span{display:block;color:#c69aff;font:500 .66em 'Playfair Display',serif;letter-spacing:.16em;margin-top:3px}
+.brand-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.brand-nav a,.back{color:#e9d8ff;text-decoration:none;padding:9px 12px;border:1px solid transparent;border-radius:999px;font-size:.84rem;font-weight:600}
+.brand-nav a:hover,.brand-nav a:focus-visible,.back:hover{border-color:rgba(246,190,92,.55);background:rgba(122,79,255,.18);outline:none}
+.panel,form,.choice a,.choice button,.stat,.request,.answer{background:linear-gradient(145deg,rgba(20,15,51,.9),rgba(11,14,39,.92));border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.24),inset 0 0 24px rgba(117,73,203,.08)}
+form{border-radius:20px;position:relative;overflow:hidden}
+form:before,.panel:before{content:"";position:absolute;inset:5px;border:1px solid rgba(246,190,92,.13);border-radius:15px;pointer-events:none}
+.choice a,.choice button{border-radius:18px;position:relative;overflow:hidden}
+.choice a:hover,.choice a:focus-visible,.choice button:hover,.choice button.active{border-color:#f6c66f;background:linear-gradient(145deg,rgba(59,29,106,.92),rgba(15,15,48,.96));box-shadow:0 0 26px rgba(147,86,255,.24),0 0 12px rgba(246,190,92,.13);transform:translateY(-3px)}
+input,select,textarea{background:rgba(24,18,57,.92)!important;border:1px solid rgba(178,143,224,.35)!important;color:var(--text)!important;border-radius:11px}
+input:focus,select:focus,textarea:focus{border-color:#d6a6ff!important;box-shadow:0 0 0 3px rgba(122,79,255,.16);outline:none}
+input::placeholder,textarea::placeholder{color:#9588b1}
+button,.submit,.primary{background:linear-gradient(110deg,#8b55ff,#bd7cff 55%,#f0b7ff);color:#160e2c;border:1px solid rgba(255,224,171,.72);box-shadow:0 0 18px rgba(137,82,255,.24);transition:transform .18s,box-shadow .18s}
+button:hover,.submit:hover,.primary:hover{transform:translateY(-1px);box-shadow:0 0 24px rgba(168,105,255,.42)}
+.subtle,.filter{background:rgba(27,20,61,.9);color:#f6e8ff;border:1px solid rgba(246,190,92,.34);box-shadow:none}
+.filter.active{background:rgba(122,79,255,.34);border-color:#e4bdff}
+.danger{background:rgba(83,26,54,.9);color:#ffc1d0;border:1px solid rgba(255,140,168,.4)}
+.notice.success{background:rgba(21,71,57,.88);color:#a7f2d2}.notice.error{background:rgba(80,27,51,.88);color:#ffc1d0}
+footer{color:#b7a9ce}
+.stat{border-radius:14px}.stat b{color:#ffe4ad}
+.request{border-radius:13px}.request.active{border-color:#d7a5ff;box-shadow:0 0 20px rgba(137,82,255,.18)}
+.pill{background:rgba(122,79,255,.2);color:#e7d5ff;border:1px solid rgba(188,151,255,.18)}
+.pill.acceptée,.pill.terminée{background:rgba(30,112,83,.26);color:#a7f2d2}.pill.refusée{background:rgba(143,43,69,.25);color:#ffc1d0}.pill.en_attente{background:rgba(148,103,25,.25);color:#ffe0a2}
+@media(max-width:650px){main{padding-top:18px}.brandbar{align-items:flex-start;flex-direction:column;margin-bottom:24px}.brand-nav{justify-content:flex-start}.brand-nav a{padding:7px 9px;font-size:.78rem}body:after{inset:5px}}
+
+
+/* Refined celestial artwork: no orbit crosses the content */
+body{background:#05081d url('./assets/drisnel-nebula.svg') center center/cover fixed no-repeat!important}
+body:before{opacity:.5;background-image:radial-gradient(2px 2px at 12% 18%,#fff 45%,transparent 60%),radial-gradient(1.5px 1.5px at 78% 12%,#f8c76f 45%,transparent 60%),radial-gradient(2px 2px at 88% 62%,#b58aff 45%,transparent 60%),radial-gradient(1.5px 1.5px at 32% 78%,#fff 45%,transparent 60%);background-size:230px 210px,270px 260px,310px 280px,290px 240px}
+body:after{inset:12px;border:1px solid rgba(246,190,92,.75);border-radius:14px;box-shadow:inset 0 0 35px rgba(106,53,183,.2),0 0 20px rgba(246,190,92,.12)}
+main{isolation:isolate}
+.brandbar{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(246,190,92,.72);box-shadow:0 10px 38px rgba(0,0,0,.4),inset 0 0 22px rgba(145,90,255,.16)}
+form,.panel,.choice button,.stat,.request{position:relative;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(145deg,rgba(13,10,42,.91),rgba(8,10,34,.88));border:1px solid rgba(246,190,92,.68);box-shadow:0 16px 48px rgba(0,0,0,.42),inset 0 0 28px rgba(122,79,255,.14)}
+form:before,.panel:before{content:"";position:absolute;inset:6px;border:1px solid rgba(246,190,92,.3);border-radius:12px;pointer-events:none;z-index:0}
+form:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.7;background:radial-gradient(circle at 0 0,rgba(255,208,112,.25) 0 2px,transparent 3px),radial-gradient(circle at 100% 0,rgba(255,208,112,.25) 0 2px,transparent 3px),radial-gradient(circle at 0 100%,rgba(255,208,112,.25) 0 2px,transparent 3px),radial-gradient(circle at 100% 100%,rgba(255,208,112,.25) 0 2px,transparent 3px)}
+form>* ,.panel>*{position:relative;z-index:1}
+input,select,textarea{background:rgba(16,13,48,.94)!important;border-color:rgba(180,143,232,.48)!important}
+input:focus,select:focus,textarea:focus{border-color:#e2baff!important;box-shadow:0 0 0 3px rgba(122,79,255,.2),0 0 14px rgba(166,104,255,.18)}
+.choice button{overflow:hidden}
+.choice button:hover,.choice button.active{border-color:#ffe0a0;box-shadow:0 0 24px rgba(147,86,255,.3),inset 0 0 24px rgba(246,190,92,.1)}
+button,.submit,.primary{background:linear-gradient(110deg,#7937ed,#a34cff 48%,#e0a4ff);border:1px solid rgba(255,224,171,.86);color:#fff7ff;text-shadow:0 1px 2px rgba(24,7,48,.4);box-shadow:0 0 18px rgba(137,82,255,.32),inset 0 1px rgba(255,255,255,.28)}
+h1{ text-shadow:0 0 22px rgba(183,125,255,.36),0 2px 0 #5c347d}
+@media(max-width:650px){
+ body{background:#05081d url('./assets/drisnel-nebula-mobile.svg') center top/100% auto repeat-y!important;background-attachment:scroll!important}
+ body:before{opacity:.42}
+ body:after{inset:5px;border-radius:10px}
+ main{width:calc(100% - 28px);padding:14px 0 42px}
+ .brandbar{padding:12px 12px;gap:10px;margin-bottom:24px}
+ .brand-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .brand-nav a{font-size:clamp(.68rem,2.7vw,.78rem);padding:9px 2px;white-space:normal;line-height:1.2}
+ h1{font-size:clamp(1.9rem,8vw,2.5rem);line-height:1.12;letter-spacing:0}
+ .choice{grid-template-columns:1fr}
+ form{padding:18px 15px}
+ .grid{grid-template-columns:1fr;gap:15px}
+ .wide{grid-column:auto}
+ .panel{padding:16px}
+}
+
+/* Drisnel's Univers — nebula gradient edition */
+body{
+ background-color:#05051b!important;
+ background-image:
+  radial-gradient(ellipse 42% 34% at 0% 8%,rgba(180,45,255,.82),transparent 74%),
+  radial-gradient(ellipse 38% 30% at 100% 20%,rgba(27,92,255,.76),transparent 72%),
+  radial-gradient(ellipse 48% 34% at 100% 86%,rgba(193,35,245,.72),transparent 75%),
+  radial-gradient(ellipse 40% 32% at 0% 78%,rgba(18,107,224,.68),transparent 74%),
+  radial-gradient(ellipse 55% 40% at 50% 48%,rgba(54,22,121,.58),transparent 80%),
+  linear-gradient(145deg,#05051b 0%,#10103a 28%,#080b2b 57%,#16072d 82%,#05051b 100%)!important;
+ background-attachment:fixed!important;
+ background-size:cover!important;
+}
+body:before{
+ opacity:.52!important;
+ background-image:
+  radial-gradient(2px 2px at 12% 18%,#fff 45%,transparent 60%),
+  radial-gradient(1.5px 1.5px at 78% 12%,#f8c76f 45%,transparent 60%),
+  radial-gradient(2px 2px at 88% 62%,#d7a1ff 45%,transparent 60%),
+  radial-gradient(1.5px 1.5px at 32% 78%,#fff 45%,transparent 60%),
+  radial-gradient(1px 1px at 60% 42%,#9bdcff 45%,transparent 60%)!important;
+ background-size:230px 210px,270px 260px,310px 280px,290px 240px,330px 280px!important;
+}
+body:after{border:1.5px solid rgba(246,190,92,.82)!important;box-shadow:inset 0 0 45px rgba(106,53,183,.2),0 0 22px rgba(246,190,92,.18)!important}
+.brandbar{border:1px solid rgba(246,190,92,.82)!important}
+.brand-nav a{
+ border:1px solid rgba(246,190,92,.62)!important;
+ border-radius:999px!important;
+ background:linear-gradient(135deg,rgba(65,30,116,.55),rgba(12,13,48,.76))!important;
+ box-shadow:inset 0 0 14px rgba(163,92,255,.14),0 0 10px rgba(246,190,92,.08);
+ padding:10px 15px!important;
+ transition:background .2s,border-color .2s,box-shadow .2s,transform .2s;
+}
+.brand-nav a:hover,.brand-nav a:focus-visible{
+ border-color:#ffe0a0!important;
+ background:linear-gradient(135deg,rgba(127,55,205,.7),rgba(30,18,77,.9))!important;
+ box-shadow:0 0 18px rgba(164,90,255,.35),inset 0 0 12px rgba(255,215,140,.12);
+}
+@media(max-width:650px){
+ body{background-attachment:fixed!important;background-size:auto 100vh!important}
+ .brand-nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .brand-nav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:42px;padding:8px 4px!important;font-size:clamp(.66rem,2.7vw,.78rem)!important}
+}
