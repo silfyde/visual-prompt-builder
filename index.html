@@ -1156,11 +1156,12 @@ function build(){
  const customNegative=document.getElementById('customNegative').value.trim();
  const sectionOrder=[
   ['OPTICS & COMPOSITION',[8,11]],
-  ['ART DIRECTION',[0,1,2,3,12]],
-  ['MATERIALS & SURFACES',[4,9]],
+  ['ART DIRECTION',[0,1,2,3]],
+  ['RENDER STYLE',[12]],
+  ['MATERIALS & SURFACES',[9]],
   ['LIGHTING & ATMOSPHERE',[6,10]],
   ['COLOR & GRADING',[7]],
-  ['FINISHING & QUALITY',[5]]
+  ['FINISHING & QUALITY',[4,5]]
  ];
  const sectionForCategory=new Map(sectionOrder.flatMap(([label,indices])=>indices.map(i=>[i,label])));
  const grouped=new Map(sectionOrder.map(([label])=>[label,[]]));
@@ -1284,7 +1285,6 @@ function build(){
   'FINISHING & QUALITY':['loss of fine detail','overprocessed edges']
  };
  const strictSpecific={
-  'Semi-réaliste':['overly photorealistic rendering','exaggerated cartoon features'],
   'Micro-détails de peau':['waxy skin','excessive airbrushing'],
   'Peau lisse sans imperfections':['visible pores','blemishes'],
   'Visage sans pilosité':['beard','moustache','mustache','goatee','sideburns','stubble','five o’clock shadow','facial hair','visible facial follicle dots','visible facial hair roots','dark follicle spots','visible beard shadow','shaved stubble shadow'],
