@@ -124,6 +124,12 @@ footer{padding-top:24px}
 .output-text.prompt-structured{font-size:.82rem;line-height:1.62}
 .prompt-section-title{color:#ffe7b0;font-weight:700;letter-spacing:.045em}
 
+
+.profile-manager{margin-top:14px;padding:13px;border:1px solid rgba(198,154,255,.25);border-radius:12px;background:rgba(22,16,48,.42)}
+.profile-actions{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.profile-actions input,.profile-actions select{flex:1;min-width:170px}
+.profile-actions button{white-space:normal}
+@media(max-width:650px){.profile-actions{display:grid;grid-template-columns:1fr}.profile-actions input,.profile-actions select,.profile-actions button{width:100%;min-width:0}}
 </style>
 </head>
 <body>
@@ -171,6 +177,28 @@ footer{padding-top:24px}
 <label for="renderProfile">Profil de départ</label>
 <select id="renderProfile"><option value="">Choisir un profil…</option><option value="photo">Photographie réaliste</option><option value="cinema">Cinématique</option><option value="anime">Illustration anime</option><option value="cgi">CGI / 3D</option></select>
 <button type="button" class="btn-secondary" id="clearEffects">Tout désélectionner</button>
+</div>
+<div class="profile-manager field">
+<label for="savedProfileName">Mes profils enregistrés</label>
+<div class="profile-actions">
+<input id="savedProfileName" type="text" maxlength="60" placeholder="Nom du profil (ex. : Portrait fantasy)">
+<button type="button" class="btn-secondary" id="saveProfile">Enregistrer la configuration</button>
+</div>
+<div class="profile-actions">
+<select id="savedProfiles"><option value="">Choisir un profil enregistré…</option></select>
+<button type="button" class="btn-secondary" id="loadProfile" disabled>Charger</button>
+<button type="button" class="btn-secondary" id="deleteProfile" disabled>Supprimer</button>
+</div>
+<small>Les profils sont enregistrés dans ce navigateur. Ils comprennent les effets, les renforcements, les zones et les champs de configuration.</small>
+</div>
+<div class="profile-manager field">
+<label>Partager ou transférer une configuration</label>
+<div class="profile-actions">
+<button type="button" class="btn-secondary" id="exportConfig">Exporter en fichier JSON</button>
+<button type="button" class="btn-secondary" id="importConfig">Importer un fichier JSON</button>
+<input id="importConfigFile" type="file" accept=".json,application/json" hidden>
+</div>
+<small>Le fichier JSON contient les réglages nécessaires pour reconstituer la configuration sur un autre appareil ou la partager. L’import remplace la configuration actuellement affichée.</small>
 </div>
 <div id="categories">
 <details class="category"><summary>🎚️ Niveau de réalisme</summary><div class="category-content">
@@ -636,15 +664,69 @@ function applyEffectFilter(){
 document.getElementById('effectFilter').addEventListener('change',applyEffectFilter);
 document.getElementById('clearEffects').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);boosted.clear();saveBoosts();syncBoostButtons();document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');updateCompatibility();saveDraft();if(generated.positive||generated.negative)build();else{countEl.textContent='0 effet sélectionné';}});
 const profiles={
- photo:['Photoréalisme','Photographie éditoriale','Lumière diffuse','Perspective naturelle'],
- cinema:['Réalisme cinématographique','Photographie cinématographique','Éclairage cinématographique','Color grading cinéma','Plans distincts'],
- anime:['Illustration anime','Détails réalistes des yeux','Proportions humaines naturelles'],
- cgi:['CGI haut de gamme','Rendu temps réel PBR','Ambient occlusion','Haute résolution']
+ photo:['Photoréalisme','Photographie éditoriale','Lumière diffuse','Perspective naturelle','Détails de surface maîtrisés'],
+ cinema:['Photoréalisme','Photographie cinématographique','Éclairage cinématographique','Color grading cinéma','Plans distincts','Contraste chaud / froid'],
+ anime:['Illustration anime','Détails réalistes des yeux','Proportions humaines naturelles','Mèches individuelles'],
+ cgi:['CGI haut de gamme','Rendu temps réel','Ambient occlusion','Haute résolution','PBR']
 };
-document.getElementById('renderProfile').addEventListener('change',e=>{
- const profile=profiles[e.target.value];if(!profile)return;
+function applyBuiltInProfile(key){
+ const profile=profiles[key];if(!profile)return;
  checks.forEach(c=>{const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim();c.checked=profile.includes(name);});
- updateCompatibility();build();
+ boosted.clear();saveBoosts();syncBoostButtons();
+ document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');
+ updateCompatibility();saveDraft();build();
+}
+document.getElementById('renderProfile').addEventListener('change',e=>applyBuiltInProfile(e.target.value));
+
+// Profils personnels et fichiers d'échange : format versionné, basé sur les noms des effets.
+const profilesKey='visualPromptBuilderSavedProfilesV1';
+function readSavedProfiles(){try{const v=JSON.parse(localStorage.getItem(profilesKey)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return {}}}
+let savedProfiles=readSavedProfiles();
+function getConfiguration(){
+ const fields={};['subject','preserve','customNegative','styleReference','aspectRatio','pixelWidth','pixelHeight','fileFormat','animationMode','premiumTarget','premiumDetails','premiumAvoid'].forEach(id=>fields[id]=document.getElementById(id).value);
+ const zones={};checks.forEach(c=>{const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim();const value=c.closest('.effect')?.querySelector('.local-zone-input')?.value;if(name&&value)zones[name]=value;});
+ return {format:'visual-prompt-builder',version:1,fields,transparentBg:document.getElementById('transparentBg').checked,selected:checks.filter(c=>c.checked).map(c=>c.closest('.effect')?.querySelector('strong')?.textContent.trim()).filter(Boolean),boosted:[...boosted],zones};
+}
+function applyConfiguration(data){
+ if(!data||data.format!=='visual-prompt-builder'||data.version!==1||!data.fields||!Array.isArray(data.selected))throw new Error('Ce fichier ne correspond pas à un export valide du Générateur de Prompts Visuels.');
+ Object.entries(data.fields).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&typeof value==='string')el.value=value;});
+ document.getElementById('transparentBg').checked=!!data.transparentBg;
+ const selectedNames=new Set(data.selected);
+ checks.forEach(c=>{const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim();c.checked=selectedNames.has(name);const zone=c.closest('.effect')?.querySelector('.local-zone-input');if(zone){zone.value=typeof data.zones?.[name]==='string'?data.zones[name]:'';const field=zone.closest('.local-zone-field');const toggle=zone.closest('.local-zone-wrap')?.querySelector('.local-zone-toggle');if(field)field.hidden=!zone.value;if(toggle)toggle.textContent=zone.value?'− Masquer la précision':'+ Préciser la zone';}});
+ boosted=new Set(Array.isArray(data.boosted)?data.boosted.filter(n=>selectedNames.has(n)) : []);
+ saveBoosts();syncBoostButtons();
+ document.getElementById('renderProfile').value='';
+ document.getElementById('pixelDimensions').hidden=document.getElementById('aspectRatio').value!=='custom';
+ updateCompatibility();updateFormatCompatibility();saveDraft();build();
+}
+function refreshSavedProfiles(){
+ const select=document.getElementById('savedProfiles'),current=select.value;
+ select.innerHTML='<option value="">Choisir un profil enregistré…</option>';
+ Object.keys(savedProfiles).sort((a,b)=>a.localeCompare(b,'fr')).forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;select.appendChild(o);});
+ select.value=Object.prototype.hasOwnProperty.call(savedProfiles,current)?current:'';
+ document.getElementById('loadProfile').disabled=!select.value;document.getElementById('deleteProfile').disabled=!select.value;
+}
+function persistProfiles(){try{localStorage.setItem(profilesKey,JSON.stringify(savedProfiles));return true}catch{statusEl.textContent='Impossible d’enregistrer les profils dans ce navigateur.';return false;}}
+const savedProfileSelect=document.getElementById('savedProfiles');
+savedProfileSelect.addEventListener('change',()=>{document.getElementById('loadProfile').disabled=!savedProfileSelect.value;document.getElementById('deleteProfile').disabled=!savedProfileSelect.value;});
+document.getElementById('saveProfile').addEventListener('click',()=>{
+ const name=document.getElementById('savedProfileName').value.trim();if(!name){statusEl.textContent='Donne un nom à ce profil avant de l’enregistrer.';return;}
+ if(Object.keys(savedProfiles).length>=50&&!savedProfiles[name]){statusEl.textContent='Limite de 50 profils atteinte.';return;}
+ savedProfiles[name]=getConfiguration();if(persistProfiles()){refreshSavedProfiles();savedProfileSelect.value=name;document.getElementById('loadProfile').disabled=false;document.getElementById('deleteProfile').disabled=false;statusEl.textContent='Profil « '+name+' » enregistré sur cet appareil.';}
+});
+document.getElementById('loadProfile').addEventListener('click',()=>{const name=savedProfileSelect.value;if(!name||!savedProfiles[name])return;try{applyConfiguration(savedProfiles[name]);statusEl.textContent='Profil « '+name+' » chargé.';}catch(e){statusEl.textContent=e.message;}});
+document.getElementById('deleteProfile').addEventListener('click',()=>{const name=savedProfileSelect.value;if(!name)return;delete savedProfiles[name];if(persistProfiles()){refreshSavedProfiles();statusEl.textContent='Profil supprimé.';}});
+refreshSavedProfiles();
+function downloadConfiguration(data,filename){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.getElementById('exportConfig').addEventListener('click',()=>{const data=getConfiguration();downloadConfiguration(data,'visual-prompt-builder-config.json');statusEl.textContent='Configuration exportée.';});
+document.getElementById('importConfig').addEventListener('click',()=>document.getElementById('importConfigFile').click());
+document.getElementById('importConfigFile').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{if(file.size>1024*1024)throw new Error('Le fichier est trop volumineux (maximum 1 Mo).');const data=JSON.parse(await file.text());applyConfiguration(data);statusEl.textContent='Configuration importée. Vérifie le résultat avant de générer ton prompt.';}
+ catch(err){statusEl.textContent='Import impossible : '+err.message;}
+ e.target.value='';
 });
 
 checks.forEach(c=>c.addEventListener('change',()=>{updateCompatibility();syncBoostButtons();saveDraft();if(generated.positive||generated.negative)build();}));
