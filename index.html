@@ -61,17 +61,68 @@ footer{padding-top:24px}
 <section class="hero">
 <div class="eyebrow">Création visuelle · Prompt assistant</div>
 <h1>Compose ton<br>rendu graphique.</h1>
-<p class="lead">Sélectionne les effets que tu souhaites retrouver dans ton image. Le générateur assemble les éléments en un prompt positif et n'ajoute un prompt négatif que lorsque certaines exclusions sont réellement utiles.</p>
+<p class="lead">Décris ton sujet, choisis le type de rendu, puis ajoute les effets et les défauts à éviter. Les catégories peuvent être combinées, mais évite de sélectionner des styles contradictoires.</p>
 </section>
 
 <div class="layout">
 <section class="panel" aria-label="Options du rendu">
 <h2>✦ Construire le rendu</h2>
-<p class="panel-intro">Commence par décrire ton sujet, puis sélectionne les effets à appliquer.</p>
+<p class="panel-intro">Décris ton sujet, choisis le type de rendu, puis sélectionne les effets souhaités et les défauts à éviter.</p>
 <div class="field"><label for="subject">Sujet / scène</label><textarea id="subject" placeholder="Ex. : portrait d'une femme dans une ruelle nocturne, pluie légère…"></textarea></div>
 <div class="field"><label for="preserve">Éléments à préserver (facultatif)</label><input id="preserve" type="text" placeholder="Ex. : traits du visage, tenue, couleurs des yeux…"></div>
 
 <div id="categories">
+<details class="category"><summary>🎚️ Niveau de réalisme</summary><div class="category-content">
+<label class="effect"><input type="checkbox" data-positive="photorealistic rendering, lifelike visual details"><span><strong>Photoréalisme</strong><small>Aspect proche d'une photographie, avec lumière, matières et détails crédibles.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="hyperrealistic rendering, exceptionally lifelike detail"><span><strong>Hyperréalisme</strong><small>Détails fins et textures très poussés, parfois au-delà d'une photo ordinaire.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="semi-realistic visual style, balanced realistic anatomy and stylized features"><span><strong>Semi-réaliste</strong><small>Mélange anatomie crédible et stylisation artistique encore visible.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="stylized realism, controlled artistic simplification with realistic lighting"><span><strong>Réalisme stylisé</strong><small>Formes légèrement simplifiées avec lumière et matières réalistes.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="cinematic realism, naturalistic details and film-like visual treatment"><span><strong>Réalisme cinématographique</strong><small>Rendu crédible traité comme une image de film.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="naturalistic digital art, believable proportions and subtle artistic rendering"><span><strong>Réalisme doux</strong><small>Rendu naturel sans hyper-détails agressifs ni effet photo excessif.</small></span></label>
+</div></details>
+<details class="category"><summary>🖥️ CGI, 3D et jeux vidéo</summary><div class="category-content">
+<label class="effect"><input type="checkbox" data-positive="high-end CGI character render, polished computer-generated imagery"><span><strong>CGI haut de gamme</strong><small>Image de synthèse soignée, matériaux propres et éclairage maîtrisé.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="AAA video game character render, next-generation game graphics"><span><strong>Rendu jeu vidéo AAA</strong><small>Qualité visuelle de jeu à gros budget : shaders avancés et finition premium.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="Unreal Engine 5 style real-time rendering, global illumination, detailed virtual environment"><span><strong>Esthétique Unreal Engine 5</strong><small>Éclairage global, matériaux détaillés et rendu 3D temps réel contemporain.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="cinematic video game cutscene, high-end real-time character rendering"><span><strong>Cinématique de jeu</strong><small>Scène narrative de jeu vidéo avec cadrage et lumière de cinéma.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="stylized 3D character render, expressive shapes and realistic material shading"><span><strong>3D stylisée</strong><small>Volumes artistiques associés à des matières et ombrages 3D convaincants.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="physically based real-time rendering, accurate reflections and material response"><span><strong>Rendu temps réel PBR</strong><small>Matériaux cohérents avec la lumière, les reflets et l'environnement.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="high-quality 3D character sculpt, refined topology and detailed surface work"><span><strong>Sculpt 3D détaillé</strong><small>Volume de personnage travaillé comme une sculpture numérique.</small></span></label>
+</div></details>
+<details class="category"><summary>🎭 Adaptation réaliste d'anime et de personnages stylisés</summary><div class="category-content">
+<label class="effect"><input type="checkbox" data-positive="faithful realistic reinterpretation of the original anime character, preserve recognizable identity and design"><span><strong>Adaptation réaliste fidèle</strong><small>Transpose le personnage vers un rendu humain crédible sans perdre son identité.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="subtle anime-inspired facial features, gently reduced stylization, believable human facial anatomy"><span><strong>Traits anime atténués</strong><small>Réduit légèrement les exagérations du manga tout en gardant une influence japonaise subtile.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="natural human facial proportions, realistic eye size and facial structure, restrained stylization"><span><strong>Proportions humaines naturelles</strong><small>Rend yeux, nez et bouche plus crédibles sans banaliser le design.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="preserve original character ethnicity and distinctive facial traits, no unnecessary westernization"><span><strong>Préserver les traits d'origine</strong><small>Évite de modifier arbitrairement l'origine ou les caractéristiques distinctives.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="faithful original hairstyle, hair color, costume design, silhouette and signature accessories"><span><strong>Fidélité au design original</strong><small>Préserve coiffure, couleurs, vêtements, silhouette et accessoires emblématiques.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="live-action adaptation aesthetic, believable human interpretation, cinematic practical realism"><span><strong>Adaptation live-action</strong><small>Évoque une adaptation en prises de vues réelles plutôt qu'une illustration anime détaillée.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="realistic skin, natural hair strands and lifelike eyes while retaining subtle anime design cues"><span><strong>Textures humaines, identité stylisée</strong><small>Peau, cheveux et yeux réalistes tout en gardant quelques codes visuels du personnage.</small></span></label>
+</div></details>
+<details class="category"><summary>📸 Photographie et direction artistique</summary><div class="category-content">
+<label class="effect"><input type="checkbox" data-positive="professional editorial photography, refined art direction"><span><strong>Photographie éditoriale</strong><small>Image de magazine avec direction artistique et composition intentionnelles.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="professional fashion photography, sophisticated styling and controlled studio lighting"><span><strong>Photographie de mode</strong><small>Pose, stylisme et éclairage conçus comme une campagne de mode.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="professional beauty portrait photography, detailed natural skin and flattering soft light"><span><strong>Portrait beauté</strong><small>Met l'accent sur le visage, la peau, les yeux et une lumière flatteuse.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="studio portrait photography, controlled key light and clean background separation"><span><strong>Portrait studio</strong><small>Éclairage construit et sujet nettement séparé du fond.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="analog film photography aesthetic, organic grain and gentle highlight rolloff"><span><strong>Photographie argentique</strong><small>Grain organique, hautes lumières douces et caractère de pellicule.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="cinematic still photography, intentional framing and filmic color treatment"><span><strong>Photographie cinématographique</strong><small>Image fixe évoquant un film, sans nécessairement être un rendu 3D.</small></span></label>
+</div></details>
+<details class="category"><summary>🧬 Peau, cheveux et détails organiques</summary><div class="category-content">
+<label class="effect"><input type="checkbox" data-positive="fine natural skin pores, subtle vellus hair and realistic skin microtexture"><span><strong>Micro-détails de peau</strong><small>Pores discrets, duvet et variations naturelles sans exagérer les imperfections.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="individual hair strands, natural hair flow and realistic hair volume"><span><strong>Mèches individuelles</strong><small>Chevelure composée de mèches lisibles avec volume et mouvement naturels.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="realistic eye anatomy, detailed iris fibers and natural corneal reflections"><span><strong>Détails réalistes des yeux</strong><small>Iris structuré, reflets cornéens et regard vivant.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="natural lip texture, subtle skin folds and realistic facial details"><span><strong>Détails du visage</strong><small>Texture naturelle des lèvres et petits reliefs qui donnent de la crédibilité.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="realistic fabric draping, fine textile fibers and physically plausible folds"><span><strong>Tissus et plis physiques</strong><small>Les vêtements suivent le poids, la matière et les mouvements du corps.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="subtle subsurface scattering in skin and ears, natural light transmission"><span><strong>Translucidité de la peau</strong><small>Laisse légèrement passer la lumière dans les zones fines comme les oreilles.</small></span></label>
+</div></details>
+<details class="category"><summary>✨ Finitions et postproduction</summary><div class="category-content">
+<label class="effect"><input type="checkbox" data-positive="filmic tone mapping, smooth highlight rolloff and balanced dynamic range"><span><strong>Filmic tonemapping</strong><small>Contraste inspiré du cinéma avec hautes lumières progressives.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="high dynamic range lighting, preserved shadow and highlight detail"><span><strong>Plage dynamique étendue</strong><small>Préserve les détails dans les zones sombres et lumineuses.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="subtle professional color grading, cohesive cinematic finishing"><span><strong>Étalonnage professionnel</strong><small>Harmonise les couleurs pour une finition cohérente.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="refined local contrast, controlled clarity and crisp material definition"><span><strong>Clarté maîtrisée</strong><small>Renforce la lisibilité des matières sans rendre l'image artificiellement nette.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="subtle optical bloom around bright light sources"><span><strong>Bloom subtil</strong><small>Halo léger autour des sources lumineuses, sans brûler les détails.</small></span></label>
+<label class="effect"><input type="checkbox" data-positive="fine cinematic film grain, restrained analog texture"><span><strong>Grain de finition</strong><small>Ajoute une texture discrète pour éviter un rendu trop lisse.</small></span></label>
+</div></details>
+
 <details class="category" open><summary>🔎 Netteté, résolution et détails</summary><div class="category-content">
 <label class="effect"><input type="checkbox" data-positive="high-resolution, finely detailed image"><span><strong>Haute résolution</strong><small>Rendu détaillé et propre.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="crisp focus, precise fine details"><span><strong>Netteté précise</strong><small>Contours et détails bien définis.</small></span></label>
@@ -140,6 +191,21 @@ footer{padding-top:24px}
 <label class="effect"><input type="checkbox" data-positive="professional concept art finish"><span><strong>Concept art</strong><small>Illustration de conception visuelle.</small></span></label>
 <label class="effect"><input type="checkbox" data-positive="subtle cinematic vignette"><span><strong>Vignettage léger</strong><small>Bords légèrement assombris.</small></span></label>
 </div></details>
+
+<details class="category"><summary>🚫 Défauts à éviter (prompt négatif)</summary><div class="category-content">
+<label class="effect"><input type="checkbox" data-negative="deformed face, asymmetrical facial features, distorted facial anatomy"><span><strong>Visage déformé</strong><small>Évite les traits déplacés, asymétries involontaires et déformations faciales.</small></span></label>
+<label class="effect"><input type="checkbox" data-negative="deformed hands, malformed fingers, extra fingers, missing fingers, fused fingers"><span><strong>Mains et doigts incorrects</strong><small>Évite les doigts en trop, fusionnés, manquants ou les mains mal construites.</small></span></label>
+<label class="effect"><input type="checkbox" data-negative="bad anatomy, unnatural body proportions, malformed limbs, extra limbs"><span><strong>Anatomie incohérente</strong><small>Évite les membres mal formés et les proportions corporelles involontairement incohérentes.</small></span></label>
+<label class="effect"><input type="checkbox" data-negative="plastic skin, waxy skin, overly smooth skin, excessive airbrushing"><span><strong>Peau plastique ou trop lisse</strong><small>Évite l'effet cire, poupée ou peau artificiellement retouchée.</small></span></label>
+<label class="effect"><input type="checkbox" data-negative="blurry details, muddy textures, low detail, smeared features"><span><strong>Textures floues ou brouillonnes</strong><small>Évite les détails fondus, les matières boueuses et les zones imprécises.</small></span></label>
+<label class="effect"><input type="checkbox" data-negative="overexposed highlights, blown-out whites, crushed shadows"><span><strong>Exposition excessive</strong><small>Évite les hautes lumières brûlées et les ombres sans détail.</small></span></label>
+<label class="effect"><input type="checkbox" data-negative="unintended cartoon style, chibi proportions, exaggerated anime eyes"><span><strong>Stylisation cartoon involontaire</strong><small>À utiliser si tu recherches un rendu humain plutôt qu'un aspect cartoon.</small></span></label>
+<label class="effect"><input type="checkbox" data-negative="uncanny valley, lifeless eyes, artificial expression, mannequin-like appearance"><span><strong>Effet mannequin / uncanny valley</strong><small>Évite les regards vides, expressions figées et apparences artificiellement humaines.</small></span></label>
+<label class="effect"><input type="checkbox" data-negative="unwanted westernized facial features, altered ethnic appearance, generic face"><span><strong>Modification injustifiée des traits</strong><small>Évite de banaliser le visage ou de modifier arbitrairement ses caractéristiques d'origine.</small></span></label>
+<label class="effect"><input type="checkbox" data-negative="compression artifacts, jpeg artifacts, banding, aliasing"><span><strong>Artefacts numériques</strong><small>Évite les défauts de compression, bandes de couleur et crénelage.</small></span></label>
+<label class="effect"><input type="checkbox" data-negative="unwanted text, watermark, signature, logo, caption"><span><strong>Texte, logo et watermark</strong><small>Évite les inscriptions ou signatures non demandées dans l'image.</small></span></label>
+<label class="effect"><input type="checkbox" data-negative="overprocessed image, excessive sharpening, harsh clarity, oversaturated colors"><span><strong>Surtraitement</strong><small>Évite les couleurs criardes, la netteté agressive et l'excès de retouches.</small></span></label>
+</div></details>
 </div>
 <div class="field" style="margin-top:18px"><label for="customNegative">Exclusions personnelles (facultatif)</label><input id="customNegative" type="text" placeholder="Ex. : texte, watermark, logo…"><small>Ajoutées au négatif uniquement si tu renseignes ce champ.</small></div>
 <div class="controls"><button class="btn-primary" id="generate" type="button">Générer les prompts</button><button class="btn-secondary" id="reset" type="button">Réinitialiser</button></div>
@@ -163,7 +229,7 @@ footer{padding-top:24px}
 <footer>Drisnel’s Univers · Visual Prompt Builder</footer>
 </main>
 <script>
-const checks=[...document.querySelectorAll('input[type="checkbox"][data-positive]')];
+const checks=[...document.querySelectorAll('input[type="checkbox"][data-positive],input[type="checkbox"][data-negative]')];
 const positiveEl=document.getElementById('positive');
 const negativeEl=document.getElementById('negative');
 const negativeBlock=document.getElementById('negativeBlock');
@@ -177,7 +243,7 @@ function build(){
  const subject=document.getElementById('subject').value.trim();
  const preserve=document.getElementById('preserve').value.trim();
  const customNegative=document.getElementById('customNegative').value.trim();
- const positives=selected.map(c=>c.dataset.positive);
+ const positives=selected.map(c=>c.dataset.positive).filter(Boolean);
  const negatives=[...new Set(selected.map(c=>c.dataset.negative).filter(Boolean))];
  if(subject) positives.unshift(subject);
  if(preserve) positives.push('preserve '+preserve);
