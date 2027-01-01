@@ -222,15 +222,7 @@ footer{padding-top:24px}
 <label class="effect"><input type="checkbox" data-positive="refined local contrast, controlled clarity and crisp material definition"><span><strong>Clarté maîtrisée</strong><small>Renforce la lisibilité des matières sans rendre l'image artificiellement nette.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Clarté maîtrisée" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Clarté maîtrisée</strong><p>Renforce la lisibilité des matières sans rendre l'image artificiellement nette.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="subtle optical bloom around bright light sources" data-localizable="true"><span><strong>Bloom subtil</strong><small>Halo léger autour des sources lumineuses, sans brûler les détails.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Bloom subtil" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Bloom subtil</strong><p>Halo léger autour des sources lumineuses, sans brûler les détails.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="fine cinematic film grain, restrained analog texture"><span><strong>Grain de finition</strong><small>Ajoute une texture discrète pour éviter un rendu trop lisse.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Grain de finition" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Grain de finition</strong><p>Ajoute une texture discrète pour éviter un rendu trop lisse.</p><p class="effect-help-detail"></p></div></label>
-<div class="field" id="premiumDetailControls">
-<label for="premiumTarget">Finition premium — zones à enrichir</label>
-<select id="premiumTarget"><option value="both">Personnage et arrière-plan</option><option value="character">Personnage uniquement</option><option value="background">Arrière-plan uniquement</option></select>
-<label for="premiumDetails">Détails à ajouter ou à renforcer (facultatif)</label>
-<textarea id="premiumDetails" placeholder="Ex. : personnage : détails des vêtements et accessoires ; arrière-plan : architecture, textures du sol, éclairage…"></textarea>
-<label for="premiumAvoid">Éléments à ne pas ajouter (facultatif)</label>
-<input id="premiumAvoid" type="text" placeholder="Ex. : trop de plantes, fleurs, feuillages, objets décoratifs…">
-<small>Ces précisions sont intégrées au prompt uniquement si « Finition premium » est sélectionné. Elles permettent de contrôler le niveau de détail sans imposer des éléments décoratifs non souhaités.</small>
-</div>
+
 </div></details>
 
 <details class="category" open><summary>🔎 Netteté, résolution et détails</summary><div class="category-content">
@@ -241,6 +233,15 @@ footer{padding-top:24px}
 <label class="effect"><input type="checkbox" data-positive="premium production finish, refined character and environment detail, cohesive high-end visual polish" data-localizable="true"><span><strong>Finition premium</strong><small>Recherche une finition de production haut de gamme, soignée et cohérente, sans surtraitement.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Finition premium" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Finition premium</strong><p>Recherche une finition de production haut de gamme, soignée et cohérente, sans surtraitement.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="luxury visual presentation, refined craftsmanship, elegant material highlights and restrained polish"><span><strong>Finition luxe</strong><small>Évoque une présentation luxueuse par la précision des matières, des détails et de la lumière.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Finition luxe" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Finition luxe</strong><p>Évoque une présentation luxueuse par la précision des matières, des détails et de la lumière.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="selective surface detail enhancement, preserve natural texture scale and avoid artificial over-sharpening"><span><strong>Détails de surface maîtrisés</strong><small>Renforce les détails utiles sans ajouter de texture artificielle partout.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Détails de surface maîtrisés" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Détails de surface maîtrisés</strong><p>Renforce les détails utiles sans ajouter de texture artificielle partout.</p><p class="effect-help-detail"></p></div></label>
+<div class="field" id="premiumDetailControls">
+<label for="premiumTarget">Finition premium — zones à enrichir</label>
+<select id="premiumTarget"><option value="both">Personnage et arrière-plan</option><option value="character">Personnage uniquement</option><option value="background">Arrière-plan uniquement</option></select>
+<label for="premiumDetails">Détails à ajouter ou à renforcer (facultatif)</label>
+<textarea id="premiumDetails" placeholder="Ex. : personnage : détails des vêtements et accessoires ; arrière-plan : architecture, textures du sol, éclairage…"></textarea>
+<label for="premiumAvoid">Éléments à ne pas ajouter (facultatif)</label>
+<input id="premiumAvoid" type="text" placeholder="Ex. : trop de plantes, fleurs, feuillages, objets décoratifs…">
+<small>Ces précisions sont intégrées au prompt uniquement si « Finition premium » est sélectionné. Elles permettent de contrôler le niveau de détail sans imposer des éléments décoratifs non souhaités.</small>
+</div>
 </div></details>
 
 <details class="category"><summary>💡 Lumière et ombres</summary><div class="category-content">
