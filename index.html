@@ -33,6 +33,11 @@ h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.08;margin:12px 0}
 .layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:20px;align-items:start}
 .panel{padding:24px;border-radius:20px;position:relative;overflow:hidden}
 .panel h2{margin:0 0 8px;font-size:1.35rem}.panel-intro{font-size:.88rem;margin:0 0 20px}
+.builder-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.builder-heading h2{margin:0}
+.btn-reset-top{flex:0 0 auto;padding:8px 12px!important;border:1px solid rgba(255,125,137,.9)!important;border-radius:10px!important;background:linear-gradient(110deg,#8f1d35,#d52d48)!important;color:#fff!important;font-size:.78rem!important;font-weight:700;box-shadow:0 0 14px rgba(213,45,72,.2)!important}
+.btn-reset-top:hover{background:linear-gradient(110deg,#ad203d,#ef4058)!important;transform:translateY(-1px)}
+@media(max-width:420px){.builder-heading{align-items:flex-start}.btn-reset-top{padding:7px 9px!important;font-size:.72rem!important}}
 .field{display:flex;flex-direction:column;gap:7px;margin:0 0 16px}.field label{font-size:.88rem;font-weight:700;color:#fff0d0}
 input[type=text],textarea,select{width:100%;padding:12px 13px;border-radius:11px;background:rgba(16,13,48,.94);border:1px solid rgba(180,143,232,.48);color:var(--text);font:inherit}
 textarea{min-height:76px;resize:vertical}input:focus,textarea:focus,select:focus{outline:none;border-color:#e2baff;box-shadow:0 0 0 3px rgba(122,79,255,.2)}
@@ -136,7 +141,7 @@ footer{padding-top:24px}
 
 <div class="layout">
 <section class="panel" aria-label="Options du rendu">
-<h2>✦ Construire le rendu</h2>
+<div class="builder-heading"><h2>✦ Construire le rendu</h2><button class="btn-reset-top" id="resetTop" type="button">Réinitialiser</button></div>
 <p class="panel-intro">Décris ton sujet, choisis les effets souhaités. Certains effets peuvent être limités à une zone précise et les associations délicates affichent une alerte.</p>
 <div class="field"><label for="subject">Sujet / scène</label><textarea id="subject" placeholder="Ex. : portrait d'une femme dans une ruelle nocturne, pluie légère…"></textarea></div>
 <div class="field"><label for="preserve">Éléments à préserver (facultatif)</label><input id="preserve" type="text" placeholder="Ex. : traits du visage, tenue, couleurs des yeux…"></div>
@@ -762,6 +767,7 @@ document.getElementById('generate').addEventListener('click',build);
 ['premiumDetails','premiumAvoid'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{if(generated.positive||generated.negative)build();}));
 document.getElementById('premiumTarget').addEventListener('change',()=>{if(generated.positive||generated.negative)build();});
 ['aspectRatio','fileFormat','animationMode','transparentBg'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{if(generated.positive||generated.negative)build();}));
+document.getElementById('resetTop').addEventListener('click',()=>document.getElementById('reset').click());
 document.getElementById('reset').addEventListener('click',()=>{
  checks.forEach(c=>c.checked=false);
  boosted.clear();saveBoosts();syncBoostButtons();
