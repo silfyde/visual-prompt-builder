@@ -193,12 +193,14 @@ footer{padding-top:24px}
 </div>
 <div class="profile-manager field">
 <label>Partager ou transférer une configuration</label>
+<label for="exportFileName">Nom du fichier à exporter</label>
+<input id="exportFileName" type="text" maxlength="100" value="ma-configuration-visuelle" placeholder="Ex. : portrait-fantasy">
 <div class="profile-actions">
 <button type="button" class="btn-secondary" id="exportConfig">Exporter en fichier JSON</button>
 <button type="button" class="btn-secondary" id="importConfig">Importer un fichier JSON</button>
 <input id="importConfigFile" type="file" accept=".json,application/json" hidden>
 </div>
-<small>Le fichier JSON contient les réglages nécessaires pour reconstituer la configuration sur un autre appareil ou la partager. L’import remplace la configuration actuellement affichée.</small>
+<small>Choisis le nom de ton fichier avant l’export. L’extension .json sera ajoutée automatiquement. Le fichier contient les réglages nécessaires pour reconstituer la configuration sur un autre appareil ou la partager. L’import remplace la configuration actuellement affichée.</small>
 </div>
 <div id="categories">
 <details class="category"><summary>🎚️ Niveau de réalisme</summary><div class="category-content">
@@ -720,7 +722,13 @@ refreshSavedProfiles();
 function downloadConfiguration(data,filename){
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-document.getElementById('exportConfig').addEventListener('click',()=>{const data=getConfiguration();downloadConfiguration(data,'visual-prompt-builder-config.json');statusEl.textContent='Configuration exportée.';});
+document.getElementById('exportConfig').addEventListener('click',()=>{
+ const data=getConfiguration();
+ let filename=document.getElementById('exportFileName').value.trim()||'ma-configuration-visuelle';
+ filename=filename.replace(/[\\\\/:*?"<>|]+/g,'-').replace(/\\s+/g,'-').replace(/\\.json$/i,'').replace(/^-+|-+$/g,'')||'ma-configuration-visuelle';
+ downloadConfiguration(data,filename+'.json');
+ statusEl.textContent='Fichier « '+filename+'.json » exporté.';
+});
 document.getElementById('importConfig').addEventListener('click',()=>document.getElementById('importConfigFile').click());
 document.getElementById('importConfigFile').addEventListener('change',async e=>{
  const file=e.target.files?.[0];if(!file)return;
