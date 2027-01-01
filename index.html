@@ -284,7 +284,7 @@ function build(){
  const negatives=[...new Set(selected.map(c=>c.dataset.negative).filter(Boolean))];
  selected.forEach(c=>{
   const zone=c.closest('.effect')?.querySelector('.local-zone-input')?.value.trim();
-  if(zone && c.dataset.positive) positives.push('apply this effect only to '+zone);
+  if(zone && c.dataset.positive){const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim()||'selected effect';positives.push('limit '+name+' to '+zone+' only');}
  });
  if(subject) positives.unshift(subject);
  if(preserve) positives.push('preserve '+preserve);
