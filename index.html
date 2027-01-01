@@ -107,6 +107,13 @@ footer{padding-top:24px}
 .effect-favorite[aria-pressed="true"]{color:#ffe09a!important}
 .effect[hidden]{display:none!important}
 @media(max-width:650px){.builder-tools{grid-template-columns:1fr}.effect{padding-right:66px}.effect-info{right:35px;top:10px}.effect-favorite{right:7px;top:9px}}
+
+/* Prompt structuré et alertes de redondance */
+#redundancyNote{margin-top:8px;padding:9px 11px;border-left:2px solid rgba(198,154,255,.75);background:rgba(95,65,150,.13);color:#e4d4fa;border-radius:0 8px 8px 0}
+#redundancyNote[hidden]{display:none}
+.output-text.prompt-structured{font-size:.82rem;line-height:1.62}
+.prompt-section-title{color:#ffe7b0;font-weight:700;letter-spacing:.045em}
+
 </style>
 </head>
 <body>
@@ -212,6 +219,9 @@ footer{padding-top:24px}
 <label class="effect"><input type="checkbox" data-positive="crisp focus, precise fine details"><span><strong>Netteté précise</strong><small>Contours et détails bien définis.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Netteté précise" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Netteté précise</strong><p>Contours et détails bien définis.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="natural micro-texture, realistic surface detail"><span><strong>Micro-textures</strong><small>Petits détails de surface visibles.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Micro-textures" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Micro-textures</strong><p>Petits détails de surface visibles.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="clean anti-aliased edges" data-negative="jagged edges, aliasing artifacts"><span><strong>Contours anticrénelés</strong><small>Bords plus réguliers, sans crénelage.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Contours anticrénelés" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Contours anticrénelés</strong><p>Bords plus réguliers, sans crénelage.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="premium production finish, refined material definition, cohesive high-end visual polish"><span><strong>Finition premium</strong><small>Recherche une finition de production haut de gamme, soignée et cohérente, sans surtraitement.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Finition premium" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Finition premium</strong><p>Recherche une finition de production haut de gamme, soignée et cohérente, sans surtraitement.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="luxury visual presentation, refined craftsmanship, elegant material highlights and restrained polish"><span><strong>Finition luxe</strong><small>Évoque une présentation luxueuse par la précision des matières, des détails et de la lumière.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Finition luxe" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Finition luxe</strong><p>Évoque une présentation luxueuse par la précision des matières, des détails et de la lumière.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="selective surface detail enhancement, preserve natural texture scale and avoid artificial over-sharpening"><span><strong>Détails de surface maîtrisés</strong><small>Renforce les détails utiles sans ajouter de texture artificielle partout.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Détails de surface maîtrisés" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Détails de surface maîtrisés</strong><p>Renforce les détails utiles sans ajouter de texture artificielle partout.</p><p class="effect-help-detail"></p></div></label>
 </div></details>
 
 <details class="category"><summary>💡 Lumière et ombres</summary><div class="category-content">
@@ -229,6 +239,10 @@ footer{padding-top:24px}
 <label class="effect"><input type="checkbox" data-positive="muted colors, restrained saturation" data-conflict="palette:muted" data-localizable="true"><span><strong>Couleurs désaturées</strong><small>Palette douce et retenue.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Couleurs désaturées" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Couleurs désaturées</strong><p>Palette douce et retenue.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="rich vibrant colors, controlled saturation" data-negative="oversaturated colors, color clipping" data-conflict="palette:vibrant" data-localizable="true"><span><strong>Couleurs vibrantes</strong><small>Couleurs intenses mais maîtrisées.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Couleurs vibrantes" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Couleurs vibrantes</strong><p>Couleurs intenses mais maîtrisées.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="deep blacks, preserved highlight detail"><span><strong>Noirs profonds</strong><small>Ombres denses sans perdre les détails.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Noirs profonds" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Noirs profonds</strong><p>Ombres denses sans perdre les détails.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="rich but controlled color saturation, nuanced color separation, no clipping" data-conflict="color:saturation-high"><span><strong>Saturation maîtrisée</strong><small>Augmente la richesse des couleurs sans écrêter les tons ni rendre l'image criarde.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Saturation maîtrisée" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Saturation maîtrisée</strong><p>Augmente la richesse des couleurs sans écrêter les tons ni rendre l'image criarde.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="rich color density, deep nuanced hues, balanced chroma"><span><strong>Couleurs riches</strong><small>Renforce la profondeur et la densité chromatique tout en conservant des teintes distinctes.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Couleurs riches" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Couleurs riches</strong><p>Renforce la profondeur et la densité chromatique tout en conservant des teintes distinctes.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="soft pastel color palette, gentle low-saturation hues" data-conflict="color:pastel"><span><strong>Palette pastel</strong><small>Privilégie des couleurs claires, douces et peu saturées.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Palette pastel" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Palette pastel</strong><p>Privilégie des couleurs claires, douces et peu saturées.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="iridescent color shifts, angle-dependent spectral hues, controlled pearlescent chroma"><span><strong>Couleurs métalliques irisées</strong><small>Produit des variations de teinte subtiles selon l'angle et la lumière.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Couleurs métalliques irisées" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Couleurs métalliques irisées</strong><p>Produit des variations de teinte subtiles selon l'angle et la lumière.</p><p class="effect-help-detail"></p></div></label>
 </div></details>
 
 <details class="category"><summary>📷 Objectifs et effets optiques</summary><div class="category-content">
@@ -239,6 +253,11 @@ footer{padding-top:24px}
 <label class="effect"><input type="checkbox" data-positive="subtle anamorphic lens flare"><span><strong>Lens flare anamorphique</strong><small>Reflets optiques horizontaux.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Lens flare anamorphique" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Lens flare anamorphique</strong><p>Reflets optiques horizontaux.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="natural perspective, realistic lens rendering" data-negative="fisheye distortion, warped proportions"><span><strong>Perspective naturelle</strong><small>Proportions visuelles cohérentes.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Perspective naturelle" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Perspective naturelle</strong><p>Proportions visuelles cohérentes.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="deep depth of field, foreground subject and background all in sharp focus, edge-to-edge clarity" data-negative="background blur, shallow depth of field, bokeh, soft focus" data-conflict="focus:deep" data-localizable="true"><span><strong>Arrière-plan entièrement net</strong><small>Garde le sujet et le décor nets, sans flou de profondeur de champ.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Arrière-plan entièrement net" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Arrière-plan entièrement net</strong><p>Garde le sujet et le décor nets, sans flou de profondeur de champ.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="physically plausible light refraction through transparent surfaces, accurate optical distortion"><span><strong>Réfraction optique</strong><small>Dévie la lumière à travers le verre, le cristal ou un matériau transparent.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Réfraction optique" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Réfraction optique</strong><p>Dévie la lumière à travers le verre, le cristal ou un matériau transparent.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="subtle chromatic dispersion, wavelength separation through glass or crystal"><span><strong>Dispersion chromatique</strong><small>Sépare légèrement les longueurs d'onde, comme un prisme ou un cristal.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Dispersion chromatique" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Dispersion chromatique</strong><p>Sépare légèrement les longueurs d'onde, comme un prisme ou un cristal.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="physically plausible caustic light patterns projected through reflective or refractive surfaces"><span><strong>Caustiques lumineuses</strong><small>Projette des motifs lumineux concentrés par réflexion ou réfraction.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Caustiques lumineuses" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Caustiques lumineuses</strong><p>Projette des motifs lumineux concentrés par réflexion ou réfraction.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="accurate specular highlights and directional reflections, material-dependent gloss response"><span><strong>Réflexions spéculaires</strong><small>Produit des reflets nets et orientés selon la forme et la source lumineuse.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Réflexions spéculaires" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Réflexions spéculaires</strong><p>Produit des reflets nets et orientés selon la forme et la source lumineuse.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="subtle lens chromatic aberration near frame edges, restrained optical color fringing"><span><strong>Aberration chromatique subtile</strong><small>Ajoute un léger décalage coloré optique aux contours, sans dégrader le sujet.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Aberration chromatique subtile" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Aberration chromatique subtile</strong><p>Ajoute un léger décalage coloré optique aux contours, sans dégrader le sujet.</p><p class="effect-help-detail"></p></div></label>
 </div></details>
 
 <details class="category"><summary>🧱 Matériaux et rendu 3D</summary><div class="category-content">
@@ -247,6 +266,12 @@ footer{padding-top:24px}
 <label class="effect"><input type="checkbox" data-positive="realistic fabric weave and textile folds" data-localizable="true"><span><strong>Textures de tissu</strong><small>Fibres, trame et plis visibles.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Textures de tissu" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Textures de tissu</strong><p>Fibres, trame et plis visibles.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="polished metallic material, realistic reflections" data-localizable="true"><span><strong>Métal réaliste</strong><small>Reflets et surfaces métalliques.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Métal réaliste" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Métal réaliste</strong><p>Reflets et surfaces métalliques.</p><p class="effect-help-detail"></p></div></label>
 <label class="effect"><input type="checkbox" data-positive="high-quality 3D render, refined material shading" data-localizable="true"><span><strong>Rendu 3D soigné</strong><small>Ombrage et matières travaillés.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Rendu 3D soigné" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Rendu 3D soigné</strong><p>Ombrage et matières travaillés.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="physically plausible light transmission through translucent materials"><span><strong>Transmission de la lumière</strong><small>Décrit la lumière qui traverse partiellement un matériau translucide.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Transmission de la lumière" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Transmission de la lumière</strong><p>Décrit la lumière qui traverse partiellement un matériau translucide.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="material-accurate refractive index and physically plausible optical bending"><span><strong>Indice de réfraction réaliste</strong><small>Renforce la cohérence optique du verre, de l'eau ou des pierres transparentes.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Indice de réfraction réaliste" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Indice de réfraction réaliste</strong><p>Renforce la cohérence optique du verre, de l'eau ou des pierres transparentes.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="angle-dependent iridescent surface reflections, subtle interference colors"><span><strong>Iridescence de surface</strong><small>Crée des reflets changeants selon l'angle, comme sur une nacre ou une pellicule irisée.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Iridescence de surface" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Iridescence de surface</strong><p>Crée des reflets changeants selon l'angle, comme sur une nacre ou une pellicule irisée.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="pearlescent surface finish, soft layered luster and delicate pearl-like highlights"><span><strong>Finition nacrée</strong><small>Donne une profondeur douce et un éclat perlé à la surface.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Finition nacrée" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Finition nacrée</strong><p>Donne une profondeur douce et un éclat perlé à la surface.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="polished mirror-finish chrome, crisp environment reflections"><span><strong>Chrome poli</strong><small>Produit une surface métallique miroir avec des reflets d'environnement précis.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Chrome poli" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Chrome poli</strong><p>Produit une surface métallique miroir avec des reflets d'environnement précis.</p><p class="effect-help-detail"></p></div></label>
+<label class="effect"><input type="checkbox" data-positive="fine physically plausible micro-scratches, subtle surface wear and material-specific imperfections"><span><strong>Micro-rayures et imperfections</strong><small>Ajoute de petites marques cohérentes avec l'usage et la matière.</small></span><button type="button" class="effect-info" aria-label="Plus d’informations sur Micro-rayures et imperfections" aria-expanded="false">i</button><div class="effect-help" hidden><button type="button" class="effect-help-close" aria-label="Fermer">×</button><strong>Micro-rayures et imperfections</strong><p>Ajoute de petites marques cohérentes avec l'usage et la matière.</p><p class="effect-help-detail"></p></div></label>
 </div></details>
 
 <details class="category"><summary>🌫️ Atmosphère et profondeur</summary><div class="category-content">
@@ -318,6 +343,7 @@ footer{padding-top:24px}
 </div>
 <p class="note" id="negativeNote">Aucun prompt négatif n'est nécessaire pour le moment.</p>
 <p class="note" id="promptLength" aria-live="polite">Longueur du prompt : 0 caractère.</p>
+<p class="note" id="redundancyNote" aria-live="polite" hidden></p>
 <p class="status" id="status" aria-live="polite"></p>
 </section>
 </div>
@@ -576,7 +602,42 @@ function build(){
  const subject=document.getElementById('subject').value.trim();
  const preserve=document.getElementById('preserve').value.trim();
  const customNegative=document.getElementById('customNegative').value.trim();
- const positives=selected.map(c=>c.dataset.positive).filter(Boolean);
+ const sectionOrder=[
+  ['DIRECTION ARTISTIQUE',[0,1,2,3,12]],
+  ['MATIÈRES & SURFACES',[4,9]],
+  ['LUMIÈRE & ATMOSPHÈRE',[6,10]],
+  ['COULEURS & ÉTALONNAGE',[7]],
+  ['OPTIQUE & COMPOSITION',[8,11]],
+  ['FINITION & QUALITÉ',[5]]
+ ];
+ const sectionForCategory=new Map(sectionOrder.flatMap(([label,indices])=>indices.map(i=>[i,label])));
+ const grouped=new Map(sectionOrder.map(([label])=>[label,[]]));
+ const seenFragments=new Set();
+ const redundantPairs=[
+  ['Couleurs désaturées','Couleurs vibrantes','Ces choix tirent la saturation dans des directions opposées.'],
+  ['Couleurs désaturées','Saturation maîtrisée','La désaturation et le renforcement de saturation sont difficiles à concilier.'],
+  ['Couleurs vibrantes','Palette pastel','La palette pastel est généralement douce et peu saturée.'],
+  ['Haute résolution','Détails de surface maîtrisés','Les deux renforcent la finesse perçue ; l'association est souvent redondante.'],
+  ['Netteté précise','Clarté maîtrisée','Les deux augmentent la lisibilité des détails ; dose-les ensemble.'],
+  ['PBR','Rendu temps réel PBR','Le rendu PBR est déjà inclus dans le rendu temps réel PBR.'],
+  ['Métal réaliste','Chrome poli','Le chrome est un métal très réfléchissant : le second précise le premier.'],
+  ['Iridescence de surface','Couleurs métalliques irisées','Ces deux effets décrivent des variations de couleur irisée proches.'],
+  ['Finition premium','Finition luxe','Les deux visent une finition haut de gamme ; choisis le degré de stylisation voulu.']
+ ];
+ const selectedNames=selected.map(c=>c.closest('.effect')?.querySelector('strong')?.textContent.trim()).filter(Boolean);
+ const redundancyMessages=redundantPairs.filter(([a,b])=>selectedNames.includes(a)&&selectedNames.includes(b)).map(x=>x[2]);
+ const positives=[];
+ selected.forEach(c=>{
+  if(!c.dataset.positive)return;
+  const category=[...document.querySelectorAll('details.category')].indexOf(c.closest('details.category'));
+  const section=sectionForCategory.get(category)||'FINITION & QUALITÉ';
+  const fragment=c.dataset.positive.trim();
+  const normalized=fragment.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  if(!seenFragments.has(normalized)){grouped.get(section).push(fragment);seenFragments.add(normalized);}
+ });
+ const zoneInstructions=[];
+ selected.forEach(c=>{const zone=c.closest('.effect')?.querySelector('.local-zone-input')?.value.trim();if(zone&&c.dataset.positive){const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim()||'selected effect';zoneInstructions.push('Apply '+name+' to '+zone+' only');}});
+
  const ratio=ratioEl.value,fileFormat=document.getElementById('fileFormat').value;
  const animation=document.getElementById('animationMode').value,transparent=document.getElementById('transparentBg').checked;
  const styleReference=document.getElementById('styleReference').value.trim();
@@ -585,18 +646,27 @@ function build(){
   statusEl.textContent='Renseigne une largeur et une hauteur valides (1 à 20 000 px) pour le format personnalisé.';
   document.getElementById('pixelDimensions').hidden=false;return;
  }
- if(ratio&&ratio!=='custom')positives.push('aspect ratio '+ratio);
- if(transparent)positives.push('transparent background where supported');
- if(animation==='animated')positives.push('animated output, consistent character and scene across frames');
- if(styleReference)positives.push('art direction inspired by '+styleReference+', capture its broad visual characteristics');
+ if(ratio&&ratio!=='custom')grouped.get('OPTIQUE & COMPOSITION').push('aspect ratio '+ratio);
+ if(transparent)grouped.get('MATIÈRES & SURFACES').push('transparent background where supported');
+ if(animation==='animated')grouped.get('FINITION & QUALITÉ').push('animated output, consistent character and scene across frames');
+ if(styleReference)grouped.get('DIRECTION ARTISTIQUE').push('art direction inspired by '+styleReference+', capture its broad visual characteristics');
+ if(zoneInstructions.length)grouped.get('COMPOSITION & CIBLAGE')?.push(...zoneInstructions);
  const negatives=[...new Set(selected.map(c=>c.dataset.negative).filter(Boolean))];
- selected.forEach(c=>{const zone=c.closest('.effect')?.querySelector('.local-zone-input')?.value.trim();if(zone&&c.dataset.positive){const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim()||'selected effect';positives.push('limit '+name+' to '+zone+' only');}});
- if(subject)positives.unshift(subject);if(preserve)positives.push('preserve '+preserve);if(customNegative)negatives.push(customNegative);
+ if(customNegative)negatives.push(customNegative);
  const technical=[];if(ratio==='custom')technical.push('Dimensions souhaitées : '+width+' × '+height+' px');
  if(fileFormat)technical.push('Format de fichier souhaité : '+fileFormat);
  technical.push(animation==='animated'?'Sortie animée / séquence animée':'Image fixe');if(transparent)technical.push('Fond transparent souhaité');
- generated={positive:positives.join(', '),negative:[...new Set(negatives)].join(', '),technical:technical.join(' · ')};
+ const promptParts=[];
+ if(subject)promptParts.push(subject);
+ if(preserve)promptParts.push('Preserve: '+preserve);
+ sectionOrder.forEach(([label])=>{const fragments=grouped.get(label);if(fragments.length)promptParts.push(label+'\\n'+[...new Set(fragments)].join(', '));});
+ if(zoneInstructions.length)promptParts.push('ZONAGE\\n'+zoneInstructions.join('; '));
+ generated={positive:promptParts.join('\\n\\n'),negative:[...new Set(negatives)].join(', '),technical:technical.join(' · ')};
+ const redundancyEl=document.getElementById('redundancyNote');
+ redundancyEl.hidden=!redundancyMessages.length;
+ redundancyEl.textContent=redundancyMessages.length?'À vérifier : '+redundancyMessages.join(' '):'';
  positiveEl.textContent=generated.positive||'Ajoute une description ou sélectionne au moins un effet.';
+ positiveEl.classList.add('prompt-structured');
  positiveEl.classList.toggle('empty',!generated.positive);negativeBlock.hidden=!generated.negative;negativeEl.textContent=generated.negative;negativeNote.hidden=!!generated.negative;
  document.getElementById('technicalBlock').hidden=!generated.technical;document.getElementById('technical').textContent=generated.technical;
  document.getElementById('promptLength').textContent='Longueur du prompt positif : '+generated.positive.length+' caractères'+(generated.positive.length>4000?' — très long, pense à retirer les répétitions.':generated.positive.length>2000?' — prompt assez long.':' — longueur raisonnable.');
@@ -630,6 +700,8 @@ document.getElementById('reset').addEventListener('click',()=>{
  document.getElementById('technicalBlock').hidden=true;
  document.getElementById('technical').textContent='';
  document.getElementById('promptLength').textContent='Longueur du prompt positif : 0 caractère.';
+ document.getElementById('redundancyNote').hidden=true;
+ document.getElementById('redundancyNote').textContent='';
  negativeNote.hidden=false;
  negativeNote.textContent='Aucun prompt négatif n\'est nécessaire pour le moment.';
  countEl.textContent='0 effet sélectionné';
