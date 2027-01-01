@@ -1396,7 +1396,7 @@ function build(){
  document.getElementById('promptLength').textContent='Longueur du prompt positif : '+generated.positive.length+' caractères'+(generated.positive.length>4000?' — très long, pense à retirer les répétitions.':generated.positive.length>2000?' — prompt assez long.':' — longueur raisonnable.');
  countEl.textContent=selected.length+' effet'+(selected.length>1?'s':'')+' sélectionné'+(selected.length>1?'s':'');statusEl.textContent='';
 }
-['subject','preserve','customNegative','styleReference','pixelWidth','pixelHeight'].forEach(id=>document.getElementById(id).addEventListener('input',build));
+['subject','preserve','customNegative','styleReference','pixelWidth','pixelHeight'].forEach(id=>{const el=document.getElementById(id);const refresh=()=>{build();saveDraft();};el.addEventListener('input',refresh);el.addEventListener('change',refresh);});
  document.getElementById('includeBaseNegatives').addEventListener('change',()=>{build();saveDraft();});
 ['premiumDetails','premiumAvoid'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{if(generated.positive||generated.negative)build();}));
 document.getElementById('premiumTarget').addEventListener('change',build);
