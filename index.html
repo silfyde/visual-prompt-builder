@@ -1396,11 +1396,25 @@ function build(){
  document.getElementById('promptLength').textContent='Longueur du prompt positif : '+generated.positive.length+' caractères'+(generated.positive.length>4000?' — très long, pense à retirer les répétitions.':generated.positive.length>2000?' — prompt assez long.':' — longueur raisonnable.');
  countEl.textContent=selected.length+' effet'+(selected.length>1?'s':'')+' sélectionné'+(selected.length>1?'s':'');statusEl.textContent='';
 }
-['subject','preserve','customNegative','styleReference','pixelWidth','pixelHeight'].forEach(id=>{const el=document.getElementById(id);const refresh=()=>{build();saveDraft();};el.addEventListener('input',refresh);el.addEventListener('change',refresh);});
- document.getElementById('includeBaseNegatives').addEventListener('change',()=>{build();saveDraft();});
-['premiumDetails','premiumAvoid'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{if(generated.positive||generated.negative)build();}));
-document.getElementById('premiumTarget').addEventListener('change',build);
-['aspectRatio','fileFormat','animationMode','transparentBg'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{if(generated.positive||generated.negative)build();}));
+// Toute modification d'un champ qui influence le prompt reconstruit immédiatement l'aperçu.
+const liveTextFields=['subject','preserve','customNegative','styleReference','pixelWidth','pixelHeight','premiumDetails','premiumAvoid'];
+liveTextFields.forEach(id=>{
+ const el=document.getElementById(id);
+ const refresh=()=>{build();saveDraft();};
+ el.addEventListener('input',refresh);
+ el.addEventListener('change',refresh);
+});
+const liveChoiceFields=['includeBaseNegatives','premiumTarget','aspectRatio','fileFormat','animationMode','transparentBg'];
+liveChoiceFields.forEach(id=>{
+ const el=document.getElementById(id);
+ el.addEventListener('change',()=>{build();saveDraft();});
+});
+document.addEventListener('input',e=>{
+ if(e.target.matches('.local-zone-input,.preserve-hues-input')){build();saveDraft();}
+});
+document.addEventListener('change',e=>{
+ if(e.target.matches('.local-zone-input,.preserve-hues-input')){build();saveDraft();}
+});
 document.getElementById('resetTop').addEventListener('click',()=>document.getElementById('reset').click());
 document.getElementById('reset').addEventListener('click',()=>{
  checks.forEach(c=>c.checked=false);
@@ -1447,7 +1461,7 @@ document.querySelectorAll('#subject,#preserve,#customNegative,#styleReference,#a
  el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input',saveDraft);
 });
 checks.forEach(c=>c.addEventListener('change',()=>{const name=c.closest('.effect')?.querySelector('strong')?.textContent.trim();if(!c.checked&&name){boosted.delete(name);boostedPlus.delete(name);saveBoosts();saveBoostsPlus();}syncEffectModes();saveDraft();build();}));
-document.addEventListener('input',e=>{if(e.target.matches('.local-zone-input'))build();});
+
 saveDraft();
 syncEffectModes();
 if(restoredDraft){updateCompatibility();updateFormatCompatibility();}
