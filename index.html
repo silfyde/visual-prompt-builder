@@ -222,6 +222,7 @@ details.category[hidden]{display:none!important}
 <div class="profile-actions">
 <select id="savedProfiles" aria-label="Profils enregistrés"><option value="">Choisir un profil enregistré…</option></select>
 <button type="button" class="btn-secondary" id="loadProfile" disabled>Charger</button>
+<button type="button" class="btn-secondary" id="updateProfile" disabled>Mettre à jour</button>
 <button type="button" class="btn-secondary" id="deleteProfile" disabled>Supprimer</button>
 </div>
 <small>Les profils sont conservés dans ce navigateur et mémorisent tes réglages, effets, renforcements et zones.</small>
@@ -792,17 +793,18 @@ function refreshSavedProfiles(){
  select.innerHTML='<option value="">Choisir un profil enregistré…</option>';
  Object.keys(savedProfiles).sort((a,b)=>a.localeCompare(b,'fr')).forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;select.appendChild(o);});
  select.value=Object.prototype.hasOwnProperty.call(savedProfiles,current)?current:'';
- document.getElementById('loadProfile').disabled=!select.value;document.getElementById('deleteProfile').disabled=!select.value;
+ document.getElementById('loadProfile').disabled=!select.value;document.getElementById('updateProfile').disabled=!select.value;document.getElementById('deleteProfile').disabled=!select.value;
 }
 function persistProfiles(){try{localStorage.setItem(profilesKey,JSON.stringify(savedProfiles));return true}catch{statusEl.textContent='Impossible d’enregistrer les profils dans ce navigateur.';return false;}}
 const savedProfileSelect=document.getElementById('savedProfiles');
-savedProfileSelect.addEventListener('change',()=>{document.getElementById('loadProfile').disabled=!savedProfileSelect.value;document.getElementById('deleteProfile').disabled=!savedProfileSelect.value;});
+savedProfileSelect.addEventListener('change',()=>{document.getElementById('loadProfile').disabled=!savedProfileSelect.value;document.getElementById('updateProfile').disabled=!savedProfileSelect.value;document.getElementById('deleteProfile').disabled=!savedProfileSelect.value;});
 document.getElementById('saveProfile').addEventListener('click',()=>{
  const name=document.getElementById('savedProfileName').value.trim();if(!name){statusEl.textContent='Donne un nom à ce profil avant de l’enregistrer.';return;}
  if(Object.keys(savedProfiles).length>=50&&!savedProfiles[name]){statusEl.textContent='Limite de 50 profils atteinte.';return;}
  savedProfiles[name]=getConfiguration();if(persistProfiles()){refreshSavedProfiles();savedProfileSelect.value=name;document.getElementById('loadProfile').disabled=false;document.getElementById('deleteProfile').disabled=false;statusEl.textContent='Profil « '+name+' » enregistré sur cet appareil.';}
 });
 document.getElementById('loadProfile').addEventListener('click',()=>{const name=savedProfileSelect.value;if(!name||!savedProfiles[name])return;try{applyConfiguration(savedProfiles[name]);statusEl.textContent='Profil « '+name+' » chargé.';}catch(e){statusEl.textContent=e.message;}});
+document.getElementById('updateProfile').addEventListener('click',()=>{const name=savedProfileSelect.value;if(!name||!savedProfiles[name])return;savedProfiles[name]=getConfiguration();if(persistProfiles()){statusEl.textContent='Profil « '+name+' » mis à jour avec la configuration actuelle.';}});
 document.getElementById('deleteProfile').addEventListener('click',()=>{const name=savedProfileSelect.value;if(!name)return;delete savedProfiles[name];if(persistProfiles()){refreshSavedProfiles();statusEl.textContent='Profil supprimé.';}});
 refreshSavedProfiles();
 function downloadConfiguration(data,filename){
