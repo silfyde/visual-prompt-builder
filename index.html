@@ -529,7 +529,7 @@ function applyEffectFilter(){
  checks.forEach(c=>{const card=c.closest('.effect'),name=card?.querySelector('strong')?.textContent.trim();if(card)card.hidden=mode==='favorites'&&!favorites.has(name);});
 }
 document.getElementById('effectFilter').addEventListener('change',applyEffectFilter);
-document.getElementById('clearEffects').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');updateCompatibility();if(generated.positive||generated.negative)build();else{countEl.textContent='0 effet sélectionné';}});
+document.getElementById('clearEffects').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);document.querySelectorAll('.local-zone-input').forEach(i=>i.value='');updateCompatibility();saveDraft();if(generated.positive||generated.negative)build();else{countEl.textContent='0 effet sélectionné';}});
 const profiles={
  photo:['Photoréalisme','Photographie éditoriale','Lumière diffuse','Perspective naturelle'],
  cinema:['Réalisme cinématographique','Photographie cinématographique','Éclairage cinématographique','Color grading cinéma','Plans distincts'],
