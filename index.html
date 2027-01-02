@@ -1153,24 +1153,30 @@ function build(){
  const grouped=new Map(sectionOrder.map(([label])=>[label,[]]));
  const seenFragments=new Set();
  const redundantPairs=[
-  ['Photoréalisme','Hyperréalisme','Photoréalisme vise une crédibilité photographique ; Hyperréalisme pousse la précision et la densité de détails.'],
-  ['Semi-réaliste','Réalisme stylisé','Le semi-réaliste conserve davantage de codes illustrés ; le réalisme stylisé simplifie volontairement les formes tout en gardant des indices réalistes.'],
-  ['Photographie cinématographique','Réalisme cinématographique','Le premier définit une approche photographique ; le second le traitement visuel cinématographique.'],
+  ['Photoréalisme','Hyperréalisme','Photoréalisme vise une crédibilité photographique ; Hyperréalisme pousse la précision et la densité de détails. Les deux peuvent se cumuler, mais leur différence doit rester intentionnelle.'],
+  ['Semi-réaliste','Réalisme stylisé','Le semi-réaliste conserve davantage de codes illustrés ; le réalisme stylisé simplifie et interprète plus volontairement les formes.'],
+  ['Photographie cinématographique','Réalisme cinématographique','Le premier définit une approche de prise de vue ; le second le traitement visuel cinématographique. Ils sont complémentaires, mais peuvent se répéter.'],
+  ['Micro-drama IA','Photoréalisme','Micro-drama IA intègre déjà une base photoréaliste ; Photoréalisme peut renforcer cette direction, mais ajoute peu de chose si le style Micro-drama doit dominer seul.'],
+  ['Micro-drama IA','Illustration anime','Le Micro-drama IA vise des acteurs humains en rendu photographique, tandis que l’illustration anime conserve un langage graphique dessiné. Ces directions sont incompatibles si elles portent sur le même sujet.'],
+  ['Micro-drama IA','Cel-shading','Le Micro-drama IA recherche une photographie humaine raffinée ; le cel-shading impose des contours et des ombres en aplats.'],
   ['Peau lisse sans imperfections','Micro-détails de peau','Ces traitements cutanés sont opposés : peau uniforme contre pores et micro-relief visibles.'],
-  ['Peau lisse sans imperfections','Peau plastique ou trop lisse','Le négatif de ce défaut peut contrer la peau uniforme recherchée.'],
+  ['Peau lisse sans imperfections','Peau plastique ou trop lisse','L’effet de peau lisse est volontaire, mais le défaut sélectionné demande d’éviter précisément cette apparence. Il faut distinguer lissage naturel et rendu plastique.'],
   ['Réalisme des cheveux','Mèches individuelles','Complémentaires : réalisme global de la chevelure contre séparation et lisibilité des mèches.'],
   ['CGI haut de gamme','Rendu jeu vidéo AAA','Le premier décrit la qualité de synthèse ; le second ajoute un langage de production jeu vidéo.'],
   ['Couleurs désaturées','Couleurs vibrantes','Ces choix tirent la saturation dans des directions opposées.'],
-  ['Couleurs désaturées','Saturation maîtrisée','La désaturation globale et une saturation contrôlée peuvent se contredire.'],
+  ['Couleurs désaturées','Saturation maîtrisée','La désaturation globale et une saturation contrôlée peuvent se contredire selon l’intensité souhaitée.'],
   ['Couleurs vibrantes','Palette pastel','Une palette pastel privilégie généralement des teintes douces, parfois peu saturées.'],
-  ['Netteté précise','Clarté maîtrisée','La netteté agit sur la précision des contours ; la clarté sur le contraste local.'],
+  ['Portrait beauté','Portrait studio','Le portrait beauté privilégie le visage et le teint ; le portrait studio décrit le dispositif lumineux et le fond. Ils sont complémentaires, pas doublons.'],
+  ['Photographie éditoriale','Photographie de mode','La photographie de mode peut être éditoriale, mais l’éditorial couvre aussi d’autres sujets et récits. Vérifie que tu veux les deux intentions.'],
   ['Métal réaliste','Chrome poli','Le chrome est un type particulier de métal, très réfléchissant ; le second spécialise le premier.'],
-  ['Color grading cinéma','Étalonnage professionnel','Le premier précise une intention cinéma ; le second une cohérence technique globale.'],
-  ['Finition premium','Finition luxe','Les deux visent une finition haut de gamme, mais le luxe ajoute une intention esthétique.'],
   ['Faible profondeur de champ','Arrière-plan entièrement net','Ces choix de profondeur de champ sont généralement incompatibles.'],
-  ['Brume volumétrique','Haze','Les deux peuvent produire un voile atmosphérique ; la brume volumétrique conserve une structure spatiale.'],
+  ['Brume volumétrique','Haze','Les deux peuvent produire un voile atmosphérique ; la brume volumétrique conserve une structure spatiale et une interaction avec la lumière.'],
   ['Réfraction optique','Indice de réfraction réaliste','Le premier demande le phénomène ; le second encadre sa plausibilité physique.'],
-  ['Dispersion chromatique','Aberration chromatique subtile','Phénomènes proches dans leur manifestation colorée, mais pas identiques.']
+  ['Dispersion chromatique','Aberration chromatique subtile','La dispersion est une séparation spectrale dans un matériau ; l’aberration chromatique est un défaut de lentille, souvent visible aux contours.'],
+  ['PBR','Rendu temps réel','PBR décrit la réponse physique des matériaux ; le rendu temps réel décrit le contexte de calcul. Ils sont complémentaires.'],
+  ['Transmission de la lumière','Indice de réfraction réaliste','La transmission concerne le passage de la lumière ; l’indice de réfraction décrit la déviation dans le matériau.'],
+  ['Iridescence de surface','Finition nacrée','L’iridescence varie avec l’angle par interférence ; la finition nacrée donne un lustre laiteux plus doux.'],
+  ['Tissus et plis physiques','Textures de tissu','Le premier décrit le tombé et les plis ; le second la structure de la matière textile.']
  ];
  const selectedNames=selected.map(c=>c.closest('.effect')?.querySelector('strong')?.textContent.trim()).filter(Boolean);
  const redundancyMessages=redundantPairs.filter(([a,b])=>selectedNames.includes(a)&&selectedNames.includes(b)).map(x=>x[2]);
