@@ -1194,7 +1194,11 @@ function build(){
   ['PBR','Rendu temps réel','PBR décrit la réponse physique des matériaux ; le rendu temps réel décrit le contexte de calcul. Ils sont complémentaires.'],
   ['Transmission de la lumière','Indice de réfraction réaliste','La transmission concerne le passage de la lumière ; l’indice de réfraction décrit la déviation dans le matériau.'],
   ['Iridescence de surface','Finition nacrée','L’iridescence varie avec l’angle par interférence ; la finition nacrée donne un lustre laiteux plus doux.'],
-  ['Tissus et plis physiques','Textures de tissu','Le premier décrit le tombé et les plis ; le second la structure de la matière textile.']
+  ['Tissus et plis physiques','Textures de tissu','Le premier décrit le tombé et les plis ; le second la structure de la matière textile.'],
+  ['Haute résolution','Détails de surface maîtrisés','La résolution concerne la finesse générale de l’image ; les détails de surface renforcent sélectivement certaines matières.'],
+  ['Netteté précise','Clarté maîtrisée','La netteté agit sur la mise au point et les contours ; la clarté renforce le contraste local.'],
+  ['Micro-textures','Micro-détails de peau','Les micro-textures s’appliquent aux matières en général ; les micro-détails de peau concernent uniquement la surface cutanée.'],
+  ['Finition premium','Finition luxe','La finition premium vise une qualité de production soignée ; la finition luxe ajoute une intention de prestige et de raffinement.']
  ];
  const selectedNames=selected.map(c=>c.closest('.effect')?.querySelector('strong')?.textContent.trim()).filter(Boolean);
  const redundancyMessages=redundantPairs.filter(([a,b])=>selectedNames.includes(a)&&selectedNames.includes(b)).map(x=>x[2]);
